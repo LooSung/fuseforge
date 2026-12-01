@@ -6,6 +6,12 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-01
+
+### Changed
+
+- Review comments now explain the impact in a short paragraph and highlight one concrete, respectfully phrased request on its own line.
+
 ## [0.11.0] - 2026-11-25
 
 `/fuseforge:refactor`.

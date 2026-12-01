@@ -76,7 +76,10 @@ P1–P3 meaning: a broken API contract between the halves is P1.
 
 ## Report
 
-Write in the user's language:
+Write in the user's language. Preserve the specialists' paragraph breaks and
+bold requests when assembling the report. For cross-stack findings use the
+same finding format, citing both sides of the contract. Keep that formatting
+in inline PR comments too.
 
 ```markdown
 ## Review — <target> @ <base commit>
