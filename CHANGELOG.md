@@ -6,6 +6,10 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-02
+
+The parent asks the branch question once before delegating, for the specialists' new Startup step.
+
 ### Added
 
 - `docs/setup/harness-guardrails.md`: how to enforce rules that otherwise live
