@@ -93,7 +93,8 @@ Before delegating a stage that edits source, check each work target's branch.
 When it is `main`, `develop`, or the default branch, ask the user once,
 together with the approval that starts the stage: work there, or on a work
 branch, and who creates it. Name the answer in the prompt; a specialist never
-asks it. Without Git, skip it.
+asks it. Skip it without Git, or when the target's `AGENTS.md` turns the
+specialist's branch check off.
 
 If a required policy file cannot be read, stop and report which file and why.
 Never reconstruct the workflow from memory, and never emit `Assumptions`,

@@ -6,12 +6,22 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+### Added
+
+- `docs/setup/harness-guardrails.md`: how to enforce rules that otherwise live
+  only in a prompt, with harness settings (hooks, permission rules, read-only
+  agent definitions). Documentation only; FuseForge ships none of them.
+
 ### Changed
 
 - `skills/SKILL.md`: before delegating a stage that edits source, the parent
   checks each work target's branch. On `main`, `develop`, or the default
   branch it asks the user once, together with the approval that starts the
-  stage, and names the answer in the prompt. A specialist never asks it.
+  stage, and names the answer in the prompt. A specialist never asks it. It
+  is skipped without Git, or when the target's `AGENTS.md` turns the
+  specialist's branch check off.
+- `docs/reference/methodology.ko.md`: the delegation section explains the
+  branch question and where the long-run rules live.
 
 ## [0.11.1] - 2026-12-01
 

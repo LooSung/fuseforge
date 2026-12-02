@@ -120,6 +120,13 @@ docs/features/<feature-slug>/contract.md
 병렬 실행은 계약이 고정되고 write root가 겹치지 않을 때만 가능한 최적화다.
 순차 실행은 항상 유효한 기본 경로로 남는다.
 
+위임받은 전문 팩은 사용자에게 물을 수 없다. 그래서 소스를 고치는 단계를
+위임하기 전에 부모가 각 target의 브랜치를 본다. `main`, `develop`, 기본
+브랜치면 그 단계를 시작하는 승인과 함께 한 번 묻고, 답을 위임 프롬프트에
+적는다. 사용자가 직접 세션을 여러 개 열거나 순서대로 쭉 진행을 맡긴 경우의
+규칙은 각 전문 팩의 `workflow/long-run.md`에 있다. 규칙을 장치로 강제하는
+방법은 [하네스 가드레일](../setup/harness-guardrails.md)을 본다.
+
 ## 8. stage barrier와 revision
 
 필요한 결과가 없거나 failed, cancelled, decision-required, stale이면 다음

@@ -19,6 +19,7 @@ canonical policy remains under [`../skills/`](../skills/).
 - [Claude Code](setup/claude-code.md)
 - [Codex CLI](setup/codex.md)
 - [Cursor Agent CLI](setup/cursor.md)
+- [Harness guardrails for long or parallel runs](setup/harness-guardrails.md)
 
 ## Reference
 

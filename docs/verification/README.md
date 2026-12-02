@@ -42,6 +42,10 @@ full-stack review against a seeded branch and its pass criteria.
 [`refactor-2026-11-25.md`](refactor-2026-11-25.md) records the first live
 full-stack refactor run to its approval stop.
 
+[`branch-question-2026-12-02.md`](branch-question-2026-12-02.md) records the
+parent-asked branch question added for the specialists' new Startup step. It
+has static evidence only; no live delegation ran.
+
 [`self-install-2026-08-27.md`](self-install-2026-08-27.md) records the installer,
 uninstaller, and self-aware doctor, with a live install, activation probe, and
 removal. Read it before describing how FuseForge is installed.
