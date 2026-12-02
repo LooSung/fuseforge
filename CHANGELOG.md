@@ -6,6 +6,13 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+### Changed
+
+- `skills/SKILL.md`: before delegating a stage that edits source, the parent
+  checks each work target's branch. On `main`, `develop`, or the default
+  branch it asks the user once, together with the approval that starts the
+  stage, and names the answer in the prompt. A specialist never asks it.
+
 ## [0.11.1] - 2026-12-01
 
 ### Changed

@@ -89,6 +89,12 @@ Read narrowly in target source and logs: search first, read only the needed
 range, and keep command output to summaries and failures. Read policy files,
 plans, the shared contract, and result envelopes whole.
 
+Before delegating a stage that edits source, check each work target's branch.
+When it is `main`, `develop`, or the default branch, ask the user once,
+together with the approval that starts the stage: work there, or on a work
+branch, and who creates it. Name the answer in the prompt; a specialist never
+asks it. Without Git, skip it.
+
 If a required policy file cannot be read, stop and report which file and why.
 Never reconstruct the workflow from memory, and never emit `Assumptions`,
 `Selection Gate`, or any other section of the response contract without having
