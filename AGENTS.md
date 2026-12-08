@@ -11,7 +11,7 @@ A thin, experimental full-stack coordinator over
 one feature-level workflow, one shared contract, and one integrated approval per
 stage, while each specialist keeps its own scope.
 
-Current state: Discovery, Design, Delivery Plan, Skeleton, twelve Implement slices,
+Current state: Discovery, Design, Delivery Plan, Skeleton, fourteen Implement slices,
 and the coordinator Test checkpoint are approved. The whole flow ran once
 against a real product. Read `docs/verification/calendar-slice-1-2026-08-27.md`
 before describing what FuseForge has coordinated: one slice, one stack pair, one
@@ -38,6 +38,8 @@ harness.
 CI runs these; all must pass before a change is done:
 
 ```bash
+bash -n scripts/setup/*.sh scripts/setup/lib/*.sh scripts/ci/*.sh
+shellcheck scripts/setup/*.sh scripts/setup/lib/*.sh scripts/ci/*.sh
 bash scripts/ci/lint-skills.sh        # packaging, skill registry, doc links
 python3 scripts/ci/test-doc-links.py
 python3 scripts/ci/check-release-readiness.py
