@@ -1,7 +1,7 @@
 # FuseForge — agent notes
 
 These notes are for agents changing **FuseForge itself**. To *use* FuseForge on a
-product, follow `skills/SKILL.md` instead; it owns the Craft, Consult, Jira, Review, Refactor, and Crucible policy.
+product, follow `skills/SKILL.md` instead; it owns the workflow policy.
 
 ## What FuseForge is
 
@@ -11,17 +11,17 @@ A thin, experimental full-stack coordinator over
 one feature-level workflow, one shared contract, and one integrated approval per
 stage, while each specialist keeps its own scope.
 
-Current state: Discovery, Design, Delivery Plan, Skeleton, fourteen Implement slices,
-and the coordinator Test checkpoint are approved. The whole flow ran once
-against a real product. Read `docs/verification/calendar-slice-1-2026-08-27.md`
-before describing what FuseForge has coordinated: one slice, one stack pair, one
-harness.
+Current state: Discovery, Design, Delivery Plan, Skeleton, the Implement slices
+indexed in `docs/planning/implementation/README.md`, and the coordinator Test
+checkpoint are approved. The whole flow ran once against a real product. Read
+`docs/verification/calendar-slice-1-2026-08-27.md` before describing what
+FuseForge has coordinated: one slice, one stack pair, one harness.
 
 ## Layout
 
 | Path | Holds |
 |---|---|
-| `skills/SKILL.md` | Entry point; routes Craft, Consult, Jira, Review, Refactor, and Crucible |
+| `skills/SKILL.md` | Entry point; routes each request to its workflow file |
 | `skills/workflow/` | `craft.md`, `consult.md`, `jira.md`, `review.md`, `refactor.md`, and `crucible.md` |
 | `skills/coordination/` | Workspace, shared contract, delegation (Design, Implement, Refactor, Test), stage barrier, connected verification |
 | `skills/stability.json` | Interface maturity, explained in `docs/reference/skill-stability.md` |
