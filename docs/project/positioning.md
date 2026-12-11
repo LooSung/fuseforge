@@ -18,8 +18,9 @@ specialist ownership.
 - OOPforge owns Java Spring and Python FastAPI backend OOP/DDD discipline, plus
   experimental Kotlin Spring and TypeScript NestJS.
 
-FuseForge does not duplicate specialist methodology or provide a general
-multi-agent runtime.
+FuseForge does not duplicate specialist methodology. It recommends running the
+parts of a large request at the same time and starts agents through the harness;
+it has no agent runtime of its own.
 
 ## Current evidence
 

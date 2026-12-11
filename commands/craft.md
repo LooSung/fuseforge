@@ -44,32 +44,60 @@ Then write one line, before any hand-over or question:
 - **none:** for `jira`, invoke `oopforge:jira` the same way. Otherwise say what
   the files are and ask whether to do it without a pack.
 - **both:** continue with the next section.
+- **several separate jobs:** pick a side for each, then follow *Side by side*
+  when this file has it. Otherwise do them one at a time.
 
 After a one-side hand-over the specialist's command governs alone, its
 questions and stops included; ignore the rest of this file. If that command is
 missing, do not do its work: name the pack to install, point to
 `docs/setup/bootstrap.md`, and stop.
 
-## Both sides
+## Side by side
 
-When both sides already have application code and the feature has no
-`docs/features/<feature-slug>/contract.md`, do this instead of
-`workflow/craft.md`:
+For both sides of an app that already has code on each side, and for several
+separate jobs. An app with no code yet, or a feature that has
+`docs/features/<feature-slug>/contract.md`, goes to the next section instead.
 
-1. List the server part, the screen part, and the API between them in a few
-   lines.
-2. Invoke `oopforge:craft` for the server part.
-3. When it reports done, invoke `compforge:craft` for the screen part, with the
-   API that now exists.
-4. When both sides can run here, do the connected check in
-   `coordination/connected-verification.md`, citing that API instead of a
-   contract revision. Otherwise say the two sides were not run together.
+Running the parts of a large request at the same time, one agent each, is the
+recommended way to work: the two sides of one feature, or separate jobs. Do it
+without being asked.
 
-One part at a time, in this session. Each part's own questions and stops apply;
-after the answer, finish that part and go on. The request is done only after
-both parts.
+1. **Split.** List the parts in a short table: the job, its side, and the files
+   only it writes. Jobs that write the same file, compile in the same Gradle or
+   Maven module, or need each other's result are one part. The two sides of one
+   feature are two parts once you fix the API between them: method, path,
+   request, response, and errors.
+2. **Decide.** Two or more parts that together change more than about ten files
+   run side by side. Do smaller work in order in this session, server first,
+   where it finishes sooner and costs less: invoke each part's `craft`, and
+   start the next when it reports done. When the user asks for one way or the
+   other, do that.
+3. **Ask once.** Show the split and the branch to work on in one message, and
+   stop. That answer covers every part. Skip this when the request already
+   approved the work and the branch, or when the parts only read.
+4. **Start one agent per part, all in the same message**, at most four at once,
+   on that branch. Tell each agent:
+   - to invoke `compforge:craft` or `oopforge:craft` first, with the
+     Skill tool (neither for `none`);
+   - its job in the user's words, and the API;
+   - the only files it may write;
+   - that the plan and the branch are approved, so it asks nothing, runs only
+     its own tests, commits nothing, and returns a question as its result;
+   - to report the files it changed, its test results, and any API change.
+5. **Join.** When all have returned, compare both sides with the API and send a
+   mismatch back to its agent. Run every side's tests once, then give one
+   result: what each part changed, what was checked, and what was not. Merging
+   and pushing stay the user's decision.
 
-Otherwise:
+If this session cannot start agents, do the parts in order. When a part needs
+its own branch or another kind of agent and Orca is running, use Orca's
+`orchestration` skill for it.
+
+When both sides can run here, also do the connected check in
+`coordination/connected-verification.md`, citing that API instead of a contract
+revision. Otherwise say the two sides were not run together.
+
+## New app or shared contract
 
 Read and execute the first path that exists:
 

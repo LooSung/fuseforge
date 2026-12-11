@@ -54,6 +54,7 @@ work.
   specialist's stops apply, without an integrated FuseForge checkpoint, which
   amends Design §10. A feature with a shared contract keeps its flow.
 - `test` on both sides: `oopforge:test`, then `compforge:test`.
+- Slice 17 replaces that server-then-screen order in both.
 - Claude Code only. Codex CLI and Cursor Agent read `skills/SKILL.md` and the
   workflow files, which keep their one-track stops.
 

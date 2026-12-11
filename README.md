@@ -91,6 +91,21 @@ In Claude Code, every command also takes frontend-only or backend-only work and
 hands it to that pack's own command. In Codex CLI and Cursor Agent, call that
 pack directly.
 
+### Several jobs at once
+
+In Claude Code, handing over a whole feature or several jobs in one request is
+the recommended way to do large work:
+
+```text
+/fuseforge:craft Three jobs: coupons on orders, a sign-up form, and a login lock after five wrong passwords
+```
+
+FuseForge shows the split and asks once. Then each part gets its own agent, and
+all of them work at the same time. Agents use more tokens, so work of about ten
+files or fewer goes in order in one session
+([measurements](docs/verification/side-by-side-2026-12-11.md)). Say "at the same
+time" or "one at a time" to choose yourself. Merging and pushing stay yours.
+
 ## How it works
 
 1. **Selection gate.** FuseForge asks for anything the request left open: which
@@ -115,8 +130,8 @@ That is **one slice, one stack pair, one harness**. It shows that the flow works
 it does not promise other stacks, harnesses, or later slices. Read the
 [support scope](docs/reference/support-scope.md) before relying on anything.
 
-Out of scope for now: a tmux daemon, an autonomous merge pipeline, and a
-general-purpose multi-agent runtime.
+Out of scope for now: an agent runtime or daemon of its own, and merging or
+pushing without you.
 
 ## Learn more
 

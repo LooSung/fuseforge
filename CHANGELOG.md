@@ -6,15 +6,30 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
-In Claude Code, every `/fuseforge:` command also takes work on one side only.
+FuseForge is the one place to start: one install, one set of commands for either
+side or both, and large work done side by side.
 
 ### Added
 
 - `/fuseforge:test` (Claude Code only) runs the test command of the pack that
   owns the request, or both packs' test commands when it covers both sides.
+- Side by side: running the parts of a large request at the same time, one agent
+  each, is now the recommended way to work. In Claude Code, `craft`, `test`, and
+  `review` split the request, ask once, and start the agents. Work of about ten
+  files or fewer goes in order; "at the same time" or "one at a time" overrides
+  that. Each file has one writer, and merging and pushing stay with the user.
+  Evidence, with time and cost: `docs/verification/side-by-side-2026-12-11.md`
+  (slice 17).
 
 ### Changed
 
+- One install sets up all three packs: installing FuseForge from the `forge`
+  plugin catalog also installs Compforge and OOPforge, and `quickstart.sh` adds
+  the missing ones (`FUSEFORGE_SPECIALISTS=0` installs FuseForge alone).
+  Evidence: `docs/verification/one-step-install-2026-12-11.md` (slice 16).
+- Design, Implement, `refactor`, and a two-track `review` start both
+  specialists at the same time where the harness has agents. Not exercised yet.
+- The READMEs and the plugin catalog name FuseForge as the place to start.
 - Claude Code: each `/fuseforge:` command first writes one `Route:` line. Work
   on one side goes to the `/compforge:` or `/oopforge:` command of the same
   name, where it used to stop and name that command. A request for neither

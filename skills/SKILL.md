@@ -89,6 +89,12 @@ Read narrowly in target source and logs: search first, read only the needed
 range, and keep command output to summaries and failures. Read policy files,
 plans, the shared contract, and result envelopes whole.
 
+Run the parts of a large request at the same time, one agent each, where the
+harness has agents. That is the recommended way: the two sides of one feature,
+or separate jobs. The *Side by side* section of `workflow/route.md` says how
+large, and how to split, ask once, start, and join them. Each file has one
+writer, and the user decides every merge and push.
+
 Before delegating a stage that edits source, check each work target's branch.
 When it is `main`, `develop`, or the default branch, ask the user once,
 together with the approval that starts the stage: work there, or on a work

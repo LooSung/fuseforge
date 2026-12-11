@@ -130,4 +130,5 @@ Then report slice completion under the slice completion barrier in
 - Never report the slice complete without a passing, recorded connected check
   after the last source change.
 - Never push, open a pull request, or release.
-- Never run tracks in parallel except as `../coordination/delegation.md` allows.
+- Never run tracks side by side except as `../coordination/delegation.md`
+  describes.

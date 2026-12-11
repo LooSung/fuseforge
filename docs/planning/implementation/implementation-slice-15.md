@@ -13,14 +13,13 @@ command built on the same rule.
 
 - `scripts/ci/check-route.py` passes. In a copy of the repository, each of 41
   single changes to the rule, its place in a command, or the command files made
-  it fail. Four rewordings of the both-sides part, which the check leaves
-  free, still passed.
+  it fail. Slice 17 rewrote the check and repeated this.
 - Live runs: 13 of 13 met criteria fixed before the runs. See
   [route-2026-12-11](../../verification/route-2026-12-11.md).
 
 ## Not verified
 
-- A request for both sides of existing code, in `craft` or `test`.
+- A request for both sides of existing code; slice 17 covers `craft`.
 - Any edit after a hand-over.
 - One-side `consult`, `crucible`, and `refactor`; a feature with a shared
   contract; a missing specialist; a marketplace install.

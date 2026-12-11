@@ -40,6 +40,10 @@ equivalents, which this page does not cover and FuseForge has not exercised.
 - [`skills/coordination/delegation.md`](../../skills/coordination/delegation.md)
   keeps each track inside its own write root and rejects a result that reports
   a pass without a command and an observed result.
+- The *Side by side* section of
+  [`skills/workflow/route.md`](../../skills/workflow/route.md) gives each agent
+  its own files and leaves commits, merges, and pushes to the parent and the
+  user.
 - Each specialist pack carries its own rules for long runs and parallel
   sessions (`workflow/long-run.md` in OOPforge and Compforge).
 

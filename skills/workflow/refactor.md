@@ -62,11 +62,12 @@ request said to proceed.
 
 ## Run each track
 
-After approval, run each track as its own refactor — a fresh agent per track
-where the harness has them, otherwise one track after the other in this
-session — with stage `refactor`, its write root, its job contract, and the
-frozen surface, as `coordination/delegation.md` describes. The track follows its
-own pack's `workflow/refactor.md` and writes only inside its write root.
+After approval, run each track as its own refactor, both at the same time — a
+fresh agent per track, started in one message, where the harness has them;
+otherwise one track after the other in this session — with stage `refactor`,
+its write root, its job contract, and the frozen surface, as
+`coordination/delegation.md` describes. The track follows its own pack's
+`workflow/refactor.md` and writes only inside its write root.
 
 ## Accept or reject
 

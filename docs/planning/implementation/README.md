@@ -15,10 +15,12 @@
 - [Slice 13 plan](implementation-slice-13-plan.md) and [evidence](implementation-slice-13.md)
 - [Slice 14 plan](implementation-slice-14-plan.md) and [evidence](implementation-slice-14.md)
 - [Slice 15 plan](implementation-slice-15-plan.md) and [evidence](implementation-slice-15.md)
+- [Slice 16 plan](implementation-slice-16-plan.md) and [evidence](implementation-slice-16.md)
+- [Slice 17 plan](implementation-slice-17-plan.md) and [evidence](implementation-slice-17.md)
 
 Each slice preserves its approved scope and checkpoint evidence.
 
-Slices 1 through 15 are implemented and statically verified. This pack contains no
+Slices 1 through 17 are implemented and statically verified. This pack contains no
 calendar application source by design.
 
 The coordinator flow has since been executed once end to end against a separate
@@ -51,3 +53,9 @@ Slice 14 adds `/fuseforge:refactor`. Evidence: [slice 14](implementation-slice-1
 
 Slice 15 hands one-side work in Claude Code to the specialist that owns it and
 adds `/fuseforge:test`. Evidence: [slice 15](implementation-slice-15.md).
+
+Slice 16 makes one FuseForge install set up all three packs. Evidence:
+[slice 16](implementation-slice-16.md).
+
+Slice 17 recommends running the parts of a request at the same time. Evidence:
+[slice 17](implementation-slice-17.md).

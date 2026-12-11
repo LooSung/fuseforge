@@ -71,11 +71,12 @@ bash scripts/ci/install-smoke.sh
   specialist contracts must not replace that checkpoint.
 - The parent agent owns shared decisions and user interaction. Specialist work
   returns undecided cross-stack changes to the parent.
-- Parallelism is allowed only after the shared contract is fixed and write roots
-  do not overlap. It is an optimization, not a requirement.
-- Do not introduce a tmux daemon, an autonomous merge pipeline, or a
-  general-purpose multi-agent runtime without new evidence and a separately
-  approved scope.
+- Running the parts of a large request at the same time, one agent each, is the
+  recommended way to work. Each file has one writer, and the API between the two
+  sides of one feature is fixed first.
+- FuseForge starts agents through the harness it runs in and lets the user
+  decide every merge and push. It adds no daemon, scheduler, or agent runtime
+  of its own.
 
 ## Rules for changing the pack
 

@@ -71,9 +71,9 @@ The integrated checkpoint asks only about public names and shows internal names
 as one list the user may override. A specialist's "user's own word" rule is
 evidence that a structure is needed, not a reason to ask about every name.
 
-Sequential execution is the baseline. Parallel Design is allowed only with
-passing probes, identical contract revision, disjoint roots, isolated results,
-and a sequential fallback.
+Running both tracks side by side is recommended: start both agents in one
+message once both probes pass, with the same contract revision, disjoint roots,
+and isolated results. Otherwise run one track after the other.
 
 ## Design result validation
 
@@ -118,8 +118,8 @@ The prompt names the slice's inclusions and exclusions exactly as the approved
 contract and delivery plan record them, never a paraphrase. Anything the slice
 excludes is named as excluded.
 
-Sequential execution is the baseline. Because both tracks write source, parallel
-Implement additionally requires an approved `rev-2`, no cross-track dependency at
+Running both tracks side by side is recommended here too. Because both write
+source, it also requires an approved `rev-2`, no cross-track dependency at
 start, and write roots verified disjoint immediately before delegation.
 
 ### Long-running delegation

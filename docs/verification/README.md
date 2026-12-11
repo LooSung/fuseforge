@@ -50,6 +50,10 @@ has static evidence only; no live delegation ran.
 that hands one-side work to a specialist: ten hand-overs, two questions, and one
 selection gate.
 
+[`side-by-side-2026-12-11.md`](side-by-side-2026-12-11.md) records the rule that
+runs the parts of a large request at the same time: what it did, and its time and
+cost against one session.
+
 [`self-install-2026-08-27.md`](self-install-2026-08-27.md) records the installer,
 uninstaller, and self-aware doctor, with a live install, activation probe, and
 removal. Read it before describing how FuseForge is installed.

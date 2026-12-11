@@ -44,6 +44,8 @@ Then write one line, before any hand-over or question:
 - **none:** for `jira`, invoke `oopforge:jira` the same way. Otherwise say what
   the files are and ask whether to do it without a pack.
 - **both:** continue with the next section.
+- **several separate jobs:** pick a side for each, then follow *Side by side*
+  when this file has it. Otherwise do them one at a time.
 
 After a one-side hand-over the specialist's command governs alone, its
 questions and stops included; ignore the rest of this file. If that command is

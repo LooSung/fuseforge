@@ -48,11 +48,12 @@ read:
   `~/.codex/skills/compforge/workflow/review.md`, or the Cursor skill directory;
 - backend: the loaded OOPforge skill's `workflow/review.md` at the same places.
 
-Run each track as its own review — a fresh agent per track where the harness
-has them, otherwise one track after the other in this session — with the
-target, the base commit, and only that track's files. The specialist file owns
-the checks, severity, finding format, tools, and `Next` commands. Drop its
-pointer to the other pack: FuseForge covers both tracks.
+Run each track as its own review, both at the same time — a fresh agent per
+track, started in one message, where the harness has them; otherwise one track
+after the other in this session — with the target, the base commit, and only
+that track's files. The specialist file owns the checks, severity, finding
+format, tools, and `Next` commands. Drop its pointer to the other pack:
+FuseForge covers both tracks.
 
 If a track's review workflow cannot be read, stop that track, list the failed
 paths under **Not checked**, and point to `docs/setup/bootstrap.md`. Never

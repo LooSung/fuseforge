@@ -32,7 +32,10 @@ claim that the complete calendar workflow is available.
   and `rev-2` approvals;
 - Route, in Claude Code only: every command first finds the side a request
   belongs to and hands one-side work to that pack's own command. `test` exists
-  only through this hand-over.
+  only through this hand-over;
+- Side by side, in Claude Code: `craft`, `test`, and `review` split a large
+  request, ask once, and run one agent per part at the same time. Work of about
+  ten files or fewer goes in order in one session.
 
 Jira and Crucible were added in slices 11 and 12. Jira passed a live Claude
 Code run on a pasted parent, plus a stop when its workflow was unreadable.
@@ -49,8 +52,14 @@ after approval yet. Codex and Cursor are covered by static checks only.
 
 Route and `test` were added in slice 15. In 13 of 13 live Claude Code runs the
 request took the expected route: [route](../verification/route-2026-12-11.md).
-Those runs ended at the specialist's first stop, and none covered both sides of
-existing code.
+Those runs ended at the specialist's first stop.
+
+Side by side was added in slice 17. On one scratch project, live Claude Code
+runs started one agent per part for a feature on both sides, and none for small
+jobs or a small review: [side by side](../verification/side-by-side-2026-12-11.md).
+It costs more than one session, and finished sooner only on the largest request.
+`test`, Gradle and Maven projects, Orca, both tracks of Design, Implement, or
+`refactor` at the same time, Codex CLI, and Cursor Agent are not exercised.
 
 Implement delegation and connected verification have been exercised once, end to
 end, on Cursor Agent with Compforge 1.3.1
@@ -163,7 +172,7 @@ capabilities.
 - calendar application source inside this pack, which is by design;
 - production deployment;
 - automatic updates or repair of existing specialist installations;
-- a general-purpose multi-agent runtime.
+- an agent runtime, scheduler, or automatic merge of its own.
 
 See
 [released-flow acceptance](../verification/released-flow-acceptance-2026-08-27.md)
