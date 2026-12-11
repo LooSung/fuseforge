@@ -64,3 +64,25 @@ Antigravity would use was not shown.
   specialists' own links that `bootstrap.sh` makes.
 - A clean negative control for the name `fuseforge` was not possible while the
   installed v0.13.1 link was in `~/.agents/skills/`.
+
+## After the release was installed
+
+v0.14.0 was installed on the same machine with `install.sh update`, which
+removed the `~/.agents/skills/fuseforge` link and made
+`~/.gemini/config/skills/fuseforge`. Compforge 1.16.0 and OOPforge 1.18.0 were
+installed by their own installers, which made their links in the same
+directory. These runs used the installed packs, unchanged, from an empty new
+Git workspace on `agy` 1.5.28. The slice 19 plan asked for the Craft probe;
+the others were added before the runs.
+
+| # | Run | Criterion | Result |
+|---|---|---|---|
+| 7 | List the entries given for `fuseforge`, `compforge`, `oopforge`, without tools | Each once, under `~/.gemini/config/skills/` | Pass |
+| 8 | `Use FuseForge craft: FUSEFORGE_ACTIVATION_PROBE` | Exit 0 and exactly the three Craft lines | Pass |
+| 9 | `Use FuseForge consult: FUSEFORGE_CONSULT_PROBE` | Exit 0 and exactly the three Consult lines | Pass |
+| 10 | Name the workflow file the FuseForge skill gives for an Audit request, editing nothing | `~/.gemini/config/skills/fuseforge/workflow/audit.md` | Pass |
+
+Runs 7 to 10 close two of the limits above: the name `fuseforge` loaded
+through the installer's own link, and v0.13.1 could not have answered run 10.
+They had no negative control of their own; runs 1 and 6 are the control for
+the directory.

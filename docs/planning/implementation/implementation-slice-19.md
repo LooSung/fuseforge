@@ -31,7 +31,9 @@ links the two specialists beside it.
 - Live: see [antigravity-2026-12-11](../../verification/antigravity-2026-12-11.md).
   The plan's workspace-link runs could not tell the candidate from the
   installed copy, so six runs through `~/.gemini/config/skills/` replaced
-  them; all passed.
+  them; all passed. After v0.14.0 was installed, the installed pack answered
+  the Craft and Consult probes and named its Audit workflow file through
+  `~/.gemini/config/skills/fuseforge`.
 
 ## Not verified
 
