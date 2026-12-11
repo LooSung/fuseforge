@@ -20,8 +20,10 @@ A new developer installs FuseForge once and has all three packs.
 
 ## Decisions
 
-- `.claude-plugin/plugin.json` declares `compforge` and `oopforge` as
-  dependencies.
+- The `fuseforge` entry of `.claude-plugin/marketplace.json` declares `compforge`
+  and `oopforge` as dependencies. `plugin.json` does not: there the list would
+  also apply to `--plugin-dir` and `claude plugin eval`, where FuseForge alone
+  then loads nothing.
 - `quickstart.sh` runs `bootstrap.sh --apply` after `install.sh`. Bootstrap
   still adds only what is missing and never replaces a pack or a link.
 - `FUSEFORGE_SPECIALISTS=0` installs FuseForge alone. A blocked bootstrap leaves

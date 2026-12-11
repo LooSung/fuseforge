@@ -98,8 +98,8 @@ missing (`FUSEFORGE_SPECIALISTS=0` skips it). Evidence:
 
 Claude Code can instead install all three packs from the `forge` plugin
 marketplace: `/plugin marketplace add LooSung/fuseforge`, then
-`/plugin install fuseforge@forge`, whose manifest declares `compforge` and
-`oopforge` as dependencies. This path is **experimental**: install, update,
+`/plugin install fuseforge@forge`; the catalog declares `compforge` and
+`oopforge` as its dependencies. This path is **experimental**: install, update,
 removal, and positive live probes passed, but a clean negative control and a full
 coordinator run from a plugin-only install are still pending. Evidence:
 [marketplace-2026-11-19](../verification/marketplace-2026-11-19.md) and

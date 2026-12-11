@@ -49,15 +49,25 @@ def check_manifests(root: Path) -> str:
         assert isinstance(manifest.get("repository"), str)
     assert claude.get("skills") == ["./skills/"]
     assert claude.get("commands") == ["./commands/"]
-    # One plugin install must bring both specialists; without this a plugin-only
-    # user gets FuseForge alone and every delegation fails.
-    assert claude.get("dependencies") == ["compforge", "oopforge"], (
-        "Claude plugin must depend on compforge and oopforge"
+    # A manifest dependency also applies to a plain folder load, so a FuseForge
+    # loaded with --plugin-dir or `claude plugin eval` alone would not start.
+    assert "dependencies" not in claude, (
+        "declare plugin dependencies in .claude-plugin/marketplace.json"
     )
     assert codex.get("skills") == "./skills/"
     assert cursor.get("skills") == "./.cursor-plugin/skills/"
     assert "commands" not in cursor, "Cursor must not package Claude commands"
     return version
+
+
+def check_catalog(root: Path) -> None:
+    """One plugin install must bring both specialists; without them every
+    delegation fails."""
+    plugins = load_json(root / ".claude-plugin/marketplace.json")["plugins"]
+    entry = next(item for item in plugins if item["name"] == "fuseforge")
+    assert entry.get("dependencies") == ["compforge", "oopforge"], (
+        "the catalog's fuseforge entry must depend on compforge and oopforge"
+    )
 
 
 def check_registry(root: Path, version: str) -> None:
@@ -283,6 +293,7 @@ def check_spec_frontmatter(root) -> None:
 def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parents[2]).resolve()
     version = check_manifests(root)
+    check_catalog(root)
     check_registry(root, version)
     check_skill_claims(root)
     check_required_paths(root)

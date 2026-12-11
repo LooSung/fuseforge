@@ -49,8 +49,8 @@ Write permission: none
 ## Plugin marketplace (experimental)
 
 Instead of the skill-directory install, add the `forge` catalog and install
-FuseForge; its plugin manifest declares Compforge and OOPforge as dependencies,
-so all three packs are installed:
+FuseForge; the catalog declares Compforge and OOPforge as its dependencies, so
+all three packs are installed:
 
 ```text
 /plugin marketplace add LooSung/fuseforge
@@ -72,7 +72,9 @@ add this rule to `~/.claude/settings.json` (required for `claude -p`):
 ```
 
 Update with `claude plugin marketplace update forge` and
-`claude plugin update <name>@forge`; remove with
+`claude plugin update <name>@forge`. An update does not add the dependencies to
+a FuseForge installed alone before 0.13.0; run
+`claude plugin install compforge@forge` and `oopforge@forge` once. Remove with
 `claude plugin uninstall <name>@forge`. Uninstalling FuseForge leaves the two
 dependencies installed until `claude plugin prune`. Use one install path, not both. A full
 coordinator run from a plugin-only install has not been recorded yet. Evidence

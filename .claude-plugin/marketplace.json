@@ -30,7 +30,11 @@
       "name": "fuseforge",
       "source": "./",
       "description": "Experimental coordinator for one full-stack feature across Compforge and OOPforge.",
-      "homepage": "https://github.com/LooSung/fuseforge"
+      "homepage": "https://github.com/LooSung/fuseforge",
+      "dependencies": [
+        "compforge",
+        "oopforge"
+      ]
     }
   ]
 }

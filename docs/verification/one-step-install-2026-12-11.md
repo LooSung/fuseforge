@@ -11,10 +11,18 @@ fetched from their GitHub URLs in the catalog.
 
 | Step | Result |
 |---|---|
-| `claude plugin install fuseforge@forge` | `(+ 2 dependencies: compforge, oopforge)`; all three enabled |
-| Update of an installed FuseForge 0.12.0, from a local copy of the catalog | Both packs added |
-| Install of OOPforge alone, from a local copy of the catalog | Still installs alone |
+| `claude plugin install fuseforge@forge` | `(+ 2 dependencies: oopforge, compforge)`; all three enabled |
+| Update of a FuseForge 0.12.0 installed alone, from a local copy of the catalog | Updated and still loads; no pack added |
+| Install of OOPforge alone | Still installs alone |
 | Uninstall of FuseForge, from a local copy of the catalog | Both packs stay until `claude plugin prune` |
+
+The dependency list sits in the catalog entry. Declared in `plugin.json`
+instead, it also reached folder loads:
+
+| Load | In `plugin.json` | In the catalog |
+|---|---|---|
+| `claude --plugin-dir <fuseforge>` alone | `dependency-unsatisfied`; no command loads | Loads |
+| `claude plugin eval <fuseforge> --case activation-probe` | 0.00 | 1.00 |
 
 ## Quickstart
 

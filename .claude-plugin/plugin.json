@@ -14,9 +14,5 @@
   ],
   "commands": [
     "./commands/"
-  ],
-  "dependencies": [
-    "compforge",
-    "oopforge"
   ]
 }
