@@ -1,24 +1,39 @@
 #!/usr/bin/env bash
 #
 # FuseForge quickstart
-# Clones or updates ~/.fuseforge, then installs FuseForge into the harnesses it
-# finds. Safe to pipe from curl, and safe to rerun.
+# Clones or updates ~/.fuseforge, installs FuseForge into the harnesses it finds,
+# then runs bootstrap.sh --apply so the Compforge and OOPforge specialist packs
+# FuseForge delegates to are installed too. Safe to pipe from curl, and safe to
+# rerun.
 #
 #   bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
 #
-# It installs FuseForge only. The Compforge and OOPforge specialist packs stay an
-# explicit separate step, printed at the end.
+# Bootstrap only adds what is missing; it never updates or replaces a specialist
+# pack or a link. If it is blocked, FuseForge stays installed, the blocked item is
+# named, and this script exits non-zero.
 #
 # Environment:
-#   FUSEFORGE_HOME    Install location, default ~/.fuseforge
+#   FUSEFORGE_HOME     Install location, default ~/.fuseforge
 #   FUSEFORGE_REPO_URL Clone source, default the public GitHub repository
-#   FUSEFORGE_BRANCH  Branch or tag to check out, default the remote default
+#   FUSEFORGE_BRANCH   Branch or tag to check out, default the remote default
+#   FUSEFORGE_SPECIALISTS=0  Install FuseForge only; skip the specialist packs
+#                            (COMPFORGE_HOME, OOPFORGE_HOME, COMPFORGE_REPO_URL,
+#                            and OOPFORGE_REPO_URL are passed through to bootstrap)
 
 set -euo pipefail
 
 PACK_DIR="${FUSEFORGE_HOME:-$HOME/.fuseforge}"
 REPO_URL="${FUSEFORGE_REPO_URL:-https://github.com/LooSung/fuseforge.git}"
 BRANCH="${FUSEFORGE_BRANCH:-}"
+SPECIALISTS="${FUSEFORGE_SPECIALISTS:-1}"
+
+case "$SPECIALISTS" in
+  0|1) ;;
+  *)
+    printf 'FUSEFORGE_SPECIALISTS must be 0 or 1 (got: %s)\n' "$SPECIALISTS" >&2
+    exit 2
+    ;;
+esac
 
 cyan() { printf '\033[36m%s\033[0m\n' "$*"; }
 green() { printf '\033[32m%s\033[0m\n' "$*"; }
@@ -88,12 +103,34 @@ else
   green "Cloned to ${PACK_DIR/#$HOME/~} at $(git -C "$PACK_DIR" rev-parse --short HEAD)"
 fi
 
+DISPLAY_DIR="${PACK_DIR/#$HOME/~}"
+
 printf '\n'
 FUSEFORGE_QUICKSTART=1 bash "$PACK_DIR/scripts/setup/install.sh"
 
+if [ "$SPECIALISTS" = "1" ]; then
+  printf '\n'
+  cyan "==> Specialist packs (Compforge, OOPforge)"
+  # stdin is closed so nothing in bootstrap can read what is left of a piped script.
+  if ! bash "$PACK_DIR/scripts/setup/bootstrap.sh" --apply </dev/null; then
+    printf '\n'
+    red "FuseForge itself is installed. The Compforge and OOPforge specialist"
+    red "packs may not be: bootstrap was blocked or failed (the blocked item is"
+    red "named above). It never replaces an existing pack or link."
+    red "Fix that, then run: bash $DISPLAY_DIR/scripts/setup/bootstrap.sh --apply"
+    red "(without --apply it prints the plan first)"
+    exit 1
+  fi
+fi
+
 printf '\n'
 cyan "==> Next"
-printf 'Verify FuseForge:   bash %s/scripts/setup/doctor.sh\n' "${PACK_DIR/#$HOME/~}"
-printf 'Specialist packs:   bash %s/scripts/setup/bootstrap.sh\n' "${PACK_DIR/#$HOME/~}"
-printf '\nFuseForge coordinates Compforge and OOPforge, so it needs both before a\n'
-printf 'Craft request can be delegated. Bootstrap prints a plan before changing anything.\n'
+printf 'Verify:  bash %s/scripts/setup/doctor.sh\n' "$DISPLAY_DIR"
+if [ "$SPECIALISTS" = "1" ]; then
+  printf '\nFuseForge, Compforge, and OOPforge are installed. Restart your agent, then\n'
+  printf 'start with /fuseforge:craft (Claude Code) or "Use FuseForge craft: ..." (Codex, Cursor).\n'
+else
+  printf 'Specialist packs:   bash %s/scripts/setup/bootstrap.sh --apply\n' "$DISPLAY_DIR"
+  printf '\nFUSEFORGE_SPECIALISTS=0 skipped Compforge and OOPforge. FuseForge needs both\n'
+  printf 'before a Craft request can be delegated. Bootstrap prints a plan without --apply.\n'
+fi

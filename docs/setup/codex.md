@@ -2,8 +2,9 @@
 
 Status: **Experimental; live activation verified on 2026-08-27**.
 
-Install with [`install.md`](install.md), which links
-`~/.codex/skills/fuseforge` to the canonical `skills/` directory.
+Install with [`install.md`](install.md): the quickstart links
+`~/.codex/skills/fuseforge` to the canonical `skills/` directory and also installs
+Compforge and OOPforge.
 
 Invoke:
 
@@ -48,5 +49,5 @@ environment, not a packaging failure. Evidence for the `v0.1.0` Craft flow is
 in
 [released-flow acceptance](../verification/released-flow-acceptance-2026-08-27.md).
 
-[`bootstrap.md`](bootstrap.md) prepares missing specialist packs; it does not
-install FuseForge itself.
+[`bootstrap.md`](bootstrap.md) adds missing specialist packs (the quickstart runs
+it); it does not install FuseForge itself.

@@ -91,16 +91,20 @@ checkout and never deletes a pack source.
 
 `scripts/setup/bootstrap.sh` installs the *specialist* packs. In Compforge and
 OOPforge that filename is the self-install entry point, so the habit transfers to
-the wrong action; FuseForge itself is `install.sh`.
+the wrong action; FuseForge itself is `install.sh`. `scripts/setup/quickstart.sh`
+runs both: `install.sh`, then `bootstrap.sh --apply`, which adds only what is
+missing (`FUSEFORGE_SPECIALISTS=0` skips it). Evidence:
+[one-step-install-2026-12-11](../verification/one-step-install-2026-12-11.md).
 
 Claude Code can instead install all three packs from the `forge` plugin
 marketplace: `/plugin marketplace add LooSung/fuseforge`, then
-`/plugin install compforge@forge`, `oopforge@forge`, and `fuseforge@forge`.
-This path is **experimental**: install, update, removal, and positive live
-probes passed, but a clean negative control and a full coordinator run from a
-plugin-only install are still pending. Evidence:
-[marketplace-2026-11-19](../verification/marketplace-2026-11-19.md). Use one
-Claude Code path, not both.
+`/plugin install fuseforge@forge`, whose manifest declares `compforge` and
+`oopforge` as dependencies. This path is **experimental**: install, update,
+removal, and positive live probes passed, but a clean negative control and a full
+coordinator run from a plugin-only install are still pending. Evidence:
+[marketplace-2026-11-19](../verification/marketplace-2026-11-19.md) and
+[one-step-install-2026-12-11](../verification/one-step-install-2026-12-11.md).
+Use one Claude Code path, not both.
 
 Not covered: Windows, a package registry, and updating or repairing a specialist
 pack that is already installed. Isolated `install-smoke.sh` also runs on GitHub

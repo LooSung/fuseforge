@@ -3,8 +3,9 @@
 Status: **Experimental; live activation verified through the skill-directory
 install**.
 
-Install with [`install.md`](install.md), which links
-`~/.agents/skills/fuseforge` to the canonical `skills/` directory.
+Install with [`install.md`](install.md): the quickstart links
+`~/.agents/skills/fuseforge` to the canonical `skills/` directory and also installs
+Compforge and OOPforge.
 
 Invoke:
 

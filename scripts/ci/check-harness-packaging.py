@@ -49,6 +49,11 @@ def check_manifests(root: Path) -> str:
         assert isinstance(manifest.get("repository"), str)
     assert claude.get("skills") == ["./skills/"]
     assert claude.get("commands") == ["./commands/"]
+    # One plugin install must bring both specialists; without this a plugin-only
+    # user gets FuseForge alone and every delegation fails.
+    assert claude.get("dependencies") == ["compforge", "oopforge"], (
+        "Claude plugin must depend on compforge and oopforge"
+    )
     assert codex.get("skills") == "./skills/"
     assert cursor.get("skills") == "./.cursor-plugin/skills/"
     assert "commands" not in cursor, "Cursor must not package Claude commands"
@@ -171,6 +176,14 @@ def check_setup_parity(root: Path) -> None:
     flat = " ".join(uninstaller.replace("#", " ").split())
     assert "never deletes the pack source" in flat, (
         "uninstall.sh must state that it never deletes the pack source"
+    )
+
+    quickstart = (root / "scripts/setup/quickstart.sh").read_text(encoding="utf-8")
+    assert "bootstrap.sh" in quickstart and "--apply" in quickstart, (
+        "quickstart.sh must install the specialists with bootstrap.sh --apply"
+    )
+    assert "FUSEFORGE_SPECIALISTS" in quickstart, (
+        "quickstart.sh must keep its FUSEFORGE_SPECIALISTS=0 opt-out"
     )
 
     # A link path known to only some of the three scripts would leak on uninstall

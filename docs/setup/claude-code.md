@@ -4,7 +4,8 @@ Status: **Experimental; live activation and the full coordinator flow verified
 through the skill-directory install**.
 
 Install with [`install.md`](install.md), which links
-`~/.claude/skills/fuseforge` and `~/.claude/commands/fuseforge`.
+`~/.claude/skills/fuseforge` and `~/.claude/commands/fuseforge` and also installs
+Compforge and OOPforge.
 
 Invoke:
 
@@ -47,17 +48,17 @@ Write permission: none
 
 ## Plugin marketplace (experimental)
 
-Instead of the skill-directory install, add the `forge` catalog and install all
-three packs:
+Instead of the skill-directory install, add the `forge` catalog and install
+FuseForge; its plugin manifest declares Compforge and OOPforge as dependencies,
+so all three packs are installed:
 
 ```text
 /plugin marketplace add LooSung/fuseforge
-/plugin install compforge@forge
-/plugin install oopforge@forge
 /plugin install fuseforge@forge
 ```
 
-If `forge` is already added from Compforge or OOPforge, skip the first line.
+If `forge` is already added from Compforge or OOPforge, skip the first line. If
+only Compforge or OOPforge is installed, the same install adds the missing one.
 `doctor.sh` and `bootstrap.sh` check script installs only, so skip them on this
 path; they report plugin-installed specialists as missing.
 
@@ -72,7 +73,8 @@ add this rule to `~/.claude/settings.json` (required for `claude -p`):
 
 Update with `claude plugin marketplace update forge` and
 `claude plugin update <name>@forge`; remove with
-`claude plugin uninstall <name>@forge`. Use one install path, not both. A full
+`claude plugin uninstall <name>@forge`. Uninstalling FuseForge leaves the two
+dependencies installed until `claude plugin prune`. Use one install path, not both. A full
 coordinator run from a plugin-only install has not been recorded yet. Evidence
 and limits: [marketplace-2026-11-19](../verification/marketplace-2026-11-19.md).
 
@@ -88,8 +90,8 @@ claude --plugin-dir ~/.fuseforge --add-dir ~/.fuseforge
 
 The skill-directory install needs no extra flags and is the recommended path.
 
-[`bootstrap.md`](bootstrap.md) prepares missing Compforge and OOPforge packs. It
-does not install or update FuseForge itself.
+[`bootstrap.md`](bootstrap.md) adds missing Compforge and OOPforge packs on the
+skill-directory path. It does not install or update FuseForge itself.
 
 `/fuseforge:consult` is experimental advisory behavior. It does not implement
 product work; use `/fuseforge:craft` for that.

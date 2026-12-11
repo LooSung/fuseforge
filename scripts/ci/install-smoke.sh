@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
-# Prove install.sh and uninstall.sh behavior inside a throwaway HOME.
-# The real home directory is never touched.
+# Prove install.sh, uninstall.sh, and quickstart.sh behavior inside a throwaway
+# HOME. The real home directory is never touched, and nothing uses the network:
+# quickstart clones local repositories.
 
 set -euo pipefail
 
@@ -321,6 +322,131 @@ elif [ "$(find "$FAKE_HOME" -type l | wc -l | tr -d ' ')" != "0" ]; then
   fail "install created links from a non-FuseForge checkout"
 else
   pass "install refuses a non-FuseForge checkout without touching HOME"
+fi
+
+# 17-20. quickstart.sh installs FuseForge and both specialists from one command.
+# Every clone source is a local repository, so no network is used.
+git_commit_all() {
+  git -C "$1" init -q
+  git -C "$1" add -A
+  git -C "$1" -c user.name="FuseForge Smoke" -c user.email="smoke@example.invalid" \
+    commit -q -m fixture
+}
+
+make_fake_remote() {
+  local pack="$1"
+  local root="$2"
+  make_fake_pack "$pack" "$root"
+  # A fake installer that really links, as the real specialist installers do.
+  cat >"$root/scripts/setup/install.sh" <<EOF
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="\$(cd "\$(dirname "\${BASH_SOURCE[0]}")/../.." && pwd)"
+mkdir -p "\$HOME/.claude/skills" "\$HOME/.claude/commands" "\$HOME/.codex/skills"
+for link in "\$HOME/.claude/skills/$pack|skills" "\$HOME/.claude/commands/$pack|commands" \\
+  "\$HOME/.codex/skills/$pack|skills"; do
+  [ -L "\${link%%|*}" ] || ln -s "\$ROOT/\${link##*|}" "\${link%%|*}"
+done
+EOF
+  git_commit_all "$root"
+}
+
+FF_REMOTE="$WORK/remotes/fuseforge"
+mkdir -p "$FF_REMOTE"
+# The checkout under test, uncommitted edits included.
+git -C "$PACK_DIR" ls-files --cached --others --exclude-standard |
+  while IFS= read -r file; do
+    if [ -e "$PACK_DIR/$file" ]; then printf '%s\n' "$file"; fi
+  done >"$WORK/ff-files"
+tar -C "$PACK_DIR" -cf - -T "$WORK/ff-files" | tar -C "$FF_REMOTE" -xf -
+git_commit_all "$FF_REMOTE"
+make_fake_remote compforge "$WORK/remotes/compforge"
+make_fake_remote oopforge "$WORK/remotes/oopforge"
+
+run_quickstart() {
+  env -u COMPFORGE_HOME -u OOPFORGE_HOME -u FUSEFORGE_BRANCH -u FUSEFORGE_SPECIALISTS \
+    HOME="$FAKE_HOME" \
+    FUSEFORGE_HOME="$FAKE_HOME/.fuseforge" \
+    FUSEFORGE_REPO_URL="$FF_REMOTE" \
+    COMPFORGE_REPO_URL="$WORK/remotes/compforge" \
+    OOPFORGE_REPO_URL="$WORK/remotes/oopforge" \
+    "$@" bash "$PACK_DIR/scripts/setup/quickstart.sh" </dev/null >"$WORK/out" 2>&1
+}
+
+link_snapshot() {
+  find "$FAKE_HOME" -type l | sort | while IFS= read -r link; do
+    printf '%s -> %s\n' "$link" "$(readlink "$link")"
+  done
+}
+
+# 17. A fresh run links all three packs in Claude Code, Codex, and Cursor.
+reset_home
+if run_quickstart; then
+  missing=0
+  for pack in fuseforge compforge oopforge; do
+    for link in .claude/skills/$pack .claude/commands/$pack .codex/skills/$pack \
+      .agents/skills/$pack; do
+      if [ ! -L "$FAKE_HOME/$link" ]; then
+        missing=1
+        printf '      missing link: %s\n' "$link"
+      fi
+    done
+  done
+  if [ "$missing" -eq 0 ] && [ "$(link_snapshot | wc -l | tr -d ' ')" = "12" ] &&
+    [ "$(readlink "$FAKE_HOME/.claude/skills/fuseforge")" = "$FAKE_HOME/.fuseforge/skills" ]; then
+    pass "quickstart links FuseForge and both specialists everywhere"
+  else
+    fail "quickstart did not produce exactly the twelve expected links"
+  fi
+else
+  fail "quickstart failed on a clean home"
+fi
+
+# 18. A second run changes nothing and exits 0.
+before="$(link_snapshot)"
+if run_quickstart && [ "$before" = "$(link_snapshot)" ] &&
+  grep -q "Already linked" "$WORK/out" && grep -q "No changes required." "$WORK/out"; then
+  pass "quickstart rerun is clean and changes nothing"
+else
+  fail "quickstart rerun was not clean"
+fi
+
+# 19. FUSEFORGE_SPECIALISTS=0 installs FuseForge alone.
+reset_home
+if run_quickstart FUSEFORGE_SPECIALISTS=0 &&
+  [ "$(link_snapshot | wc -l | tr -d ' ')" = "4" ] &&
+  [ ! -e "$FAKE_HOME/.compforge" ] && [ ! -e "$FAKE_HOME/.oopforge" ]; then
+  pass "FUSEFORGE_SPECIALISTS=0 installs FuseForge alone"
+else
+  fail "FUSEFORGE_SPECIALISTS=0 did not stop at FuseForge"
+fi
+
+# 20. A blocked bootstrap leaves FuseForge installed, preserves the blocker, says
+# so, and exits non-zero.
+reset_home
+mkdir -p "$FAKE_HOME/.claude/skills"
+ln -s "$WORK/other" "$FAKE_HOME/.claude/skills/compforge"
+if run_quickstart; then
+  fail "quickstart exited 0 while bootstrap was blocked"
+elif ! grep -q "FuseForge itself is installed" "$WORK/out" ||
+  ! grep -q "bootstrap.sh --apply" "$WORK/out"; then
+  fail "quickstart did not explain the blocked specialists and the command to run"
+elif [ ! -L "$FAKE_HOME/.claude/skills/fuseforge" ] ||
+  [ "$(readlink "$FAKE_HOME/.claude/skills/compforge")" != "$WORK/other" ] ||
+  [ -e "$FAKE_HOME/.oopforge" ]; then
+  fail "a blocked quickstart lost FuseForge, replaced the blocker, or changed the specialists"
+else
+  pass "a blocked bootstrap keeps FuseForge, preserves the blocker, and exits non-zero"
+fi
+
+# 21. A bad opt-out value is refused before anything is cloned.
+reset_home
+if run_quickstart FUSEFORGE_SPECIALISTS=2; then
+  fail "quickstart accepted FUSEFORGE_SPECIALISTS=2"
+elif [ -e "$FAKE_HOME/.fuseforge" ]; then
+  fail "quickstart cloned before validating FUSEFORGE_SPECIALISTS"
+else
+  pass "quickstart refuses a bad FUSEFORGE_SPECIALISTS value first"
 fi
 
 printf '\n'

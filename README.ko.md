@@ -33,11 +33,10 @@ FuseForge는 두 전문 팩이 모두 필요하다. 아래 어느 방법으로�
 
 ```text
 /plugin marketplace add LooSung/fuseforge
-/plugin install compforge@forge
-/plugin install oopforge@forge
 /plugin install fuseforge@forge
 ```
 
+FuseForge를 설치하면 Compforge와 OOPforge도 의존성으로 함께 설치된다.
 다른 Forge 저장소에서 `forge`를 이미 추가했다면 첫 줄은 건너뛴다. 이 경로에서는
 `doctor.sh`와 `bootstrap.sh`를 쓰지 않는다. 둘은 스크립트 설치만 확인한다.
 플러그인 파일은 프로젝트 밖에 있으므로 한 번 읽기 허용이 필요하다:
@@ -48,12 +47,13 @@ FuseForge는 두 전문 팩이 모두 필요하다. 아래 어느 방법으로�
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
-bash ~/.fuseforge/scripts/setup/bootstrap.sh --apply   # 없으면 Compforge + OOPforge 추가
-bash ~/.fuseforge/scripts/setup/doctor.sh              # 셋 다 확인
 ```
 
-첫 줄은 FuseForge를 발견한 하니스에 설치한다. 하니스마다 한 가지 경로만 쓴다. `bootstrap.sh`는 `--apply` 없이
-실행하면 계획만 출력한다. 릴리스 고정 설치와 제거:
+이 한 줄이 FuseForge를 발견한 하니스에 설치하고, Compforge와 OOPforge가 없으면
+함께 추가한다. 이미 있는 팩은 갱신하거나 바꾸지 않는다. 결과는
+`bash ~/.fuseforge/scripts/setup/doctor.sh`로 확인한다. 하니스마다 한 가지
+경로만 쓴다. FuseForge만 설치하려면 `FUSEFORGE_SPECIALISTS=0`을 준다.
+릴리스 고정 설치와 제거:
 [설치 가이드](docs/setup/install.md) · [bootstrap 가이드](docs/setup/bootstrap.md).
 
 ## 사용

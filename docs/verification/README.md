@@ -54,6 +54,9 @@ selection gate.
 uninstaller, and self-aware doctor, with a live install, activation probe, and
 removal. Read it before describing how FuseForge is installed.
 
+[`one-step-install-2026-12-11.md`](one-step-install-2026-12-11.md) records one
+FuseForge install setting up all three packs. Read it with the record above.
+
 [`consult-2026-08-27.md`](consult-2026-08-27.md) records Consult moving from
 Skeleton to experimental advisory behavior, including the live probe and the
 Codex and Cursor Craft activation probes that slice 8 did not run after

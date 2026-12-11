@@ -7,7 +7,11 @@ Compforge and OOPforge packs and harness links.
 
 It does **not** install FuseForge. In Compforge and OOPforge, `bootstrap.sh` is
 the self-install entry point; here it installs those two packs instead. FuseForge
-itself is [`install.md`](install.md).
+itself is [`install.md`](install.md). The quickstart runs `install.sh` and then
+`bootstrap.sh --apply` for you, so a first-time user rarely runs this by hand; it
+is the command to rerun when the quickstart reports a blocked bootstrap. It links
+the specialists for Claude Code, Codex CLI, and Cursor Agent, whether or not all
+three are installed.
 
 ## Safe inspection
 

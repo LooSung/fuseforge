@@ -13,9 +13,15 @@ installer does that for every harness it finds, and nothing else.
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
 ```
 
-This clones or updates `~/.fuseforge`, then installs FuseForge into the harnesses
-present on the machine. It is safe to rerun, and it does not install the
-specialist packs; it prints that command at the end.
+This clones or updates `~/.fuseforge`, installs FuseForge into the harnesses
+present on the machine, then runs `bootstrap.sh --apply` to add Compforge and
+OOPforge when they are missing. It is safe to rerun and safe to pipe from curl.
+Bootstrap never updates or replaces an existing pack or link.
+
+If bootstrap is blocked, FuseForge itself stays installed, the blocked item is
+printed, and the script exits non-zero; resolve it and run
+`bash ~/.fuseforge/scripts/setup/bootstrap.sh --apply`. Set
+`FUSEFORGE_SPECIALISTS=0` to install FuseForge alone and skip bootstrap.
 
 Then confirm the install:
 
@@ -25,7 +31,8 @@ bash ~/.fuseforge/scripts/setup/doctor.sh
 
 ## Claude Code plugin marketplace (experimental)
 
-Claude Code can install all three packs from the `forge` catalog instead; see
+Claude Code can install all three packs from the `forge` catalog instead:
+`/plugin install fuseforge@forge` also installs Compforge and OOPforge. See
 [Claude Code setup](claude-code.md#plugin-marketplace-experimental).
 
 ## Install a fixed release instead
@@ -71,7 +78,8 @@ replaces a symlink pointing at another checkout without `--force`.
 
 ## Manual install
 
-The installer is a convenience. These commands are equivalent:
+`install.sh` installs FuseForge only; `quickstart.sh` is the one that also runs
+bootstrap. The installer is a convenience. These commands are equivalent:
 
 ```bash
 ln -s ~/.fuseforge/skills ~/.claude/skills/fuseforge
@@ -97,7 +105,8 @@ See [`claude-code.md`](claude-code.md), [`codex.md`](codex.md), and
 ## Specialist packs
 
 FuseForge delegates to Compforge and OOPforge and cannot run a feature without
-them. Install them with [`bootstrap.md`](bootstrap.md):
+them. The quickstart already installs them; after a manual `install.sh`, or after
+a blocked or skipped quickstart, install them with [`bootstrap.md`](bootstrap.md):
 
 ```bash
 bash ~/.fuseforge/scripts/setup/bootstrap.sh          # print a plan

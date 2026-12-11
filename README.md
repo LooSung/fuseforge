@@ -33,11 +33,10 @@ FuseForge needs both specialists. Either install below sets up all three.
 
 ```text
 /plugin marketplace add LooSung/fuseforge
-/plugin install compforge@forge
-/plugin install oopforge@forge
 /plugin install fuseforge@forge
 ```
 
+Installing FuseForge also installs Compforge and OOPforge as its dependencies.
 If `forge` is already added from another Forge repo, skip the first line. Skip
 `doctor.sh` and `bootstrap.sh` on this path; they check script installs only.
 Plugin files sit outside your project, so allow reading them once:
@@ -48,13 +47,13 @@ install scripts:
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
-bash ~/.fuseforge/scripts/setup/bootstrap.sh --apply   # add Compforge + OOPforge if missing
-bash ~/.fuseforge/scripts/setup/doctor.sh              # check all three
 ```
 
-The first line installs FuseForge into the harnesses it finds. Pick one path
-per harness. `bootstrap.sh`
-without `--apply` only prints a plan. Pinned releases and removal:
+That one line installs FuseForge into the harnesses it finds, then adds
+Compforge and OOPforge if they are missing; it never updates or replaces an
+existing pack. Check the result with `bash ~/.fuseforge/scripts/setup/doctor.sh`.
+Pick one path per harness. Set `FUSEFORGE_SPECIALISTS=0` to install FuseForge
+alone. Pinned releases and removal:
 [install guide](docs/setup/install.md) · [bootstrap guide](docs/setup/bootstrap.md).
 
 ## Use
