@@ -6,6 +6,8 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-11
+
 FuseForge is the one place to start: one install, one set of commands for either
 side or both, and large work done side by side.
 
