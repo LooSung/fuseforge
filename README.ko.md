@@ -1,13 +1,13 @@
 # FuseForge
 
-> **풀스택 기능은 한 번만 설명하고, 단계마다 통합된 결과 하나만 승인한다.**
+> **프론트엔드든 백엔드든 둘 다든, 명령은 한 벌이다.**
 
-FuseForge는 코딩 에이전트용 얇은 **실험적** 코디네이터다. TypeScript + React
-프론트엔드와 Java Spring 또는 Python FastAPI 백엔드에 걸친 기능 하나를 받아
-공유 API 계약을 고정하고, 각 쪽을 전문 팩에 맡긴다. 그리고 슬라이스 완료를
-말하기 전에 실제 프론트엔드 클라이언트가 실행 중인 백엔드와 동작하는지
-증명한다.
+Forge를 처음 쓴다면 FuseForge부터 시작한다. FuseForge는 코딩 에이전트용 얇은
+**실험적** 코디네이터다. 할 일을 말하면 프론트엔드는 Compforge에, 백엔드는
+OOPforge에, 둘 다 필요하면 두 팩에 맡긴다.
 
+새 풀스택 기능이면 두 쪽이 함께 쓸 API 계약을 먼저 고정하고, 실제 프론트엔드
+클라이언트가 실행 중인 백엔드와 동작하는지 증명한 뒤에야 완료라고 말한다.
 FuseForge 자신은 애플리케이션 코드를 쓰지 않는다. 각 전문 팩은 자기 규칙을
 그대로 지킨다.
 
@@ -23,7 +23,7 @@ FuseForge 자신은 애플리케이션 코드를 쓰지 않는다. 각 전문 �
 |---|---|---|
 | [Compforge](https://github.com/LooSung/compforge) | 프론트엔드 | TypeScript + React |
 | [OOPforge](https://github.com/LooSung/oopforge) | 백엔드 | Java Spring · Python FastAPI · Kotlin Spring·TypeScript NestJS (실험적) |
-| **FuseForge** (이 저장소) | 두 쪽에 걸친 기능 하나 | Compforge + OOPforge 조율 (실험적) |
+| **FuseForge** (이 저장소) | 프론트엔드, 백엔드, 또는 둘 다 | 여기서 시작: 알맞은 팩을 골라 주는 명령 한 벌 (실험적) |
 
 FuseForge는 두 전문 팩이 모두 필요하다. 아래 어느 방법으로든 셋 다 준비된다.
 
@@ -58,17 +58,18 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 
 ## 사용
 
-새 제품이 놓일 폴더에서 에이전트를 시작한다. FuseForge는 새(greenfield)
-워크스페이스를 만든다. 기존 저장소 두 개를 붙이는 흐름은 아직 구현되지 않았다.
+내 프로젝트 폴더에서, 새 제품이면 빈 폴더에서 에이전트를 시작한다. 따로 있는 기존
+저장소 두 개를 함께 쓰는 흐름은 아직 구현되지 않았다.
 
 ```text
+/fuseforge:craft 로그인 폼에 비밀번호 보기 버튼을 추가해줘
 /fuseforge:craft 사용자가 일정을 만들면 저장 후 월 보기에서 그 일정을 본다
-/fuseforge:consult 에러 코드를 공유 계약에 넣어야 할까?
-/fuseforge:crucible 일정 생성 슬라이스를 계획부터 정리·테스트까지 진행해줘
-/fuseforge:jira DEMO-12의 프론트·백엔드 하위 작업을 써줘
+/fuseforge:test 주문 취소 테스트를 보강해줘
 /fuseforge:review 42번 PR 리뷰해줘
 /fuseforge:refactor API는 그대로 두고 주문 폼과 주문 서비스를 정리해줘
-/fuseforge:test 주문 취소 테스트를 보강해줘
+/fuseforge:consult 에러 코드를 공유 계약에 넣어야 할까?
+/fuseforge:jira DEMO-12의 프론트·백엔드 하위 작업을 써줘
+/fuseforge:crucible 일정 생성 슬라이스를 계획부터 정리·테스트까지 진행해줘
 ```
 
 | 하니스 | 호출 방법 |

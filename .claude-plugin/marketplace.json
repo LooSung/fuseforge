@@ -29,7 +29,7 @@
     {
       "name": "fuseforge",
       "source": "./",
-      "description": "Experimental coordinator for one full-stack feature across Compforge and OOPforge.",
+      "description": "Start here: sends each request to Compforge, OOPforge, or both (experimental).",
       "homepage": "https://github.com/LooSung/fuseforge",
       "dependencies": [
         "compforge",

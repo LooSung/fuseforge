@@ -1,7 +1,8 @@
 # FuseForge positioning
 
-FuseForge is a thin coordinator that lets a developer describe one full-stack
-feature once while Compforge and OOPforge retain their specialist ownership.
+FuseForge is where a developer starts with the Forge packs: a thin coordinator
+that sends each request to Compforge, OOPforge, or both, while they retain their
+specialist ownership.
 
 ## Category
 

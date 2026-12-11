@@ -1,7 +1,7 @@
 {
   "name": "fuseforge",
   "version": "0.12.0",
-  "description": "Experimental FuseForge full-stack coordination policy for Claude Code.",
+  "description": "Start here: sends each request to Compforge, OOPforge, or both (experimental).",
   "author": {
     "name": "Mr.Louis",
     "url": "https://github.com/LooSung"

@@ -1,15 +1,15 @@
 # FuseForge
 
-> **Describe one full-stack feature once. Approve one integrated result per stage.**
+> **One set of commands for frontend, backend, or both.**
 
-FuseForge is a thin, **experimental** coordinator for coding agents. It takes one
-feature that spans a TypeScript + React frontend and a Java Spring or Python
-FastAPI backend, fixes a shared API contract, and hands each side to its
-specialist pack. Then it proves the real frontend client against the running
-backend before it calls the slice done.
+FuseForge is where to start with the Forge packs. It is a thin,
+**experimental** coordinator for coding agents: you describe the work, and it
+goes to Compforge for the frontend, to OOPforge for the backend, or to both.
 
-FuseForge writes no application code itself. Each specialist keeps its own
-rules.
+For a new full-stack feature, FuseForge also fixes one shared API contract and
+proves the real frontend client against the running backend before it calls the
+feature done. It writes no application code itself. Each specialist keeps its
+own rules.
 
 Installs into **Claude Code**, **Codex CLI**, and **Cursor Agent CLI**; live
 activation passed on all three. What each harness has actually run is in the
@@ -23,7 +23,7 @@ activation passed on all three. What each harness has actually run is in the
 |---|---|---|
 | [Compforge](https://github.com/LooSung/compforge) | Frontend | TypeScript + React |
 | [OOPforge](https://github.com/LooSung/oopforge) | Backend | Java Spring · Python FastAPI · Kotlin Spring and TypeScript NestJS (experimental) |
-| **FuseForge** (this repo) | One feature across both | Coordinates Compforge + OOPforge (experimental) |
+| **FuseForge** (this repo) | Frontend, backend, or both | Start here: one set of commands that picks the right pack (experimental) |
 
 FuseForge needs both specialists. Either install below sets up all three.
 
@@ -58,18 +58,18 @@ alone. Pinned releases and removal:
 
 ## Use
 
-Start your agent from the folder where the new product should live. FuseForge
-sets up a greenfield workspace; attaching two existing repositories is not
-implemented yet.
+Start your agent in your project's folder, or in an empty folder for a new
+product. Using two existing repositories together is not implemented yet.
 
 ```text
+/fuseforge:craft Add a show-password button to the login form
 /fuseforge:craft Users create a schedule and see it on the month view after saving
-/fuseforge:consult Should the error codes live in the shared contract?
-/fuseforge:crucible Plan, build, clean up, and test the schedule-creation slice
-/fuseforge:jira Write the frontend and backend child tasks of DEMO-12
+/fuseforge:test Strengthen the tests for cancelling an order
 /fuseforge:review Review pull request 42
 /fuseforge:refactor Split the order form and the order service without changing the API
-/fuseforge:test Strengthen the tests for cancelling an order
+/fuseforge:consult Should the error codes live in the shared contract?
+/fuseforge:jira Write the frontend and backend child tasks of DEMO-12
+/fuseforge:crucible Plan, build, clean up, and test the schedule-creation slice
 ```
 
 | Harness | How to call |
