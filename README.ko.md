@@ -68,6 +68,7 @@ bash ~/.fuseforge/scripts/setup/doctor.sh              # 셋 다 확인
 /fuseforge:jira DEMO-12의 프론트·백엔드 하위 작업을 써줘
 /fuseforge:review 42번 PR 리뷰해줘
 /fuseforge:refactor API는 그대로 두고 주문 폼과 주문 서비스를 정리해줘
+/fuseforge:test 주문 취소 테스트를 보강해줘
 ```
 
 | 하니스 | 호출 방법 |
@@ -83,6 +84,10 @@ bash ~/.fuseforge/scripts/setup/doctor.sh              # 셋 다 확인
 | `jira` | 풀스택 Jira 카드 1개, 또는 에픽·스토리 하나의 `[F.E]`·`[B.E]` 하위 작업 | 해당 이슈 외의 변경, 자체 템플릿 복사 |
 | `review` | 두 트랙에 걸친 변경 1건을 트랙별 전문 팩 리뷰 규칙으로, 그리고 두 쪽이 어긋난 곳까지 | 코드 변경, 다른 팩 규칙으로 트랙 판단 |
 | `refactor` | 두 트랙의 동작 보존 정리, 트랙별 전문 팩 리팩터 규칙, 두 쪽 사이 API는 고정 | 승인 전 수정, 동작·API 변경 |
+| `test` (Claude Code 전용) | 두 쪽의 테스트를 각 전문 팩의 테스트 규칙으로 | 테스트 직접 작성, 통과한 테스트를 두 쪽이 연결된다는 증거로 제시 |
+
+Claude Code에서는 어느 명령이든 프론트엔드나 백엔드 한쪽만의 작업도 받아 해당 전문
+팩의 같은 명령으로 넘긴다. Codex CLI와 Cursor Agent에서는 전문 팩을 직접 부른다.
 
 ## 동작 방식
 

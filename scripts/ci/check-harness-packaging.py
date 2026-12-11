@@ -125,8 +125,10 @@ def check_required_paths(root: Path) -> None:
         "commands/review.md",
         "commands/refactor.md",
         "commands/crucible.md",
+        "commands/test.md",
         ".cursor-plugin/skills/fuseforge/SKILL.md",
         "skills/SKILL.md",
+        "skills/workflow/route.md",
         "skills/workflow/craft.md",
         "skills/workflow/consult.md",
         "skills/workflow/jira.md",
@@ -194,6 +196,7 @@ def check_frontmatter(root: Path) -> None:
         "commands/review.md": "review",
         "commands/refactor.md": "refactor",
         "commands/crucible.md": "crucible",
+        "commands/test.md": "test",
         "skills/SKILL.md": "fuseforge",
         ".cursor-plugin/skills/fuseforge/SKILL.md": "fuseforge",
     }

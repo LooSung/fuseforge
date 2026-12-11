@@ -6,6 +6,25 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+In Claude Code, every `/fuseforge:` command also takes work on one side only.
+
+### Added
+
+- `/fuseforge:test` (Claude Code only) runs the test command of the pack that
+  owns the request, or both packs' test commands when it covers both sides.
+
+### Changed
+
+- Claude Code: each `/fuseforge:` command first writes one `Route:` line. Work
+  on one side goes to the `/compforge:` or `/oopforge:` command of the same
+  name, where it used to stop and name that command. A request for neither
+  side, or with two readings, gets one question; `jira` for neither side goes
+  to `/oopforge:jira`. Codex CLI and Cursor Agent are unchanged.
+- The rule is `skills/workflow/route.md`. Each command carries a copy, so a
+  plugin install hands over without reading a pack file, and
+  `scripts/ci/check-route.py` keeps the copies equal. Evidence:
+  `docs/verification/route-2026-12-11.md` (slice 15).
+
 ## [0.12.0] - 2026-12-02
 
 The parent asks the branch question once before delegating, for the specialists' new Startup step.

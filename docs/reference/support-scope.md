@@ -29,7 +29,10 @@ claim that the complete calendar workflow is available.
   before any edit;
 - Crucible: one slice from plan through specialist Design, Implement, the
   connected check, specialist Refactor when earned, and Test, keeping the plan
-  and `rev-2` approvals.
+  and `rev-2` approvals;
+- Route, in Claude Code only: every command first finds the side a request
+  belongs to and hands one-side work to that pack's own command. `test` exists
+  only through this hand-over.
 
 Jira and Crucible were added in slices 11 and 12. Jira passed a live Claude
 Code run on a pasted parent, plus a stop when its workflow was unreadable.
@@ -43,6 +46,11 @@ branch: [review](../verification/review-2026-11-25.md). Refactor was added in
 slice 14 and passed one live Claude Code run to its approval stop:
 [refactor](../verification/refactor-2026-11-25.md); no run has edited code
 after approval yet. Codex and Cursor are covered by static checks only.
+
+Route and `test` were added in slice 15. In 13 of 13 live Claude Code runs the
+request took the expected route: [route](../verification/route-2026-12-11.md).
+Those runs ended at the specialist's first stop, and none covered both sides of
+existing code.
 
 Implement delegation and connected verification have been exercised once, end to
 end, on Cursor Agent with Compforge 1.3.1
@@ -106,7 +114,7 @@ Support requires the skill-directory install in
 
 | Harness | Invocation | Evidence |
 |---|---|---|
-| Claude Code | `/fuseforge:craft …`, `/fuseforge:consult …`, `/fuseforge:crucible …`, `/fuseforge:jira …`, `/fuseforge:review …`, `/fuseforge:refactor …` | Live Craft activation, the full coordinator flow, and the Consult probe passed |
+| Claude Code | `/fuseforge:craft …`, `/fuseforge:consult …`, `/fuseforge:crucible …`, `/fuseforge:jira …`, `/fuseforge:review …`, `/fuseforge:refactor …`, `/fuseforge:test …` | Live Craft activation, the full coordinator flow, the Consult probe, and the one-side hand-over passed |
 | Codex CLI | `Use FuseForge craft: …`, `consult: …`, `crucible: …`, `jira: …`, `review: …`, `refactor: …` | Live Craft and Consult activation passed; one live Consult comparison loaded `consult.md` |
 | Cursor Agent | `Use FuseForge craft: …`, `consult: …`, `crucible: …`, `jira: …`, `review: …`, `refactor: …` | Live Craft and Consult activation passed |
 
@@ -144,6 +152,7 @@ capabilities.
 ## Not currently implemented
 
 - calendar slices 2 through 6;
+- the one-side hand-over and `test` in Codex CLI and Cursor Agent;
 - attaching two existing repositories as a coordinator flow; one field run
   decided the contract location and per-track approval ad hoc;
 - browser-driven end-to-end coverage;

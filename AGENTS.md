@@ -22,10 +22,10 @@ FuseForge has coordinated: one slice, one stack pair, one harness.
 | Path | Holds |
 |---|---|
 | `skills/SKILL.md` | Entry point; routes each request to its workflow file |
-| `skills/workflow/` | `craft.md`, `consult.md`, `jira.md`, `review.md`, `refactor.md`, and `crucible.md` |
+| `skills/workflow/` | `craft.md`, `consult.md`, `jira.md`, `review.md`, `refactor.md`, `crucible.md`, and `route.md` |
 | `skills/coordination/` | Workspace, shared contract, delegation (Design, Implement, Refactor, Test), stage barrier, connected verification |
 | `skills/stability.json` | Interface maturity, explained in `docs/reference/skill-stability.md` |
-| `commands/` | Claude Code entry points |
+| `commands/` | Claude Code entry points; each carries a copy of the rule in `skills/workflow/route.md`, so edit that file first |
 | `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/` | Harness packaging only; `.claude-plugin/marketplace.json` is the `forge` catalog of all three packs, kept identical across the three repositories except for which entry is `./` |
 | `scripts/setup/` | `quickstart.sh` and `install.sh` install FuseForge; `bootstrap.sh` installs the **specialists**, unlike the sibling packs |
 | `scripts/ci/` | Packaging, policy, and smoke checks |
@@ -53,6 +53,7 @@ python3 scripts/ci/check-jira.py
 python3 scripts/ci/check-crucible.py
 python3 scripts/ci/check-review.py
 python3 scripts/ci/check-refactor.py
+python3 scripts/ci/check-route.py
 bash scripts/ci/bootstrap-smoke.sh
 bash scripts/ci/install-smoke.sh
 ```

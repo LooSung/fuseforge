@@ -46,6 +46,10 @@ full-stack refactor run to its approval stop.
 parent-asked branch question added for the specialists' new Startup step. It
 has static evidence only; no live delegation ran.
 
+[`route-2026-12-11.md`](route-2026-12-11.md) records 13 live runs of the rule
+that hands one-side work to a specialist: ten hand-overs, two questions, and one
+selection gate.
+
 [`self-install-2026-08-27.md`](self-install-2026-08-27.md) records the installer,
 uninstaller, and self-aware doctor, with a live install, activation probe, and
 removal. Read it before describing how FuseForge is installed.
