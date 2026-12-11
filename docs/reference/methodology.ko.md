@@ -160,7 +160,7 @@ docs/features/<feature-slug>/contract.md
 3. 인증된 live harness activation
 4. 실제 frontend client → running backend 연결
 
-Claude와 Codex의 live activation은 통과했다. 캘린더 Slice 1에서 실제
+Claude, Codex, Antigravity의 live activation은 통과했다. 캘린더 Slice 1에서 실제
 프런트엔드 client가 실행 중인 백엔드를 호출한 connected check가 한 번 통과했다
 (`docs/verification/calendar-slice-1-2026-08-27.md`). 인증이 있는 백엔드는
 `rev-2`에 자격증명 출처를 정하고, 없으면 `blocked — credentials`로 기록한다.

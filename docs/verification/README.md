@@ -77,6 +77,11 @@ authenticated backend. Read it before describing authenticated connected checks.
 [`evals-2026-11-16.md`](evals-2026-11-16.md) records `claude plugin eval` with
 and without the plugin, plus Haiku and Sonnet, for v0.5.0.
 
+[`antigravity-2026-12-11.md`](antigravity-2026-12-11.md) records the
+Antigravity activation probes through a link in `~/.gemini/config/skills/`, and
+which skill directories Antigravity read. Read it before describing Antigravity
+support.
+
 ## Baseline contents
 
 A coordinator Test record states:

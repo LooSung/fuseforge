@@ -18,11 +18,11 @@
 - [Slice 16 plan](implementation-slice-16-plan.md) and [evidence](implementation-slice-16.md)
 - [Slice 17 plan](implementation-slice-17-plan.md) and [evidence](implementation-slice-17.md)
 - [Slice 18 plan](implementation-slice-18-plan.md) and [evidence](implementation-slice-18.md)
-- [Slice 19 plan](implementation-slice-19-plan.md)
+- [Slice 19 plan](implementation-slice-19-plan.md) and [evidence](implementation-slice-19.md)
 
 Each slice preserves its approved scope and checkpoint evidence.
 
-Slices 1 through 18 are implemented and statically verified. This pack contains no
+Slices 1 through 19 are implemented and statically verified. This pack contains no
 calendar application source by design.
 
 The coordinator flow has since been executed once end to end against a separate
@@ -65,5 +65,5 @@ Slice 17 recommends running the parts of a request at the same time. Evidence:
 Slice 18 adds `/fuseforge:audit`, the one workflow outside full-stack
 coordination. Evidence: [slice 18](implementation-slice-18.md).
 
-Slice 19 changes the harness set: Cursor Agent out, Antigravity in. Its first
-half, the removal, is in.
+Slice 19 changes the harness set: Cursor Agent out, Antigravity in. Evidence:
+[slice 19](implementation-slice-19.md).

@@ -140,6 +140,7 @@ assert_missing "$PLAN_HOME/.oopforge"
 assert_missing "$PLAN_HOME/.claude"
 assert_missing "$PLAN_HOME/.codex"
 assert_missing "$PLAN_HOME/.agents"
+assert_missing "$PLAN_HOME/.gemini"
 
 APPLY_OUTPUT="$(
   HOME="$PLAN_HOME" \
@@ -162,6 +163,7 @@ for path in \
     fail "expected applied path: $path"
   fi
 done
+assert_missing "$PLAN_HOME/.gemini"
 
 HOME="$PLAN_HOME" bash "$DOCTOR" --specialists >/dev/null
 COMP_LINK_BEFORE="$(readlink "$PLAN_HOME/.claude/skills/compforge")"
@@ -174,6 +176,38 @@ SECOND_OUTPUT="$(
 assert_contains "$SECOND_OUTPUT" "No changes required."
 [ "$(readlink "$PLAN_HOME/.claude/skills/compforge")" = "$COMP_LINK_BEFORE" ] ||
   fail "idempotent apply changed an existing compatible link"
+
+# Antigravity is linked where ~/.gemini/config exists, or when asked for.
+for agy_case in detected forced; do
+  AGY_HOME="$TEMP_ROOT/antigravity-$agy_case"
+  mkdir -p "$AGY_HOME"
+  agy_flag=0
+  if [ "$agy_case" = detected ]; then
+    mkdir -p "$AGY_HOME/.gemini/config"
+  else
+    agy_flag=1
+  fi
+  AGY_PLAN="$(
+    HOME="$AGY_HOME" INSTALL_ANTIGRAVITY="$agy_flag" \
+      COMPFORGE_REPO_URL="$COMP_REMOTE" OOPFORGE_REPO_URL="$OOP_REMOTE" \
+      bash "$BOOTSTRAP"
+  )"
+  assert_contains "$AGY_PLAN" "Antigravity Compforge skills"
+  assert_missing "$AGY_HOME/.gemini/config/skills"
+  HOME="$AGY_HOME" INSTALL_ANTIGRAVITY="$agy_flag" \
+    COMPFORGE_REPO_URL="$COMP_REMOTE" OOPFORGE_REPO_URL="$OOP_REMOTE" \
+    bash "$BOOTSTRAP" --apply >/dev/null
+  for pack in compforge oopforge; do
+    [ "$(readlink "$AGY_HOME/.gemini/config/skills/$pack")" = "$AGY_HOME/.$pack/skills" ] ||
+      fail "expected the Antigravity $pack link ($agy_case)"
+  done
+  AGY_SECOND="$(
+    HOME="$AGY_HOME" INSTALL_ANTIGRAVITY="$agy_flag" \
+      COMPFORGE_REPO_URL="$COMP_REMOTE" OOPFORGE_REPO_URL="$OOP_REMOTE" \
+      bash "$BOOTSTRAP" --apply
+  )"
+  assert_contains "$AGY_SECOND" "No changes required."
+done
 
 BLOCK_HOME="$TEMP_ROOT/block-home"
 mkdir -p "$BLOCK_HOME/.claude/skills" "$BLOCK_HOME/existing"
@@ -200,6 +234,7 @@ fi
 [ "$(<"$NONLINK_HOME/.codex/skills/oopforge")" = "preserve me" ] ||
   fail "blocked bootstrap changed an existing non-symlink destination"
 assert_missing "$NONLINK_HOME/.agents"
+assert_missing "$NONLINK_HOME/.gemini"
 
 MISMATCH_PACK="$TEMP_ROOT/mismatch-compforge"
 cp -R "$COMP_REMOTE" "$MISMATCH_PACK"
@@ -238,6 +273,7 @@ if HOME="$CAPABILITY_HOME" \
 fi
 assert_contains "$(<"$TEMP_ROOT/capability-output")" "missing capability marker: Python with FastAPI"
 assert_missing "$CAPABILITY_HOME/.agents"
+assert_missing "$CAPABILITY_HOME/.gemini"
 
 python3 - "$BOOTSTRAP" <<'PY'
 import sys

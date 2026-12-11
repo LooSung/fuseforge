@@ -10,8 +10,9 @@ the self-install entry point; here it installs those two packs instead. FuseForg
 itself is [`install.md`](install.md). The quickstart runs `install.sh` and then
 `bootstrap.sh --apply` for you, so a first-time user rarely runs this by hand; it
 is the command to rerun when the quickstart reports a blocked bootstrap. It links
-the specialists for Claude Code and Codex CLI, whether or not both are
-installed.
+the specialists for Claude Code and Codex CLI whether or not both are
+installed, and for Antigravity when `~/.gemini/config` exists or
+`INSTALL_ANTIGRAVITY=1`.
 
 ## Safe inspection
 
@@ -57,7 +58,9 @@ bash scripts/setup/bootstrap.sh --apply
 Apply mode may:
 
 - clone a missing pack;
-- call that pack's default missing-link installer for Claude and Codex.
+- call that pack's default missing-link installer for Claude and Codex;
+- add a missing Antigravity skill symlink under `~/.gemini/config/skills/`, on
+  a machine that has `~/.gemini/config`.
 
 It never pulls, updates, replaces, force-links, or deletes an existing
 installation.
@@ -116,6 +119,15 @@ Codex:
 ```text
 ~/.codex/skills/{compforge,oopforge}
 ```
+
+Antigravity:
+
+```text
+~/.gemini/config/skills/{compforge,oopforge}
+```
+
+Bootstrap makes the Antigravity links itself, so the result is the same for a
+specialist released before it knew that directory.
 
 An occupied destination with a different target or a non-symlink blocks the
 entire apply preflight. FuseForge reports manual repair guidance and preserves

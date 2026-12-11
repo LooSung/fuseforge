@@ -13,7 +13,7 @@ code, tests, configuration, the shared contract, or coordinator state.
 
 Use for a pull request, branch, pasted diff, or working tree whose changed
 files fall in both tracks. A change in one track only stops and names
-`/compforge:review` or `/oopforge:review` (Codex:
+`/compforge:review` or `/oopforge:review` (Codex and Antigravity:
 `Use Compforge review:` or `Use OOPforge review:`). A review of a plan or a
 shared contract without a code change is Consult's Review mode.
 
@@ -44,8 +44,9 @@ For each track, read its own pack's review workflow and report which file was
 read:
 
 - frontend: the loaded Compforge skill's `workflow/review.md` — in a
-  skill-directory install `~/.claude/skills/compforge/workflow/review.md` or
-  `~/.codex/skills/compforge/workflow/review.md`;
+  skill-directory install `~/.claude/skills/compforge/workflow/review.md`,
+  `~/.codex/skills/compforge/workflow/review.md`, or
+  `~/.gemini/config/skills/compforge/workflow/review.md`;
 - backend: the loaded OOPforge skill's `workflow/review.md` at the same places.
 
 Run each track as its own review, both at the same time — a fresh agent per

@@ -21,7 +21,7 @@ fail() {
 
 reset_home() {
   rm -rf "$FAKE_HOME"
-  mkdir -p "$FAKE_HOME/.claude" "$FAKE_HOME/.codex"
+  mkdir -p "$FAKE_HOME/.claude" "$FAKE_HOME/.codex" "$FAKE_HOME/.gemini/config"
 }
 
 # A pack that satisfies inspect_pack in scripts/setup/lib/common.sh. Without one,
@@ -92,7 +92,8 @@ expected_links() {
   printf '%s\n' \
     "$FAKE_HOME/.claude/skills/fuseforge" \
     "$FAKE_HOME/.claude/commands/fuseforge" \
-    "$FAKE_HOME/.codex/skills/fuseforge"
+    "$FAKE_HOME/.codex/skills/fuseforge" \
+    "$FAKE_HOME/.gemini/config/skills/fuseforge"
 }
 
 printf '==> FuseForge install smoke\n\n'
@@ -113,7 +114,7 @@ else
   fail "--dry-run printed no planned actions"
 fi
 
-# 2. Install creates exactly the three expected links and nothing else.
+# 2. Install creates exactly the four expected links and nothing else.
 reset_home
 run_install
 missing=0
@@ -124,16 +125,16 @@ while read -r link; do
   fi
 done <<<"$(expected_links)"
 if [ "$missing" -eq 0 ]; then
-  pass "install creates all three links"
+  pass "install creates all four links"
 else
   fail "install did not create every link"
 fi
 
 actual_count="$(find "$FAKE_HOME" -type l | wc -l | tr -d ' ')"
-if [ "$actual_count" = "3" ]; then
+if [ "$actual_count" = "4" ]; then
   pass "install creates no extra symlink"
 else
-  fail "expected 3 symlinks, found $actual_count"
+  fail "expected 4 symlinks, found $actual_count"
 fi
 
 if [ "$(readlink "$FAKE_HOME/.claude/skills/fuseforge")" = "$PACK_DIR/skills" ]; then
@@ -185,9 +186,9 @@ fi
 
 # 7. Absent harness directories are skipped rather than created.
 reset_home
-rm -rf "$FAKE_HOME/.codex"
+rm -rf "$FAKE_HOME/.codex" "$FAKE_HOME/.gemini"
 run_install
-if [ ! -e "$FAKE_HOME/.codex" ]; then
+if [ ! -e "$FAKE_HOME/.codex" ] && [ ! -e "$FAKE_HOME/.gemini" ]; then
   pass "absent harness directories are not created"
 else
   fail "install created a harness directory that did not exist"
@@ -202,6 +203,16 @@ if [ -L "$FAKE_HOME/.codex/skills/fuseforge" ]; then
   pass "INSTALL_CODEX=1 installs into an absent harness"
 else
   fail "INSTALL_CODEX=1 did not install"
+fi
+
+reset_home
+rm -rf "$FAKE_HOME/.gemini"
+env HOME="$FAKE_HOME" INSTALL_ANTIGRAVITY=1 bash "$PACK_DIR/scripts/setup/install.sh" \
+  >"$WORK/out" 2>&1
+if [ "$(readlink "$FAKE_HOME/.gemini/config/skills/fuseforge" 2>/dev/null)" = "$PACK_DIR/skills" ]; then
+  pass "INSTALL_ANTIGRAVITY=1 installs into an absent harness"
+else
+  fail "INSTALL_ANTIGRAVITY=1 did not install"
 fi
 
 # 9. Uninstall removes its own links and keeps a foreign one and the source.
@@ -242,8 +253,8 @@ reset_home
 run_install
 env HOME="$FAKE_HOME" bash "$PACK_DIR/scripts/setup/install.sh" update >"$WORK/out" 2>&1
 actual_count="$(find "$FAKE_HOME" -type l | wc -l | tr -d ' ')"
-if [ "$actual_count" = "3" ]; then
-  pass "update leaves exactly the three links"
+if [ "$actual_count" = "4" ]; then
+  pass "update leaves exactly the four links"
 else
   fail "update left $actual_count symlinks"
 fi
@@ -391,23 +402,24 @@ link_snapshot() {
   done
 }
 
-# 17. A fresh run links all three packs in Claude Code and Codex.
+# 17. A fresh run links all three packs in Claude Code, Codex, and Antigravity.
 reset_home
 if run_quickstart; then
   missing=0
   for pack in fuseforge compforge oopforge; do
-    for link in .claude/skills/$pack .claude/commands/$pack .codex/skills/$pack; do
+    for link in .claude/skills/$pack .claude/commands/$pack .codex/skills/$pack \
+      .gemini/config/skills/$pack; do
       if [ ! -L "$FAKE_HOME/$link" ]; then
         missing=1
         printf '      missing link: %s\n' "$link"
       fi
     done
   done
-  if [ "$missing" -eq 0 ] && [ "$(link_snapshot | wc -l | tr -d ' ')" = "9" ] &&
+  if [ "$missing" -eq 0 ] && [ "$(link_snapshot | wc -l | tr -d ' ')" = "12" ] &&
     [ "$(readlink "$FAKE_HOME/.claude/skills/fuseforge")" = "$FAKE_HOME/.fuseforge/skills" ]; then
     pass "quickstart links FuseForge and both specialists everywhere"
   else
-    fail "quickstart did not produce exactly the nine expected links"
+    fail "quickstart did not produce exactly the twelve expected links"
   fi
 else
   fail "quickstart failed on a clean home"
@@ -422,10 +434,21 @@ else
   fail "quickstart rerun was not clean"
 fi
 
+# 18b. Without ~/.gemini/config, the quickstart links nothing for Antigravity
+# and does not create the directory.
+reset_home
+rm -rf "$FAKE_HOME/.gemini"
+if run_quickstart && [ ! -e "$FAKE_HOME/.gemini" ] &&
+  [ "$(link_snapshot | wc -l | tr -d ' ')" = "9" ]; then
+  pass "quickstart leaves an absent Antigravity alone"
+else
+  fail "quickstart touched ~/.gemini on a machine without Antigravity"
+fi
+
 # 19. FUSEFORGE_SPECIALISTS=0 installs FuseForge alone.
 reset_home
 if run_quickstart FUSEFORGE_SPECIALISTS=0 &&
-  [ "$(link_snapshot | wc -l | tr -d ' ')" = "3" ] &&
+  [ "$(link_snapshot | wc -l | tr -d ' ')" = "4" ] &&
   [ ! -e "$FAKE_HOME/.compforge" ] && [ ! -e "$FAKE_HOME/.oopforge" ]; then
   pass "FUSEFORGE_SPECIALISTS=0 installs FuseForge alone"
 else

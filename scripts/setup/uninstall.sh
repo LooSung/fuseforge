@@ -38,7 +38,7 @@ rm_link() {
 
 cyan "==> FuseForge uninstall"
 
-for harness in claude codex; do
+for harness in claude codex antigravity; do
   while IFS='|' read -r destination source; do
     [ -n "$destination" ] || continue
     rm_link "$destination" "$PACK_DIR/$source"

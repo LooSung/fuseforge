@@ -119,6 +119,18 @@ preflight_link "Claude OOPforge commands" "$HOME/.claude/commands/oopforge" "$OO
 preflight_link "Codex Compforge skills" "$HOME/.codex/skills/compforge" "$COMP_ROOT/skills"
 preflight_link "Codex OOPforge skills" "$HOME/.codex/skills/oopforge" "$OOP_ROOT/skills"
 
+# Antigravity is linked only where it is set up, as install.sh decides for
+# FuseForge itself: creating ~/.gemini/config here would make every later
+# install treat the machine as an Antigravity one.
+antigravity_wanted() {
+  [ -d "$HOME/.gemini/config" ] || [ "${INSTALL_ANTIGRAVITY:-0}" = 1 ]
+}
+
+if antigravity_wanted; then
+  preflight_link "Antigravity Compforge skills" "$HOME/.gemini/config/skills/compforge" "$COMP_ROOT/skills"
+  preflight_link "Antigravity OOPforge skills" "$HOME/.gemini/config/skills/oopforge" "$OOP_ROOT/skills"
+fi
+
 printf '\n'
 if [ "$BLOCKED" -eq 1 ]; then
   printf 'Bootstrap blocked. No changes were made.\n'
@@ -206,6 +218,26 @@ install_specialist_links() {
 
 install_specialist_links "Compforge" "$COMP_ROOT"
 install_specialist_links "OOPforge" "$OOP_ROOT"
+
+# Antigravity reads global skills from ~/.gemini/config/skills. Linking here,
+# rather than through the specialist's installer, gives the same result for a
+# specialist released before it knew that directory.
+create_antigravity_skill_link() {
+  local source="$1"
+  local destination="$2"
+
+  if [ -L "$destination" ]; then
+    return
+  fi
+  mkdir -p "$(dirname "$destination")"
+  ln -s "$source" "$destination"
+  printf 'Linked Antigravity skills: %s -> %s\n' "$destination" "$source"
+}
+
+if antigravity_wanted; then
+  create_antigravity_skill_link "$COMP_ROOT/skills" "$HOME/.gemini/config/skills/compforge"
+  create_antigravity_skill_link "$OOP_ROOT/skills" "$HOME/.gemini/config/skills/oopforge"
+fi
 
 if ! env COMPFORGE_HOME="$COMP_ROOT" bash "$COMP_ROOT/scripts/setup/doctor.sh"; then
   printf 'Compforge doctor failed. Existing installations were not changed or removed.\n' >&2

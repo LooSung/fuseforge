@@ -23,6 +23,9 @@ fuseforge_link_plan() {
     codex)
       printf '%s\n' "$HOME/.codex/skills/fuseforge|skills"
       ;;
+    antigravity)
+      printf '%s\n' "$HOME/.gemini/config/skills/fuseforge|skills"
+      ;;
     *)
       printf 'Unknown harness: %s\n' "$harness" >&2
       return 2
@@ -41,6 +44,7 @@ fuseforge_harness_dir() {
   case "$harness" in
     claude) printf '%s\n' "$HOME/.claude" ;;
     codex) printf '%s\n' "$HOME/.codex" ;;
+    antigravity) printf '%s\n' "$HOME/.gemini/config" ;;
     *)
       printf 'Unknown harness: %s\n' "$harness" >&2
       return 2
@@ -52,6 +56,7 @@ fuseforge_harness_label() {
   case "$1" in
     claude) printf '%s\n' "Claude Code" ;;
     codex) printf '%s\n' "Codex CLI" ;;
+    antigravity) printf '%s\n' "Antigravity" ;;
     *) printf '%s\n' "$1" ;;
   esac
 }

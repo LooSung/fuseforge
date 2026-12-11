@@ -155,6 +155,7 @@ def check_required_paths(root: Path) -> None:
         "skills/coordination/connected-verification.md",
         "docs/setup/claude-code.md",
         "docs/setup/codex.md",
+        "docs/setup/antigravity.md",
         "docs/reference/support-scope.md",
         "docs/setup/install.md",
     )
@@ -197,6 +198,13 @@ def check_setup_parity(root: Path) -> None:
     # or go unreported by doctor, so all three read one shared plan.
     common = (root / "scripts/setup/lib/common.sh").read_text(encoding="utf-8")
     assert "fuseforge_link_plan()" in common, "common.sh must define the link plan"
+    for link in (
+        "$HOME/.claude/skills/fuseforge|skills",
+        "$HOME/.claude/commands/fuseforge|commands",
+        "$HOME/.codex/skills/fuseforge|skills",
+        "$HOME/.gemini/config/skills/fuseforge|skills",
+    ):
+        assert link in common, f"the link plan must hold {link}"
     for relative in (
         "scripts/setup/install.sh",
         "scripts/setup/uninstall.sh",

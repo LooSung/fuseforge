@@ -65,8 +65,8 @@ A request to compare options or recommend one is always Proposal, even when
 it is phrased as a question.
 
 A request to review a finished change — a pull request, branch, diff, or the
-working tree — is not Consult. Name `/fuseforge:review` (Codex:
-`Use FuseForge review:`) and stop.
+working tree — is not Consult. Name `/fuseforge:review` (Codex and
+Antigravity: `Use FuseForge review:`) and stop.
 
 If the user asks to "review and fix" or "advise and then implement", complete
 Review or Answer only. Offer Craft as a separate next action. Do not change

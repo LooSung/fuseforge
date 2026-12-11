@@ -15,6 +15,12 @@ future plans, private backlogs, and unsupported claims do not belong here.
   change is applied, and judgment calls go in a second commit that can be
   reverted alone. It never changes application source, tests, or tool
   settings (slice 18).
+- Antigravity support, through one skill link. The installer links
+  `~/.gemini/config/skills/fuseforge` when `~/.gemini/config` exists or
+  `INSTALL_ANTIGRAVITY=1`, bootstrap links the two specialists beside it, and
+  doctor checks all three. Call it as on Codex:
+  `Use FuseForge <command>: <request>`. On the `agy` CLI the Craft and Consult
+  activation probes passed; nothing past them has run there (slice 19).
 
 ### Removed
 

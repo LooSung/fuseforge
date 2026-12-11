@@ -1,6 +1,7 @@
 # FuseForge Install
 
-Status: **Experimental; verified on 2026-08-27 for Claude Code and Codex CLI**.
+Status: **Experimental; verified on 2026-08-27 for Claude Code and Codex CLI,
+and on 2026-12-11 for Antigravity**.
 
 FuseForge is a policy pack. Installing it means placing its canonical
 [`skills/`](../../skills/) directory where a harness looks for agent skills. The
@@ -62,14 +63,16 @@ to read `skills/workflow/craft.md`. Use `~/.fuseforge` to match the sibling
 ```
 
 By default a harness is installed only when its config directory exists. Set
-`INSTALL_CLAUDE=1` or `INSTALL_CODEX=1` to install anyway.
+`INSTALL_CLAUDE=1`, `INSTALL_CODEX=1`, or `INSTALL_ANTIGRAVITY=1` to install
+anyway. Antigravity's directory is `~/.gemini/config`.
 
-The installer creates only these three symlinks and writes nothing else:
+The installer creates only these four symlinks and writes nothing else:
 
 | Harness | Link |
 |---|---|
 | Claude Code | `~/.claude/skills/fuseforge`, `~/.claude/commands/fuseforge` |
 | Codex CLI | `~/.codex/skills/fuseforge` |
+| Antigravity | `~/.gemini/config/skills/fuseforge` |
 
 It never replaces a path that is not a symlink, even with `--force`, and it never
 replaces a symlink pointing at another checkout without `--force`.
@@ -83,6 +86,7 @@ bootstrap. The installer is a convenience. These commands are equivalent:
 ln -s ~/.fuseforge/skills ~/.claude/skills/fuseforge
 ln -s ~/.fuseforge/commands ~/.claude/commands/fuseforge
 ln -s ~/.fuseforge/skills ~/.codex/skills/fuseforge
+mkdir -p ~/.gemini/config/skills && ln -s ~/.fuseforge/skills ~/.gemini/config/skills/fuseforge
 ```
 
 ## Confirm activation
@@ -96,8 +100,8 @@ Assumptions
 Selection Gate
 ```
 
-See [`claude-code.md`](claude-code.md) and [`codex.md`](codex.md) for the
-per-harness invocation.
+See [`claude-code.md`](claude-code.md), [`codex.md`](codex.md), and
+[`antigravity.md`](antigravity.md) for the per-harness invocation.
 
 ## Specialist packs
 

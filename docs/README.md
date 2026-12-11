@@ -18,6 +18,7 @@ canonical policy remains under [`../skills/`](../skills/).
 - [Specialist pack bootstrap](setup/bootstrap.md)
 - [Claude Code](setup/claude-code.md)
 - [Codex CLI](setup/codex.md)
+- [Antigravity](setup/antigravity.md)
 - [Harness guardrails for long or parallel runs](setup/harness-guardrails.md)
 
 ## Reference
@@ -44,7 +45,7 @@ canonical policy remains under [`../skills/`](../skills/).
 
 Every slice plan and evidence record is indexed in
 [planning/implementation/README.md](planning/implementation/README.md). Slices 1
-through 18 are implemented.
+through 19 are implemented.
 
 ## Verification
 

@@ -166,6 +166,7 @@ if [ "$SCOPE" = "all" ]; then
   printf '\nFuseForge itself\n\n'
   tally_self claude
   tally_self codex
+  tally_self antigravity
 
   if [ "$SELF_BROKEN" -eq 1 ]; then
     printf '\n  FuseForge is partly installed. Run scripts/setup/install.sh --force\n'
@@ -193,6 +194,11 @@ start_harness "Codex CLI"
 tally_link "Compforge skills" "$HOME/.codex/skills/compforge" "$COMP_ROOT/skills"
 tally_link "OOPforge skills" "$HOME/.codex/skills/oopforge" "$OOP_ROOT/skills"
 end_harness "Codex CLI"
+
+start_harness "Antigravity"
+tally_link "Compforge skills" "$HOME/.gemini/config/skills/compforge" "$COMP_ROOT/skills"
+tally_link "OOPforge skills" "$HOME/.gemini/config/skills/oopforge" "$OOP_ROOT/skills"
+end_harness "Antigravity"
 
 printf '\n'
 if [ -n "$READY_HARNESSES" ]; then

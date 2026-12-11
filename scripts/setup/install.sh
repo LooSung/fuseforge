@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # FuseForge installer
-# Symlinks this checkout into detected Claude Code and Codex CLI skill
-# directories. It never installs the specialist packs; that is
+# Symlinks this checkout into detected Claude Code, Codex CLI, and Antigravity
+# skill directories. It never installs the specialist packs; that is
 # scripts/setup/bootstrap.sh.
 #
 # Usage:
@@ -14,6 +14,7 @@
 # Environment:
 #   INSTALL_CLAUDE=1  Install even when ~/.claude is absent
 #   INSTALL_CODEX=1   Install even when ~/.codex is absent
+#   INSTALL_ANTIGRAVITY=1  Install even when ~/.gemini/config is absent
 
 set -euo pipefail
 
@@ -37,6 +38,7 @@ Usage:
 Environment:
   INSTALL_CLAUDE=0|1  Set 1 to install even when ~/.claude is missing
   INSTALL_CODEX=0|1   Set 1 to install even when ~/.codex is missing
+  INSTALL_ANTIGRAVITY=0|1  Set 1 to install even when ~/.gemini/config is missing
 
 This installs FuseForge only. Run scripts/setup/bootstrap.sh for the Compforge
 and OOPforge specialist packs.
@@ -61,7 +63,7 @@ while [ "$#" -gt 0 ]; do
   shift
 done
 
-for name in INSTALL_CLAUDE INSTALL_CODEX; do
+for name in INSTALL_CLAUDE INSTALL_CODEX INSTALL_ANTIGRAVITY; do
   case "${!name:-0}" in
     0|1) ;;
     *)
@@ -161,11 +163,12 @@ fi
 
 install_harness claude INSTALL_CLAUDE
 install_harness codex INSTALL_CODEX
+install_harness antigravity INSTALL_ANTIGRAVITY
 
 printf '\n'
 if [ "$HARNESSES" -eq 0 ]; then
   yellow "No harness directory was found."
-  yellow "Set INSTALL_CLAUDE=1 or INSTALL_CODEX=1 to install anyway."
+  yellow "Set INSTALL_CLAUDE=1, INSTALL_CODEX=1, or INSTALL_ANTIGRAVITY=1 to install anyway."
   exit 1
 fi
 

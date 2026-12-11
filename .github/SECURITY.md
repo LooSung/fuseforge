@@ -18,7 +18,7 @@ packaged agent instructions, and the coordination policy that tells an agent
 which files it may create.
 
 The following belong to their own projects: Claude Code, Codex CLI,
-Compforge, OOPforge, and any framework or dependency chosen for a
+Antigravity, Compforge, OOPforge, and any framework or dependency chosen for a
 generated product. Report those to the relevant vendor.
 
 A coordination policy defect that could cause an agent to write outside an
