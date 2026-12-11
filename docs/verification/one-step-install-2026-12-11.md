@@ -12,6 +12,7 @@ fetched from their GitHub URLs in the catalog.
 | Step | Result |
 |---|---|
 | `claude plugin install fuseforge@forge` | `(+ 2 dependencies: oopforge, compforge)`; all three enabled |
+| The README's two lines, from GitHub on the day of v0.13.0 | All three installed; FuseForge's commands load |
 | Update of a FuseForge 0.12.0 installed alone, from a local copy of the catalog | Updated and still loads; no pack added |
 | Install of OOPforge alone | Still installs alone |
 | Uninstall of FuseForge, from a local copy of the catalog | Both packs stay until `claude plugin prune` |

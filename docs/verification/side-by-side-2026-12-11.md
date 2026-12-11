@@ -11,7 +11,7 @@
 - Requests: in Korean, summarized here in English. Each question was answered
   once, with "yes, on a new branch, to the end".
 
-## The released wording
+## The wording in 0.13.0
 
 Criteria fixed before the runs, one run per row; all passed.
 
@@ -25,18 +25,26 @@ Criteria fixed before the runs, one run per row; all passed.
 
 The `Route:` line was missing in two runs, both with several separate jobs.
 
+## Branch names, fixed in 0.13.1
+
+In 3 of the 11 runs where FuseForge proposed a branch, the name began with
+`feat/`. The rule now asks for full names and for who creates the branch. Nine
+runs of the new text did both: three larger jobs, eight times up to the
+question, and the feature on both sides once to the end, which again started
+two agents.
+
 ## Time and cost
 
 | Request | One session, in order | One agent per part |
 |---|---|---|
 | Review two one-line branches | 37 s, $0.39; 45 s, $0.43 | 64 s, $0.75 |
 | Three small jobs, 5 files | 77 s, $0.64; 83 s, $0.69 | 88 s, $0.93 |
-| A feature on both sides, 9–11 files | 123 s, $0.86 | 127 s, $1.21; 138 s, $1.15; 141 s, $1.33 |
+| A feature on both sides, 8–11 files | 123 s, $0.86 | 120 s, $1.05; 127 s, $1.21; 138 s, $1.15; 141 s, $1.33 |
 | Three larger jobs | 241 s, $1.39; 19 files, 47 tests | 208 s, $2.22; 26 files, 90 tests |
 
 Each entry is one run, from the request to the final report. Agents finished
-sooner only on the largest request, by 13%, and cost 33–92% more everywhere. So
-the rule keeps work of about ten files or fewer in one session.
+clearly sooner only on the largest request, by 13%, and cost 22–92% more
+everywhere. So the rule keeps work of about ten files or fewer in one session.
 
 Two earlier wordings produced most of these runs. The first left the choice to
 the agent's sense of a small part and started no agent in four of four. The
@@ -46,9 +54,9 @@ second always split and started them every time.
 
 - One run per entry, one project, one model, one effort. This is not a
   distribution, and the ten-file line is a choice.
-- The largest request reached its end only with the second wording; the released
-  one was run up to the question. A feature on both sides that asks for neither
-  way was not run with the released one.
+- The largest request reached its end only with the second wording; the
+  released ones were run up to the question. A feature on both sides that asks
+  for neither way was not run with them.
 - Not run: `test`; more than three agents; a part sent to Orca; a Gradle or
   Maven project; an agent that returns a question or a changed API; both tracks
   of Design, Implement, `refactor`, or one `review` at the same time.

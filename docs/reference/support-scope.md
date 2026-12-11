@@ -57,7 +57,8 @@ Those runs ended at the specialist's first stop.
 Side by side was added in slice 17. On one scratch project, live Claude Code
 runs started one agent per part for a feature on both sides, and none for small
 jobs or a small review: [side by side](../verification/side-by-side-2026-12-11.md).
-It costs more than one session, and finished sooner only on the largest request.
+It costs more than one session, and finished clearly sooner only on the largest
+request.
 `test`, Gradle and Maven projects, Orca, both tracks of Design, Implement, or
 `refactor` at the same time, Codex CLI, and Cursor Agent are not exercised.
 

@@ -6,6 +6,15 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-11
+
+### Fixed
+
+- Side by side: on `main`, `develop`, or the default branch, the one question
+  now proposes a branch named in full (`feature/…`, `refactor/…`, or
+  `bugfix/…`) and asks who creates it, as Compforge and OOPforge do. It could
+  propose `feat/…` before.
+
 ## [0.13.0] - 2026-12-11
 
 FuseForge is the one place to start: one install, one set of commands for either

@@ -27,6 +27,7 @@ SIDE_MARKERS = (
     "Two or more parts that together change more than about ten files run side by side.",
     "Do smaller work in order in this session, server first",
     "When the user asks for one way or the other, do that.",
+    "propose a new one, named in full (`feature/…`, `refactor/…`, or `bugfix/…`)",
     "That answer covers every part.",
     "**Start one agent per part, all in the same message**",
     "the only files it may write",

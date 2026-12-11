@@ -1,6 +1,6 @@
 ---
 name: test
-description: Verify, write, or strengthen tests on both sides of a full-stack app, the backend with OOPforge and then the frontend with Compforge. A one-side request goes to that pack's own test.
+description: Verify, write, or strengthen tests on both sides of a full-stack app, the backend with OOPforge and the frontend with Compforge. A one-side request goes to that pack's own test.
 argument-hint: "[what to test]"
 ---
 
@@ -71,8 +71,11 @@ without being asked.
    start the next when it reports done. When the user asks for one way or the
    other, do that.
 3. **Ask once.** Show the split and the branch to work on in one message, and
-   stop. That answer covers every part. Skip this when the request already
-   approved the work and the branch, or when the parts only read.
+   stop. On `main`, `develop`, or the default branch, propose a new one, named
+   in full (`feature/…`, `refactor/…`, or `bugfix/…`), and ask whether you
+   create it or the user does. That answer covers every part. Skip this when
+   the request already approved the work and the branch, or when the parts only
+   read.
 4. **Start one agent per part, all in the same message**, at most four at once,
    on that branch. Tell each agent:
    - to invoke `compforge:test` or `oopforge:test` first, with the

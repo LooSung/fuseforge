@@ -11,7 +11,7 @@ one agent per part, and compare the results.
 
 ## Evidence
 
-- `scripts/ci/check-route.py` passes. In a copy of the repository, each of 83
+- `scripts/ci/check-route.py` passes. In a copy of the repository, each of 84
   single changes to either rule, its place in a command, or the command files
   made it fail.
 - Live runs met criteria fixed before them, and measured time and cost against
