@@ -63,6 +63,8 @@ jobs:
         run: python3 scripts/ci/check-review.py
       - name: Check refactor
         run: python3 scripts/ci/check-refactor.py
+      - name: Check audit
+        run: python3 scripts/ci/check-audit.py
       - name: Check route
         run: python3 scripts/ci/check-route.py
 

@@ -8,6 +8,7 @@
     "workflow/jira.md",
     "workflow/review.md",
     "workflow/refactor.md",
+    "workflow/audit.md",
     "workflow/crucible.md",
     "coordination/logical-workspace.md",
     "coordination/shared-contract.md",

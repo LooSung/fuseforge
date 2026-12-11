@@ -4,10 +4,11 @@ Contents: Pick the side first · Side by side
 
 Status: **Experimental**.
 
-Every Claude Code command decides which side a request belongs to before it
-reads anything else. This file is the source of that rule. Each
-`commands/<command>.md` carries a copy, because a plugin install asks before
-every pack file it reads; `scripts/ci/check-route.py` keeps the copies equal.
+Every Claude Code command but `audit`, which has no side, decides which side a
+request belongs to before it reads anything else. This file is the source of
+that rule. Each of those `commands/<command>.md` files carries a copy, because
+a plugin install asks before every pack file it reads;
+`scripts/ci/check-route.py` keeps the copies equal.
 
 ## Pick the side first
 

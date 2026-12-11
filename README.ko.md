@@ -70,6 +70,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 /fuseforge:consult 에러 코드를 공유 계약에 넣어야 할까?
 /fuseforge:jira DEMO-12의 프론트·백엔드 하위 작업을 써줘
 /fuseforge:crucible 일정 생성 슬라이스를 계획부터 정리·테스트까지 진행해줘
+/fuseforge:audit AGENTS.md와 CLAUDE.md를 코드와 대조해서 고쳐줘
 ```
 
 | 하니스 | 호출 방법 |
@@ -85,9 +86,10 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 | `jira` | 풀스택 Jira 카드 1개, 또는 에픽·스토리 하나의 `[F.E]`·`[B.E]` 하위 작업 | 해당 이슈 외의 변경, 자체 템플릿 복사 |
 | `review` | 두 트랙에 걸친 변경 1건을 트랙별 전문 팩 리뷰 규칙으로, 그리고 두 쪽이 어긋난 곳까지 | 코드 변경, 다른 팩 규칙으로 트랙 판단 |
 | `refactor` | 두 트랙의 동작 보존 정리, 트랙별 전문 팩 리팩터 규칙, 두 쪽 사이 API는 고정 | 승인 전 수정, 동작·API 변경 |
+| `audit` | 저장소의 에이전트 지침 파일(`AGENTS.md`, `CLAUDE.md`, 규칙 파일)을 코드·문서와 대조해 고치고 커밋 두 개로 나눔 | 앱 코드·도구 설정 변경, 파일을 줄이려고 규칙 삭제 |
 | `test` (Claude Code 전용) | 두 쪽의 테스트를 각 전문 팩의 테스트 규칙으로 | 테스트 직접 작성, 통과한 테스트를 두 쪽이 연결된다는 증거로 제시 |
 
-Claude Code에서는 어느 명령이든 프론트엔드나 백엔드 한쪽만의 작업도 받아 해당 전문
+Claude Code에서는 `audit`을 뺀 어느 명령이든 프론트엔드나 백엔드 한쪽만의 작업도 받아 해당 전문
 팩의 같은 명령으로 넘긴다. Codex CLI와 Cursor Agent에서는 전문 팩을 직접 부른다.
 
 ### 여러 작업을 동시에

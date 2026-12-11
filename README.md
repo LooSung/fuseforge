@@ -70,6 +70,7 @@ product. Using two existing repositories together is not implemented yet.
 /fuseforge:consult Should the error codes live in the shared contract?
 /fuseforge:jira Write the frontend and backend child tasks of DEMO-12
 /fuseforge:crucible Plan, build, clean up, and test the schedule-creation slice
+/fuseforge:audit Check AGENTS.md and CLAUDE.md against the code and fix them
 ```
 
 | Harness | How to call |
@@ -85,9 +86,10 @@ product. Using two existing repositories together is not implemented yet.
 | `jira` | One full-stack Jira card, or the `[F.E]` and `[B.E]` children of one epic or story | Writes anything but those issues, or copies its own template |
 | `review` | One finished change in both tracks: each track by its own pack's review rules, plus cross-stack mismatches | Changes code, or judges one track by the other pack's rules |
 | `refactor` | Behavior-preserving cleanup in both tracks, each by its own pack's refactor rules, with the API between them frozen | Edits before your approval, or changes behavior or the API |
+| `audit` | A repository's agent instruction files (`AGENTS.md`, `CLAUDE.md`, rule files): checked against its code and docs, then fixed in two commits | Changes app code or tool settings, or cuts a rule to make a file shorter |
 | `test` (Claude Code only) | Tests on both sides, each by its own pack's test rules | Writes tests itself, or calls passing tests proof that the two sides connect |
 
-In Claude Code, every command also takes frontend-only or backend-only work and
+In Claude Code, every command but `audit` also takes frontend-only or backend-only work and
 hands it to that pack's own command. In Codex CLI and Cursor Agent, call that
 pack directly.
 

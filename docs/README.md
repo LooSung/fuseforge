@@ -45,7 +45,7 @@ canonical policy remains under [`../skills/`](../skills/).
 
 Every slice plan and evidence record is indexed in
 [planning/implementation/README.md](planning/implementation/README.md). Slices 1
-through 17 are implemented.
+through 18 are implemented.
 
 ## Verification
 
@@ -61,6 +61,7 @@ through 17 are implemented.
 - [Refactor](verification/refactor-2026-11-25.md)
 - [One-side hand-over](verification/route-2026-12-11.md)
 - [Side by side](verification/side-by-side-2026-12-11.md)
+- [Audit](verification/audit-2026-12-11.md)
 
 ## Governance
 

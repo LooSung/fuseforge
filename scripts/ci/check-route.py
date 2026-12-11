@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the route rule: every Claude Code command carries route.md's copy."""
+"""Validate the route rule: every Claude Code command with a side carries route.md's copy."""
 
 from __future__ import annotations
 
@@ -20,6 +20,10 @@ AFTER_RULE = {
     "review": [SIDE, *WORKFLOW_ONLY],
     "test": [SIDE],
 }
+NO_SIDE = ("audit",)
+NO_SIDE_HEADING = "## No side"
+NO_SIDE_SOURCE = "Every Claude Code command but `audit`, which has no side,"
+ROUTE_LINE = "`Route: "
 SIDE_MARKERS = (
     "is the recommended way to work",
     "Do it without being asked.",
@@ -71,6 +75,19 @@ def check_order(command: str) -> None:
         raise AssertionError(f"{path} must keep this order: {', '.join(markers)}")
 
 
+def check_no_side(command: str) -> None:
+    """A command without a side says so, and carries no part of the rule."""
+    path = f"commands/{command}.md"
+    text = read(path)
+    for marker in (RULE, SIDE, ROUTE_LINE, "## Both sides"):
+        if marker in text:
+            raise AssertionError(f"{path} has no side and must not carry '{marker}'")
+    markers = [PROBE, NO_SIDE_HEADING, WORKFLOW_READ, REQUEST]
+    positions = [text.find(marker) for marker in markers]
+    if -1 in positions or positions != sorted(positions):
+        raise AssertionError(f"{path} must keep this order: {', '.join(markers)}")
+
+
 def check_side_by_side(command: str) -> None:
     """The copy is exact below route.md's first line, which each command words itself."""
     path = f"commands/{command}.md"
@@ -94,13 +111,24 @@ def main() -> None:
     commands = sorted(path.stem for path in (ROOT / "commands").glob("*.md"))
     if "test" not in commands:
         raise AssertionError("commands/test.md is missing")
-    for command in commands:
+    missing = [command for command in NO_SIDE if command not in commands]
+    if missing:
+        raise AssertionError(f"no-side command missing: {', '.join(missing)}")
+    if NO_SIDE_SOURCE not in " ".join(read(SOURCE).split()):
+        raise AssertionError(f"{SOURCE} must name the commands without a side")
+    sided = [command for command in commands if command not in NO_SIDE]
+    for command in sided:
         check_rule(command)
         check_order(command)
+    for command in NO_SIDE:
+        check_no_side(command)
     check_side_rule()
     for command in AFTER_RULE:
         check_side_by_side(command)
-    print(f"PASS route rule in {len(commands)} commands")
+    print(
+        f"PASS route rule in {len(sided)} commands; "
+        f"no side: {', '.join(NO_SIDE)}"
+    )
 
 
 if __name__ == "__main__":

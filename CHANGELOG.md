@@ -6,6 +6,16 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+### Added
+
+- `/fuseforge:audit` (Codex and Cursor: `Use FuseForge audit:`) checks a
+  repository's agent instruction files (`AGENTS.md`, `CLAUDE.md`, rule files)
+  against its code and docs, then fixes them. It works in any repository, has
+  no frontend or backend side, and does not stop for approval: every verified
+  change is applied, and judgment calls go in a second commit that can be
+  reverted alone. It never changes application source, tests, or tool
+  settings (slice 18).
+
 ## [0.13.1] - 2026-12-11
 
 ### Fixed

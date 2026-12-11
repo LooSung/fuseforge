@@ -17,10 +17,11 @@
 - [Slice 15 plan](implementation-slice-15-plan.md) and [evidence](implementation-slice-15.md)
 - [Slice 16 plan](implementation-slice-16-plan.md) and [evidence](implementation-slice-16.md)
 - [Slice 17 plan](implementation-slice-17-plan.md) and [evidence](implementation-slice-17.md)
+- [Slice 18 plan](implementation-slice-18-plan.md) and [evidence](implementation-slice-18.md)
 
 Each slice preserves its approved scope and checkpoint evidence.
 
-Slices 1 through 17 are implemented and statically verified. This pack contains no
+Slices 1 through 18 are implemented and statically verified. This pack contains no
 calendar application source by design.
 
 The coordinator flow has since been executed once end to end against a separate
@@ -59,3 +60,6 @@ Slice 16 makes one FuseForge install set up all three packs. Evidence:
 
 Slice 17 recommends running the parts of a request at the same time. Evidence:
 [slice 17](implementation-slice-17.md).
+
+Slice 18 adds `/fuseforge:audit`, the one workflow outside full-stack
+coordination. Evidence: [slice 18](implementation-slice-18.md).

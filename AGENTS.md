@@ -22,10 +22,10 @@ FuseForge has coordinated: one slice, one stack pair, one harness.
 | Path | Holds |
 |---|---|
 | `skills/SKILL.md` | Entry point; routes each request to its workflow file |
-| `skills/workflow/` | `craft.md`, `consult.md`, `jira.md`, `review.md`, `refactor.md`, `crucible.md`, and `route.md` |
+| `skills/workflow/` | `craft.md`, `consult.md`, `jira.md`, `review.md`, `refactor.md`, `audit.md`, `crucible.md`, and `route.md` |
 | `skills/coordination/` | Workspace, shared contract, delegation (Design, Implement, Refactor, Test), stage barrier, connected verification |
 | `skills/stability.json` | Interface maturity, explained in `docs/reference/skill-stability.md` |
-| `commands/` | Claude Code entry points; each carries a copy of the rule in `skills/workflow/route.md`, so edit that file first |
+| `commands/` | Claude Code entry points; each but `audit.md` carries a copy of the rule in `skills/workflow/route.md`, so edit that file first |
 | `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/` | Harness packaging only; `.claude-plugin/marketplace.json` is the `forge` catalog of all three packs, kept identical across the three repositories except for which entry is `./` |
 | `scripts/setup/` | `quickstart.sh` installs all three packs; `install.sh` installs FuseForge and `bootstrap.sh` the **specialists**, unlike the sibling packs |
 | `scripts/ci/` | Packaging, policy, and smoke checks |
@@ -53,6 +53,7 @@ python3 scripts/ci/check-jira.py
 python3 scripts/ci/check-crucible.py
 python3 scripts/ci/check-review.py
 python3 scripts/ci/check-refactor.py
+python3 scripts/ci/check-audit.py
 python3 scripts/ci/check-route.py
 bash scripts/ci/bootstrap-smoke.sh
 bash scripts/ci/install-smoke.sh
@@ -67,6 +68,10 @@ bash scripts/ci/install-smoke.sh
   Specialists do that inside their own work target. Consult never implements
   product behavior. Specialist bootstrap is an explicit script, never an implicit
   Craft mutation.
+- Audit is the one workflow outside full-stack coordination: in any
+  repository, it checks the agent instruction files against the code and docs
+  and fixes them. It writes instruction files and docs, never application
+  source.
 - The user approves product behavior in their own language. Internal terms and
   specialist contracts must not replace that checkpoint.
 - The parent agent owns shared decisions and user interaction. Specialist work

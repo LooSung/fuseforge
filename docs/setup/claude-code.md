@@ -17,9 +17,10 @@ Invoke:
 /fuseforge:review <pull request, branch, or nothing for the working tree>
 /fuseforge:refactor <what to clean up>
 /fuseforge:test <what to test>
+/fuseforge:audit <what to audit, or nothing for this repository>
 ```
 
-Each command first says which side the request belongs to, as in
+Each command but `audit` first says which side the request belongs to, as in
 `Route: backend — <why>`. Work on one side runs that pack's own command, so
 both specialists must be installed.
 

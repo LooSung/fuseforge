@@ -1,6 +1,6 @@
 ---
 name: fuseforge
-description: Coordinates one full-stack feature across Compforge and OOPforge in Cursor — selection gate, confirmed greenfield workspace, shared contract, specialist delegation, connected verification, read-only consult, full-stack Jira cards, full-stack review and refactor, and crucible. Use when one feature spans a React frontend and a Spring or FastAPI backend.
+description: Coordinates one full-stack feature across Compforge and OOPforge in Cursor — selection gate, confirmed greenfield workspace, shared contract, specialist delegation, connected verification, read-only consult, full-stack Jira cards, full-stack review and refactor, crucible, and an audit of a repository's agent instruction files. Use when one feature spans a React frontend and a Spring or FastAPI backend, or to audit AGENTS.md or CLAUDE.md.
 ---
 
 # FuseForge Cursor Wrapper

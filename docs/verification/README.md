@@ -54,6 +54,10 @@ selection gate.
 runs the parts of a large request at the same time: what it did, and its time and
 cost against one session.
 
+[`audit-2026-12-11.md`](audit-2026-12-11.md) records the first live audit of a
+scratch repository's instruction files, with planted defects and its pass
+criteria.
+
 [`self-install-2026-08-27.md`](self-install-2026-08-27.md) records the installer,
 uninstaller, and self-aware doctor, with a live install, activation probe, and
 removal. Read it before describing how FuseForge is installed.

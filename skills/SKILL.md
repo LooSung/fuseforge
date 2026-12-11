@@ -1,6 +1,6 @@
 ---
 name: fuseforge
-description: Coordinates one full-stack feature across Compforge (frontend) and OOPforge (backend) — selection gate, confirmed greenfield workspace, shared contract, specialist Design and Implement delegation, connected client-to-backend verification, read-only consult, full-stack Jira cards, full-stack review and refactor, and crucible (plan → build → refactor → test for one slice). Use when one feature spans a TypeScript + React frontend and a Java Spring or Python FastAPI backend, or for the /fuseforge:craft, /fuseforge:consult, /fuseforge:jira, /fuseforge:review, /fuseforge:refactor, and /fuseforge:crucible prompts.
+description: Coordinates one full-stack feature across Compforge (frontend) and OOPforge (backend) — selection gate, confirmed greenfield workspace, shared contract, specialist Design and Implement delegation, connected client-to-backend verification, read-only consult, full-stack Jira cards, full-stack review and refactor, crucible (plan → build → refactor → test for one slice), and an audit that checks a repository's agent instruction files against its code and fixes them. Use when one feature spans a TypeScript + React frontend and a Java Spring or Python FastAPI backend, to audit AGENTS.md or CLAUDE.md, or for the /fuseforge:craft, /fuseforge:consult, /fuseforge:jira, /fuseforge:review, /fuseforge:refactor, /fuseforge:crucible, and /fuseforge:audit prompts.
 ---
 
 # FuseForge
@@ -61,6 +61,19 @@ For a FuseForge Refactor request — behavior-preserving cleanup in both tracks:
    stop and report the paths; never reconstruct its rules.
 3. Stop for approval before any edit. Never write application source yourself;
    each track writes only inside its own work target.
+
+For a FuseForge Audit request — check a repository's agent instruction files
+(`AGENTS.md`, `CLAUDE.md`, rule files) against its code and docs, and fix them:
+
+1. Read `workflow/audit.md`.
+2. It has no side, no selection gate, and no approval stop: apply every
+   verified change without asking which. The read-only and workspace rules
+   further down are Craft's and do not apply.
+3. Write only instruction files, the docs or templates their text moves to,
+   and files the change makes wrong. Never change application source, tests,
+   or tool settings.
+
+A question about instruction files that asks for no edit stays Consult.
 
 For a FuseForge Crucible request:
 
