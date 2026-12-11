@@ -18,6 +18,7 @@
 - [Slice 16 plan](implementation-slice-16-plan.md) and [evidence](implementation-slice-16.md)
 - [Slice 17 plan](implementation-slice-17-plan.md) and [evidence](implementation-slice-17.md)
 - [Slice 18 plan](implementation-slice-18-plan.md) and [evidence](implementation-slice-18.md)
+- [Slice 19 plan](implementation-slice-19-plan.md)
 
 Each slice preserves its approved scope and checkpoint evidence.
 
@@ -63,3 +64,6 @@ Slice 17 recommends running the parts of a request at the same time. Evidence:
 
 Slice 18 adds `/fuseforge:audit`, the one workflow outside full-stack
 coordination. Evidence: [slice 18](implementation-slice-18.md).
+
+Slice 19 changes the harness set: Cursor Agent out, Antigravity in. Its first
+half, the removal, is in.

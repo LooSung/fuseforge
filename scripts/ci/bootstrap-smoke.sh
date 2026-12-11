@@ -60,7 +60,6 @@ Python with FastAPI"
     "$destination/commands" \
     "$destination/.claude-plugin" \
     "$destination/.codex-plugin" \
-    "$destination/.cursor-plugin" \
     "$destination/docs/reference" \
     "$destination/scripts/setup"
 
@@ -76,7 +75,7 @@ EOF
   printf '# consult\n%s\n' "$contract" >"$destination/commands/consult.md"
   printf '# support\n%s\nCraft\nConsult\n' "$support" >"$destination/docs/reference/support-scope.md"
 
-  for manifest in .claude-plugin .codex-plugin .cursor-plugin; do
+  for manifest in .claude-plugin .codex-plugin; do
     printf '{"name":"%s","version":"%s"}\n' "$pack" "$version" \
       >"$destination/$manifest/plugin.json"
   done
@@ -158,9 +157,7 @@ for path in \
   "$PLAN_HOME/.claude/skills/oopforge" \
   "$PLAN_HOME/.claude/commands/oopforge" \
   "$PLAN_HOME/.codex/skills/compforge" \
-  "$PLAN_HOME/.codex/skills/oopforge" \
-  "$PLAN_HOME/.agents/skills/compforge" \
-  "$PLAN_HOME/.agents/skills/oopforge"; do
+  "$PLAN_HOME/.codex/skills/oopforge"; do
   if [ ! -e "$path" ] && [ ! -L "$path" ]; then
     fail "expected applied path: $path"
   fi
@@ -207,7 +204,7 @@ assert_missing "$NONLINK_HOME/.agents"
 MISMATCH_PACK="$TEMP_ROOT/mismatch-compforge"
 cp -R "$COMP_REMOTE" "$MISMATCH_PACK"
 printf '{"name":"compforge","version":"9.9.9"}\n' \
-  >"$MISMATCH_PACK/.cursor-plugin/plugin.json"
+  >"$MISMATCH_PACK/.codex-plugin/plugin.json"
 MISMATCH_HOME="$TEMP_ROOT/mismatch-home"
 mkdir -p "$MISMATCH_HOME"
 if HOME="$MISMATCH_HOME" \

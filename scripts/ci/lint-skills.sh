@@ -10,7 +10,6 @@ printf '%s\n' "==> FuseForge repository lint"
 
 python3 -m json.tool "$PACK_DIR/.claude-plugin/plugin.json" >/dev/null
 python3 -m json.tool "$PACK_DIR/.codex-plugin/plugin.json" >/dev/null
-python3 -m json.tool "$PACK_DIR/.cursor-plugin/plugin.json" >/dev/null
 python3 -m json.tool "$PACK_DIR/skills/stability.json" >/dev/null
 printf '%s\n' "OK JSON manifests and registry"
 

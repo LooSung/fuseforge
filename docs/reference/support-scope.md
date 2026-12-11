@@ -45,14 +45,14 @@ Jira and Crucible were added in slices 11 and 12. Jira passed a live Claude
 Code run on a pasted parent, plus a stop when its workflow was unreadable.
 Crucible passed a live Claude Code run to its first stop, the selection gate. Evidence:
 [jira and crucible](../verification/jira-crucible-2026-11-19.md).
-No Crucible run has reached Design, Refactor, or Test yet, and Codex and Cursor
-are covered by static checks only.
+No Crucible run has reached Design, Refactor, or Test yet, and Codex is covered
+by static checks only.
 
 Review was added in slice 13 and passed one live Claude Code run on a seeded
 branch: [review](../verification/review-2026-11-25.md). Refactor was added in
 slice 14 and passed one live Claude Code run to its approval stop:
 [refactor](../verification/refactor-2026-11-25.md); no run has edited code
-after approval yet. Codex and Cursor are covered by static checks only.
+after approval yet. Codex is covered by static checks only.
 
 Route and `test` were added in slice 15. In 13 of 13 live Claude Code runs the
 request took the expected route: [route](../verification/route-2026-12-11.md).
@@ -64,17 +64,16 @@ jobs or a small review: [side by side](../verification/side-by-side-2026-12-11.m
 It costs more than one session, and finished clearly sooner only on the largest
 request.
 `test`, Gradle and Maven projects, Orca, both tracks of Design, Implement, or
-`refactor` at the same time, Codex CLI, and Cursor Agent are not exercised.
+`refactor` at the same time, and Codex CLI are not exercised.
 
 Audit was added in slice 18 and passed one live Claude Code run on a scratch
 repository with planted defects: [audit](../verification/audit-2026-12-11.md).
 The branch question, a repository without Git, and several repositories in one
-workspace are not exercised, and Codex and Cursor are covered by static checks
-only.
+workspace are not exercised, and Codex is covered by static checks only.
 
 Implement delegation and connected verification have been exercised once, end to
-end, on Cursor Agent with Compforge 1.3.1
-and OOPforge 1.4.2: calendar Slice 1 was built by delegated specialists and the
+end, on Cursor Agent with Compforge 1.3.1 and OOPforge 1.4.2, while Cursor Agent
+was still supported: calendar Slice 1 was built by delegated specialists and the
 real frontend client was proven against a running backend. See
 [calendar Slice 1](../verification/calendar-slice-1-2026-08-27.md).
 
@@ -98,13 +97,13 @@ measured this way.
 
 ## Installation
 
-`scripts/setup/install.sh` installs FuseForge into Claude Code, Codex CLI, and
-Cursor Agent, and `scripts/setup/uninstall.sh` removes it. Both were exercised on
+`scripts/setup/install.sh` installs FuseForge into Claude Code and Codex CLI,
+and `scripts/setup/uninstall.sh` removes it. Both were exercised on
 2026-08-27 in a throwaway `HOME` across nineteen cases and once live, including
 an activation probe and a return to the prior state. Evidence:
 [self-install](../verification/self-install-2026-08-27.md).
 
-The installer creates four symlinks and writes nothing else. It never replaces a
+The installer creates three symlinks and writes nothing else. It never replaces a
 path that is not a symlink, and never replaces a symlink owned by another
 checkout without `--force`. `uninstall.sh` removes only links pointing at its own
 checkout and never deletes a pack source.
@@ -140,7 +139,6 @@ Support requires the skill-directory install in
 |---|---|---|
 | Claude Code | `/fuseforge:craft …`, `/fuseforge:consult …`, `/fuseforge:crucible …`, `/fuseforge:jira …`, `/fuseforge:review …`, `/fuseforge:refactor …`, `/fuseforge:test …`, `/fuseforge:audit …` | Live Craft activation, the full coordinator flow, the Consult probe, and the one-side hand-over passed |
 | Codex CLI | `Use FuseForge craft: …`, `consult: …`, `crucible: …`, `jira: …`, `review: …`, `refactor: …`, `audit: …` | Live Craft and Consult activation passed; one live Consult comparison loaded `consult.md` |
-| Cursor Agent | `Use FuseForge craft: …`, `consult: …`, `crucible: …`, `jira: …`, `review: …`, `refactor: …`, `audit: …` | Live Craft and Consult activation passed |
 
 The Craft activation response is:
 
@@ -158,9 +156,11 @@ Mode: answer
 Write permission: none
 ```
 
-`cursor-agent --plugin-dir` is not a supported install path; it does not load
-the skill. A FuseForge checkout outside `$HOME` is also unsupported because the
-canonical workflow files then become unreadable.
+A FuseForge checkout outside `$HOME` is unsupported because the canonical
+workflow files then become unreadable.
+
+Cursor Agent was supported through v0.13.1. Records under `docs/verification/`
+that name it describe those versions.
 
 ## Specialist and stack scope
 
@@ -176,7 +176,7 @@ capabilities.
 ## Not currently implemented
 
 - calendar slices 2 through 6;
-- the one-side hand-over and `test` in Codex CLI and Cursor Agent;
+- the one-side hand-over and `test` in Codex CLI;
 - attaching two existing repositories as a coordinator flow; one field run
   decided the contract location and per-track approval ad hoc;
 - browser-driven end-to-end coverage;

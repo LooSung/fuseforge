@@ -128,7 +128,7 @@ cyan "==> Next"
 printf 'Verify:  bash %s/scripts/setup/doctor.sh\n' "$DISPLAY_DIR"
 if [ "$SPECIALISTS" = "1" ]; then
   printf '\nFuseForge, Compforge, and OOPforge are installed. Restart your agent, then\n'
-  printf 'start with /fuseforge:craft (Claude Code) or "Use FuseForge craft: ..." (Codex, Cursor).\n'
+  printf 'start with /fuseforge:craft (Claude Code) or "Use FuseForge craft: ..." (Codex).\n'
 else
   printf 'Specialist packs:   bash %s/scripts/setup/bootstrap.sh --apply\n' "$DISPLAY_DIR"
   printf '\nFUSEFORGE_SPECIALISTS=0 skipped Compforge and OOPforge. FuseForge needs both\n'

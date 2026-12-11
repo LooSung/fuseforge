@@ -44,7 +44,7 @@ only prints a plan.
 | Area | Canonical location |
 |---|---|
 | Coordinator policy | `skills/workflow/` and `skills/coordination/` |
-| Harness adapters | `commands/`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/` |
+| Harness adapters | `commands/`, `.claude-plugin/`, `.codex-plugin/` |
 | Setup and diagnosis | `scripts/setup/` |
 | Repository checks | `scripts/ci/` |
 | Install and harness usage | `docs/setup/` |
@@ -107,7 +107,7 @@ per-skill translations. Issues and pull requests may use English or Korean.
 Use focused Conventional Commit messages:
 
 ```text
-fix(setup): link the skill directory Cursor actually reads
+fix(setup): link the skill directory the harness actually reads
 docs(reference): narrow the Codex support claim
 chore(ci): add a delegation barrier regression
 ```

@@ -36,14 +36,13 @@ def check_manifests(root: Path) -> str:
     paths = (
         ".claude-plugin/plugin.json",
         ".codex-plugin/plugin.json",
-        ".cursor-plugin/plugin.json",
     )
-    claude, codex, cursor = [load_json(root / path) for path in paths]
-    versions = {item["version"] for item in (claude, codex, cursor)}
+    claude, codex = [load_json(root / path) for path in paths]
+    versions = {item["version"] for item in (claude, codex)}
     assert len(versions) == 1, "plugin manifest versions differ"
     version = versions.pop()
     assert SEMVER_RE.fullmatch(version), f"invalid SemVer: {version}"
-    for manifest in (claude, codex, cursor):
+    for manifest in (claude, codex):
         assert manifest["name"] == "fuseforge"
         assert manifest.get("license") == "MIT"
         assert isinstance(manifest.get("repository"), str)
@@ -55,8 +54,6 @@ def check_manifests(root: Path) -> str:
         "declare plugin dependencies in .claude-plugin/marketplace.json"
     )
     assert codex.get("skills") == "./skills/"
-    assert cursor.get("skills") == "./.cursor-plugin/skills/"
-    assert "commands" not in cursor, "Cursor must not package Claude commands"
     return version
 
 
@@ -142,7 +139,6 @@ def check_required_paths(root: Path) -> None:
         "commands/audit.md",
         "commands/crucible.md",
         "commands/test.md",
-        ".cursor-plugin/skills/fuseforge/SKILL.md",
         "skills/SKILL.md",
         "skills/workflow/route.md",
         "skills/workflow/craft.md",
@@ -159,7 +155,6 @@ def check_required_paths(root: Path) -> None:
         "skills/coordination/connected-verification.md",
         "docs/setup/claude-code.md",
         "docs/setup/codex.md",
-        "docs/setup/cursor.md",
         "docs/reference/support-scope.md",
         "docs/setup/install.md",
     )
@@ -224,7 +219,6 @@ def check_frontmatter(root: Path) -> None:
         "commands/crucible.md": "crucible",
         "commands/test.md": "test",
         "skills/SKILL.md": "fuseforge",
-        ".cursor-plugin/skills/fuseforge/SKILL.md": "fuseforge",
     }
     for relative, name in expected.items():
         metadata = frontmatter(root / relative)
@@ -243,7 +237,6 @@ def check_activation_probes(root: Path) -> None:
     for relative in (
         "commands/craft.md",
         "skills/SKILL.md",
-        ".cursor-plugin/skills/fuseforge/SKILL.md",
     ):
         content = (root / relative).read_text(encoding="utf-8")
         assert "FUSEFORGE_ACTIVATION_PROBE" in content, f"missing probe: {relative}"
@@ -251,7 +244,6 @@ def check_activation_probes(root: Path) -> None:
     for relative in (
         "commands/consult.md",
         "skills/SKILL.md",
-        ".cursor-plugin/skills/fuseforge/SKILL.md",
     ):
         content = (root / relative).read_text(encoding="utf-8")
         assert "FUSEFORGE_CONSULT_PROBE" in content, (
@@ -274,7 +266,7 @@ def check_spec_frontmatter(root) -> None:
     by claude.ai uploads and the Skills API. An unquoted ': ' or ' #' in a
     value breaks YAML, and Claude Code then loads the skill with no fields.
     """
-    paths = [root / "skills/SKILL.md", *sorted(root.glob(".cursor-plugin/skills/*/SKILL.md"))]
+    paths = [root / "skills/SKILL.md"]
     for path in paths:
         relative = path.relative_to(root)
         block = path.read_text(encoding="utf-8").split("---", 2)[1]

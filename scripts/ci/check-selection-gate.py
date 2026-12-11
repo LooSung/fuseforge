@@ -40,7 +40,6 @@ def main() -> None:
     manifests = (
         ".claude-plugin/plugin.json",
         ".codex-plugin/plugin.json",
-        ".cursor-plugin/plugin.json",
     )
     for manifest in manifests:
         data = load_json(manifest)
@@ -54,7 +53,6 @@ def main() -> None:
     probe_sources = (
         "skills/SKILL.md",
         "commands/craft.md",
-        ".cursor-plugin/skills/fuseforge/SKILL.md",
     )
     for source in probe_sources:
         require(read(source), ("FUSEFORGE_ACTIVATION_PROBE", *PROBE_LINES), source)
@@ -66,7 +64,7 @@ def main() -> None:
             "This slice is read-only.",
             "An unresolved track and a missing required stack are always user",
             "Ask all missing stack and topology choices in one checkpoint.",
-            "Never ask the user to select Cursor, Claude, or Codex",
+            "Never ask the user to select a harness",
             "After presenting unresolved choices, stop.",
         ),
         "skills/workflow/craft.md",
@@ -115,18 +113,6 @@ def main() -> None:
             "**$ARGUMENTS**",
         ),
         "commands/craft.md",
-    )
-
-    cursor_wrapper = read(".cursor-plugin/skills/fuseforge/SKILL.md")
-    require(
-        cursor_wrapper,
-        (
-            "../../../skills/SKILL.md",
-            "must not create product source",
-            "If a required policy file cannot be read, stop and report it.",
-            "Never settle a track the request left silent.",
-        ),
-        ".cursor-plugin/skills/fuseforge/SKILL.md",
     )
 
     print("FuseForge selection-gate checks passed")

@@ -21,7 +21,7 @@ fail() {
 
 reset_home() {
   rm -rf "$FAKE_HOME"
-  mkdir -p "$FAKE_HOME/.claude" "$FAKE_HOME/.codex" "$FAKE_HOME/.agents"
+  mkdir -p "$FAKE_HOME/.claude" "$FAKE_HOME/.codex"
 }
 
 # A pack that satisfies inspect_pack in scripts/setup/lib/common.sh. Without one,
@@ -42,8 +42,7 @@ make_fake_pack() {
   esac
 
   mkdir -p "$root/skills" "$root/commands" "$root/docs/reference" \
-    "$root/scripts/setup" "$root/.claude-plugin" "$root/.codex-plugin" \
-    "$root/.cursor-plugin"
+    "$root/scripts/setup" "$root/.claude-plugin" "$root/.codex-plugin"
   printf '%s\n' "$markers" >"$root/skills/SKILL.md"
   printf '{"version":"9.9.9","implemented":[],"skeleton":[]}\n' \
     >"$root/skills/stability.json"
@@ -53,7 +52,7 @@ make_fake_pack() {
   printf '#!/usr/bin/env bash\nexit 0\n' >"$root/scripts/setup/install.sh"
   printf '#!/usr/bin/env bash\nexit 0\n' >"$root/scripts/setup/doctor.sh"
   chmod +x "$root/scripts/setup/install.sh" "$root/scripts/setup/doctor.sh"
-  for plugin in .claude-plugin .codex-plugin .cursor-plugin; do
+  for plugin in .claude-plugin .codex-plugin; do
     printf '{"name":"%s","version":"9.9.9"}\n' "$pack" >"$root/$plugin/plugin.json"
   done
 }
@@ -93,8 +92,7 @@ expected_links() {
   printf '%s\n' \
     "$FAKE_HOME/.claude/skills/fuseforge" \
     "$FAKE_HOME/.claude/commands/fuseforge" \
-    "$FAKE_HOME/.codex/skills/fuseforge" \
-    "$FAKE_HOME/.agents/skills/fuseforge"
+    "$FAKE_HOME/.codex/skills/fuseforge"
 }
 
 printf '==> FuseForge install smoke\n\n'
@@ -115,7 +113,7 @@ else
   fail "--dry-run printed no planned actions"
 fi
 
-# 2. Install creates exactly the four expected links and nothing else.
+# 2. Install creates exactly the three expected links and nothing else.
 reset_home
 run_install
 missing=0
@@ -126,16 +124,16 @@ while read -r link; do
   fi
 done <<<"$(expected_links)"
 if [ "$missing" -eq 0 ]; then
-  pass "install creates all four links"
+  pass "install creates all three links"
 else
   fail "install did not create every link"
 fi
 
 actual_count="$(find "$FAKE_HOME" -type l | wc -l | tr -d ' ')"
-if [ "$actual_count" = "4" ]; then
+if [ "$actual_count" = "3" ]; then
   pass "install creates no extra symlink"
 else
-  fail "expected 4 symlinks, found $actual_count"
+  fail "expected 3 symlinks, found $actual_count"
 fi
 
 if [ "$(readlink "$FAKE_HOME/.claude/skills/fuseforge")" = "$PACK_DIR/skills" ]; then
@@ -187,9 +185,9 @@ fi
 
 # 7. Absent harness directories are skipped rather than created.
 reset_home
-rm -rf "$FAKE_HOME/.codex" "$FAKE_HOME/.agents"
+rm -rf "$FAKE_HOME/.codex"
 run_install
-if [ ! -e "$FAKE_HOME/.codex" ] && [ ! -e "$FAKE_HOME/.agents" ]; then
+if [ ! -e "$FAKE_HOME/.codex" ]; then
   pass "absent harness directories are not created"
 else
   fail "install created a harness directory that did not exist"
@@ -209,7 +207,7 @@ fi
 # 9. Uninstall removes its own links and keeps a foreign one and the source.
 reset_home
 run_install
-ln -s "$WORK/other" "$FAKE_HOME/.agents/skills/other-pack"
+ln -s "$WORK/other" "$FAKE_HOME/.codex/skills/other-pack"
 run_uninstall
 remaining="$(find "$FAKE_HOME" -type l -name fuseforge | wc -l | tr -d ' ')"
 if [ "$remaining" = "0" ]; then
@@ -217,7 +215,7 @@ if [ "$remaining" = "0" ]; then
 else
   fail "uninstall left $remaining own link(s)"
 fi
-if [ -L "$FAKE_HOME/.agents/skills/other-pack" ]; then
+if [ -L "$FAKE_HOME/.codex/skills/other-pack" ]; then
   pass "uninstall leaves an unrelated link alone"
 else
   fail "uninstall removed an unrelated link"
@@ -244,10 +242,24 @@ reset_home
 run_install
 env HOME="$FAKE_HOME" bash "$PACK_DIR/scripts/setup/install.sh" update >"$WORK/out" 2>&1
 actual_count="$(find "$FAKE_HOME" -type l | wc -l | tr -d ' ')"
-if [ "$actual_count" = "4" ]; then
-  pass "update leaves exactly the four links"
+if [ "$actual_count" = "3" ]; then
+  pass "update leaves exactly the three links"
 else
   fail "update left $actual_count symlinks"
+fi
+
+# 11b. update removes the link an earlier FuseForge made for Cursor Agent, and
+# keeps a neighbor that is not its own.
+reset_home
+mkdir -p "$FAKE_HOME/.agents/skills"
+ln -s "$PACK_DIR/skills" "$FAKE_HOME/.agents/skills/fuseforge"
+ln -s "$WORK/other" "$FAKE_HOME/.agents/skills/other-pack"
+env HOME="$FAKE_HOME" bash "$PACK_DIR/scripts/setup/install.sh" update >"$WORK/out" 2>&1
+if [ ! -e "$FAKE_HOME/.agents/skills/fuseforge" ] && [ ! -L "$FAKE_HOME/.agents/skills/fuseforge" ] &&
+  [ -L "$FAKE_HOME/.agents/skills/other-pack" ]; then
+  pass "update removes the earlier Cursor link and nothing beside it"
+else
+  fail "update did not clean up the earlier Cursor link"
 fi
 
 # 12. With the specialists satisfied, doctor must pass. This pins the baseline the
@@ -379,24 +391,23 @@ link_snapshot() {
   done
 }
 
-# 17. A fresh run links all three packs in Claude Code, Codex, and Cursor.
+# 17. A fresh run links all three packs in Claude Code and Codex.
 reset_home
 if run_quickstart; then
   missing=0
   for pack in fuseforge compforge oopforge; do
-    for link in .claude/skills/$pack .claude/commands/$pack .codex/skills/$pack \
-      .agents/skills/$pack; do
+    for link in .claude/skills/$pack .claude/commands/$pack .codex/skills/$pack; do
       if [ ! -L "$FAKE_HOME/$link" ]; then
         missing=1
         printf '      missing link: %s\n' "$link"
       fi
     done
   done
-  if [ "$missing" -eq 0 ] && [ "$(link_snapshot | wc -l | tr -d ' ')" = "12" ] &&
+  if [ "$missing" -eq 0 ] && [ "$(link_snapshot | wc -l | tr -d ' ')" = "9" ] &&
     [ "$(readlink "$FAKE_HOME/.claude/skills/fuseforge")" = "$FAKE_HOME/.fuseforge/skills" ]; then
     pass "quickstart links FuseForge and both specialists everywhere"
   else
-    fail "quickstart did not produce exactly the twelve expected links"
+    fail "quickstart did not produce exactly the nine expected links"
   fi
 else
   fail "quickstart failed on a clean home"
@@ -414,7 +425,7 @@ fi
 # 19. FUSEFORGE_SPECIALISTS=0 installs FuseForge alone.
 reset_home
 if run_quickstart FUSEFORGE_SPECIALISTS=0 &&
-  [ "$(link_snapshot | wc -l | tr -d ' ')" = "4" ] &&
+  [ "$(link_snapshot | wc -l | tr -d ' ')" = "3" ] &&
   [ ! -e "$FAKE_HOME/.compforge" ] && [ ! -e "$FAKE_HOME/.oopforge" ]; then
   pass "FUSEFORGE_SPECIALISTS=0 installs FuseForge alone"
 else

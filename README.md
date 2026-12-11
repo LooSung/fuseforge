@@ -11,8 +11,8 @@ proves the real frontend client against the running backend before it calls the
 feature done. It writes no application code itself. Each specialist keeps its
 own rules.
 
-Installs into **Claude Code**, **Codex CLI**, and **Cursor Agent CLI**; live
-activation passed on all three. What each harness has actually run is in the
+Installs into **Claude Code** and **Codex CLI**; live activation passed on
+both. What each harness has actually run is in the
 [support scope](docs/reference/support-scope.md#harness-evidence).
 
 [English](./README.md) · [한국어](./README.ko.md)
@@ -42,8 +42,7 @@ If `forge` is already added from another Forge repo, skip the first line. Skip
 Plugin files sit outside your project, so allow reading them once:
 [read permission](docs/setup/claude-code.md#plugin-marketplace-experimental).
 
-**Codex CLI, Cursor Agent CLI**, or Claude Code without plugins, with the
-install scripts:
+**Codex CLI**, or Claude Code without plugins, with the install scripts:
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
@@ -76,7 +75,7 @@ product. Using two existing repositories together is not implemented yet.
 | Harness | How to call |
 |---|---|
 | Claude Code | `/fuseforge:<command> <request>` |
-| Codex CLI · Cursor Agent CLI | `Use FuseForge <command>: <request>` |
+| Codex CLI | `Use FuseForge <command>: <request>` |
 
 | Command | Use it for | It never |
 |---|---|---|
@@ -90,8 +89,7 @@ product. Using two existing repositories together is not implemented yet.
 | `test` (Claude Code only) | Tests on both sides, each by its own pack's test rules | Writes tests itself, or calls passing tests proof that the two sides connect |
 
 In Claude Code, every command but `audit` also takes frontend-only or backend-only work and
-hands it to that pack's own command. In Codex CLI and Cursor Agent, call that
-pack directly.
+hands it to that pack's own command. In Codex CLI, call that pack directly.
 
 ### Several jobs at once
 
@@ -138,8 +136,7 @@ pushing without you.
 ## Learn more
 
 - Setup: [Install](docs/setup/install.md) · [Bootstrap](docs/setup/bootstrap.md) ·
-  [Claude Code](docs/setup/claude-code.md) · [Codex](docs/setup/codex.md) ·
-  [Cursor](docs/setup/cursor.md)
+  [Claude Code](docs/setup/claude-code.md) · [Codex](docs/setup/codex.md)
 - [Support scope](docs/reference/support-scope.md) ·
   [Verification evidence](docs/verification/README.md) ·
   [All docs](docs/README.md)

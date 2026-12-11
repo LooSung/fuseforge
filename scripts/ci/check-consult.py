@@ -129,7 +129,7 @@ def check_unread_policy() -> None:
 
 
 def check_routing() -> None:
-    """Claude command and Cursor wrapper route Consult without duplicating policy."""
+    """The Claude command routes Consult without duplicating policy."""
     require(
         "commands/consult.md",
         "FUSEFORGE_CONSULT_PROBE",
@@ -144,12 +144,6 @@ def check_routing() -> None:
         "FUSEFORGE_CONSULT_PROBE",
         *CONSULT_PROBE_LINES,
         "Execute only the implemented Consult workflow.",
-    )
-    require(
-        ".cursor-plugin/skills/fuseforge/SKILL.md",
-        "FUSEFORGE_CONSULT_PROBE",
-        *CONSULT_PROBE_LINES,
-        "Consult is read-only by default and must not implement product behavior.",
     )
     skill = read("skills/SKILL.md")
     if "Skeleton interface" in skill:

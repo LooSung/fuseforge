@@ -26,7 +26,7 @@ FuseForge has coordinated: one slice, one stack pair, one harness.
 | `skills/coordination/` | Workspace, shared contract, delegation (Design, Implement, Refactor, Test), stage barrier, connected verification |
 | `skills/stability.json` | Interface maturity, explained in `docs/reference/skill-stability.md` |
 | `commands/` | Claude Code entry points; each but `audit.md` carries a copy of the rule in `skills/workflow/route.md`, so edit that file first |
-| `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/` | Harness packaging only; `.claude-plugin/marketplace.json` is the `forge` catalog of all three packs, kept identical across the three repositories except for which entry is `./` |
+| `.claude-plugin/`, `.codex-plugin/` | Harness packaging only; `.claude-plugin/marketplace.json` is the `forge` catalog of all three packs, kept identical across the three repositories except for which entry is `./` |
 | `scripts/setup/` | `quickstart.sh` installs all three packs; `install.sh` installs FuseForge and `bootstrap.sh` the **specialists**, unlike the sibling packs |
 | `scripts/ci/` | Packaging, policy, and smoke checks |
 | `docs/planning/` | Approved checkpoints and every slice's plan and evidence |

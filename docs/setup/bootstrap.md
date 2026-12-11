@@ -10,8 +10,8 @@ the self-install entry point; here it installs those two packs instead. FuseForg
 itself is [`install.md`](install.md). The quickstart runs `install.sh` and then
 `bootstrap.sh --apply` for you, so a first-time user rarely runs this by hand; it
 is the command to rerun when the quickstart reports a blocked bootstrap. It links
-the specialists for Claude Code, Codex CLI, and Cursor Agent, whether or not all
-three are installed.
+the specialists for Claude Code and Codex CLI, whether or not both are
+installed.
 
 ## Safe inspection
 
@@ -46,10 +46,6 @@ as a failure, so installing for Claude Code alone is a ready environment.
 It still fails when a harness is only partly linked, because that loads some
 packs and silently omits others.
 
-Cursor Agent reads `~/.claude/skills/`, `~/.codex/skills/`, and
-`~/.agents/skills/`, so packs linked for Claude or Codex are already available
-to it. Doctor reports which directory supplies them.
-
 ## Apply missing items
 
 Review the plan, then explicitly apply it:
@@ -61,8 +57,7 @@ bash scripts/setup/bootstrap.sh --apply
 Apply mode may:
 
 - clone a missing pack;
-- call that pack's default missing-link installer for Claude and Codex;
-- add a missing Cursor skill symlink under `~/.agents/skills/`.
+- call that pack's default missing-link installer for Claude and Codex.
 
 It never pulls, updates, replaces, force-links, or deletes an existing
 installation.
@@ -121,16 +116,6 @@ Codex:
 ```text
 ~/.codex/skills/{compforge,oopforge}
 ```
-
-Cursor:
-
-```text
-~/.agents/skills/{compforge,oopforge}
-```
-
-Cursor Agent loads skills from vendor-neutral skill directories. A
-`~/.cursor/plugins/local` link has no observed effect on skill availability, so
-bootstrap no longer creates one.
 
 An occupied destination with a different target or a non-symlink blocks the
 entire apply preflight. FuseForge reports manual repair guidance and preserves

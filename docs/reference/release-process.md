@@ -7,7 +7,7 @@ they do not create commits, tags, pushes, or GitHub Releases.
 
 - Release only completed, user-visible behavior.
 - Keep unsupported harness and connected-verification limits explicit.
-- Keep the release version identical in all three plugin manifests and
+- Keep the release version identical in both plugin manifests and
   `skills/stability.json`.
 - Treat `0.x` as initial development and keep experimental support boundaries
   explicit. The current release version is `0.13.1`.
@@ -17,7 +17,6 @@ they do not create commits, tags, pushes, or GitHub Releases.
 1. Choose the version and update:
    - `.claude-plugin/plugin.json`
    - `.codex-plugin/plugin.json`
-   - `.cursor-plugin/plugin.json`
    - `skills/stability.json`
 2. Move completed `CHANGELOG.md` entries from `Unreleased` to a dated version
    heading. Leave an empty `Unreleased` heading for the next release.

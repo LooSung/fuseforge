@@ -38,7 +38,7 @@ rm_link() {
 
 cyan "==> FuseForge uninstall"
 
-for harness in claude codex cursor; do
+for harness in claude codex; do
   while IFS='|' read -r destination source; do
     [ -n "$destination" ] || continue
     rm_link "$destination" "$PACK_DIR/$source"
@@ -46,6 +46,13 @@ for harness in claude codex cursor; do
 $(fuseforge_link_plan "$harness")
 EOF
 done
+
+while IFS='|' read -r destination source; do
+  [ -n "$destination" ] || continue
+  rm_link "$destination" "$PACK_DIR/$source"
+done <<EOF
+$(fuseforge_legacy_links)
+EOF
 
 printf '\n'
 if [ "$REMOVED" -eq 0 ]; then

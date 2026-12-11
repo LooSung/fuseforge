@@ -87,10 +87,6 @@ def check_entry_points() -> None:
         "Do not create frontend or backend source",
         "only under an approved Implement delegation",
     )
-    require(
-        ".cursor-plugin/skills/fuseforge/SKILL.md",
-        "must not create product source",
-    )
 
 
 def check_registry() -> None:
@@ -111,7 +107,6 @@ def check_feature_neutral_policy() -> None:
         "skills/coordination/shared-contract.md",
         "skills/coordination/connected-verification.md",
         "commands/craft.md",
-        ".cursor-plugin/skills/fuseforge/SKILL.md",
     ):
         for word in ("Calendar", "Slice 1", "month view"):
             forbid(relative, word)

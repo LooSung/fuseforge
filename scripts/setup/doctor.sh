@@ -122,42 +122,6 @@ end_harness() {
   fi
 }
 
-# Cursor Agent reads every skill directory below, so a pack linked for Claude or
-# Codex is already available to it. Observed on Cursor Agent 2026.08.
-cursor_pack_source() {
-  local pack="$1"
-  local expected="$2"
-  local candidate status detail
-
-  for candidate in "$HOME/.claude/skills/$pack" "$HOME/.codex/skills/$pack" \
-    "$HOME/.agents/skills/$pack"; do
-    IFS='|' read -r status detail <<EOF
-$(link_status "$candidate" "$expected")
-EOF
-    if [ "$status" = "compatible" ]; then
-      printf 'compatible|%s\n' "${candidate/#$HOME/~}"
-      return 0
-    fi
-  done
-  printf 'missing|-\n'
-}
-
-tally_cursor_pack() {
-  local label="$1"
-  local pack="$2"
-  local expected="$3"
-  local status detail
-
-  IFS='|' read -r status detail <<EOF
-$(cursor_pack_source "$pack" "$expected")
-EOF
-  printf '  %-26s %-13s %s\n' "$label" "$status" "$detail"
-  case "$status" in
-    compatible) OK=$((OK + 1)) ;;
-    *) MISSING=$((MISSING + 1)) ;;
-  esac
-}
-
 # FuseForge itself was previously unchecked, so doctor could report a ready
 # environment while the coordinator was not installed in any harness.
 SELF_READY=""
@@ -202,7 +166,6 @@ if [ "$SCOPE" = "all" ]; then
   printf '\nFuseForge itself\n\n'
   tally_self claude
   tally_self codex
-  tally_self cursor
 
   if [ "$SELF_BROKEN" -eq 1 ]; then
     printf '\n  FuseForge is partly installed. Run scripts/setup/install.sh --force\n'
@@ -230,11 +193,6 @@ start_harness "Codex CLI"
 tally_link "Compforge skills" "$HOME/.codex/skills/compforge" "$COMP_ROOT/skills"
 tally_link "OOPforge skills" "$HOME/.codex/skills/oopforge" "$OOP_ROOT/skills"
 end_harness "Codex CLI"
-
-start_harness "Cursor Agent"
-tally_cursor_pack "Compforge skills" "compforge" "$COMP_ROOT/skills"
-tally_cursor_pack "OOPforge skills" "oopforge" "$OOP_ROOT/skills"
-end_harness "Cursor Agent"
 
 printf '\n'
 if [ -n "$READY_HARNESSES" ]; then

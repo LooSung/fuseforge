@@ -29,8 +29,8 @@ Record explicit assumptions for:
 - stacks that are explicit in the request or safely observable from existing
   project files.
 
-Use the current harness. Never ask the user to select Cursor, Claude, or Codex
-during a work request.
+Use the current harness. Never ask the user to select a harness during a work
+request.
 
 For existing projects, inspect only the affected manifests, configuration, and
 work-target roots needed to infer these values. Whole-repository analysis is

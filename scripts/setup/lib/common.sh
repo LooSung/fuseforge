@@ -23,9 +23,6 @@ fuseforge_link_plan() {
     codex)
       printf '%s\n' "$HOME/.codex/skills/fuseforge|skills"
       ;;
-    cursor)
-      printf '%s\n' "$HOME/.agents/skills/fuseforge|skills"
-      ;;
     *)
       printf 'Unknown harness: %s\n' "$harness" >&2
       return 2
@@ -33,12 +30,17 @@ fuseforge_link_plan() {
   esac
 }
 
+# Links an earlier FuseForge made for a harness it no longer installs into.
+# Only uninstall.sh reads this, so an update still removes them.
+fuseforge_legacy_links() {
+  printf '%s\n' "$HOME/.agents/skills/fuseforge|skills"
+}
+
 fuseforge_harness_dir() {
   local harness="$1"
   case "$harness" in
     claude) printf '%s\n' "$HOME/.claude" ;;
     codex) printf '%s\n' "$HOME/.codex" ;;
-    cursor) printf '%s\n' "$HOME/.agents" ;;
     *)
       printf 'Unknown harness: %s\n' "$harness" >&2
       return 2
@@ -50,7 +52,6 @@ fuseforge_harness_label() {
   case "$1" in
     claude) printf '%s\n' "Claude Code" ;;
     codex) printf '%s\n' "Codex CLI" ;;
-    cursor) printf '%s\n' "Cursor Agent" ;;
     *) printf '%s\n' "$1" ;;
   esac
 }
@@ -130,7 +131,6 @@ common_files = [
     "commands/consult.md",
     ".claude-plugin/plugin.json",
     ".codex-plugin/plugin.json",
-    ".cursor-plugin/plugin.json",
     "docs/reference/support-scope.md",
     "scripts/setup/install.sh",
     "scripts/setup/doctor.sh",
@@ -146,7 +146,6 @@ try:
         for path in (
             ".claude-plugin/plugin.json",
             ".codex-plugin/plugin.json",
-            ".cursor-plugin/plugin.json",
         )
     ]
     json.loads((root / "skills/stability.json").read_text(encoding="utf-8"))

@@ -8,13 +8,23 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ### Added
 
-- `/fuseforge:audit` (Codex and Cursor: `Use FuseForge audit:`) checks a
+- `/fuseforge:audit` (Codex: `Use FuseForge audit:`) checks a
   repository's agent instruction files (`AGENTS.md`, `CLAUDE.md`, rule files)
   against its code and docs, then fixes them. It works in any repository, has
   no frontend or backend side, and does not stop for approval: every verified
   change is applied, and judgment calls go in a second commit that can be
   reverted alone. It never changes application source, tests, or tool
   settings (slice 18).
+
+### Removed
+
+- Cursor Agent support. The installer no longer links
+  `~/.agents/skills/fuseforge`, bootstrap no longer links the specialists
+  there, and the `.cursor-plugin/` wrapper and its setup page are gone.
+  `install.sh update` and `uninstall.sh` still remove the link an earlier
+  version made. A specialist pack no longer needs a `.cursor-plugin/` manifest
+  to count as compatible. Earlier verification records that name Cursor Agent
+  stay as they were (slice 19).
 
 ## [0.13.1] - 2026-12-11
 

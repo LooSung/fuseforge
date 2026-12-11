@@ -34,7 +34,6 @@ def check(root: Path, tag: str | None) -> str:
         for relative in (
             ".claude-plugin/plugin.json",
             ".codex-plugin/plugin.json",
-            ".cursor-plugin/plugin.json",
         )
     ]
     versions = {manifest["version"] for manifest in manifests}

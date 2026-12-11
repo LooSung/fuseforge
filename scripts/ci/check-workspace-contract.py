@@ -73,10 +73,6 @@ def main() -> None:
         raise AssertionError("shared-contract.md is still marked Skeleton-only")
 
     require(
-        ".cursor-plugin/skills/fuseforge/SKILL.md",
-        "../../../skills/SKILL.md",
-    )
-    require(
         "commands/craft.md",
         "${CLAUDE_PLUGIN_ROOT}/skills/workflow/craft.md",
     )

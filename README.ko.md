@@ -11,8 +11,7 @@ OOPforge에, 둘 다 필요하면 두 팩에 맡긴다.
 FuseForge 자신은 애플리케이션 코드를 쓰지 않는다. 각 전문 팩은 자기 규칙을
 그대로 지킨다.
 
-**Claude Code**, **Codex CLI**, **Cursor Agent CLI**에 설치되고, 세 곳 모두 실제
-활성화가 통과했다. 하니스별로 실제 실행된 범위는
+**Claude Code**와 **Codex CLI**에 설치되고, 두 곳 모두 실제 활성화가 통과했다. 하니스별로 실제 실행된 범위는
 [지원 범위](docs/reference/support-scope.md#harness-evidence)에 있다.
 
 [English](./README.md) · [한국어](./README.ko.md)
@@ -42,8 +41,7 @@ FuseForge를 설치하면 Compforge와 OOPforge도 의존성으로 함께 설치
 플러그인 파일은 프로젝트 밖에 있으므로 한 번 읽기 허용이 필요하다:
 [읽기 권한](docs/setup/claude-code.md#plugin-marketplace-experimental).
 
-**Codex CLI, Cursor Agent CLI**, 또는 플러그인 없이 Claude Code를 쓸 때는 설치
-스크립트로:
+**Codex CLI**, 또는 플러그인 없이 Claude Code를 쓸 때는 설치 스크립트로:
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
@@ -76,7 +74,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 | 하니스 | 호출 방법 |
 |---|---|
 | Claude Code | `/fuseforge:<명령> <요청>` |
-| Codex CLI · Cursor Agent CLI | `Use FuseForge <명령>: <요청>` |
+| Codex CLI | `Use FuseForge <명령>: <요청>` |
 
 | 명령 | 언제 쓰나 | 절대 하지 않는 것 |
 |---|---|---|
@@ -90,7 +88,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 | `test` (Claude Code 전용) | 두 쪽의 테스트를 각 전문 팩의 테스트 규칙으로 | 테스트 직접 작성, 통과한 테스트를 두 쪽이 연결된다는 증거로 제시 |
 
 Claude Code에서는 `audit`을 뺀 어느 명령이든 프론트엔드나 백엔드 한쪽만의 작업도 받아 해당 전문
-팩의 같은 명령으로 넘긴다. Codex CLI와 Cursor Agent에서는 전문 팩을 직접 부른다.
+팩의 같은 명령으로 넘긴다. Codex CLI에서는 전문 팩을 직접 부른다.
 
 ### 여러 작업을 동시에
 
@@ -133,8 +131,7 @@ FuseForge가 일을 어떻게 나눌지 보여 주고 한 번만 묻는다. 그�
 ## 더 보기
 
 - 설정: [설치](docs/setup/install.md) · [Bootstrap](docs/setup/bootstrap.md) ·
-  [Claude Code](docs/setup/claude-code.md) · [Codex](docs/setup/codex.md) ·
-  [Cursor](docs/setup/cursor.md)
+  [Claude Code](docs/setup/claude-code.md) · [Codex](docs/setup/codex.md)
 - [지원 범위](docs/reference/support-scope.md) ·
   [검증 기록](docs/verification/README.md) ·
   [한국어 방법론 가이드](docs/reference/methodology.ko.md) · [전체 문서](docs/README.md)

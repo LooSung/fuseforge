@@ -21,8 +21,8 @@ first readable in this order, and report which one was read:
 
 1. the loaded Compforge skill's `workflow/jira-card.md` or
    `workflow/jira-children.md` — in a skill-directory install,
-   `~/.claude/skills/compforge/workflow/`, `~/.codex/skills/compforge/workflow/`,
-   or the Cursor skill directory;
+   `~/.claude/skills/compforge/workflow/` or
+   `~/.codex/skills/compforge/workflow/`;
 2. the loaded OOPforge skill's same files.
 
 If neither is readable, stop, report which paths failed, and point to

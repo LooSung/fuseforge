@@ -28,8 +28,7 @@ Specialists:
 {pack}/skills/coordination/stage-barrier.md
 ```
 
-Claude commands and the Cursor wrapper route to this tree. Codex loads the same
-canonical skill root.
+Claude commands route to this tree. Codex loads the same canonical skill root.
 
 ## Product workspace boundary
 

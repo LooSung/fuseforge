@@ -1,7 +1,6 @@
 # FuseForge Install
 
-Status: **Experimental; verified on 2026-08-27 for Claude Code, Codex CLI, and
-Cursor Agent**.
+Status: **Experimental; verified on 2026-08-27 for Claude Code and Codex CLI**.
 
 FuseForge is a policy pack. Installing it means placing its canonical
 [`skills/`](../../skills/) directory where a harness looks for agent skills. The
@@ -63,15 +62,14 @@ to read `skills/workflow/craft.md`. Use `~/.fuseforge` to match the sibling
 ```
 
 By default a harness is installed only when its config directory exists. Set
-`INSTALL_CLAUDE=1`, `INSTALL_CODEX=1`, or `INSTALL_CURSOR=1` to install anyway.
+`INSTALL_CLAUDE=1` or `INSTALL_CODEX=1` to install anyway.
 
-The installer creates only these four symlinks and writes nothing else:
+The installer creates only these three symlinks and writes nothing else:
 
 | Harness | Link |
 |---|---|
 | Claude Code | `~/.claude/skills/fuseforge`, `~/.claude/commands/fuseforge` |
 | Codex CLI | `~/.codex/skills/fuseforge` |
-| Cursor Agent | `~/.agents/skills/fuseforge` |
 
 It never replaces a path that is not a symlink, even with `--force`, and it never
 replaces a symlink pointing at another checkout without `--force`.
@@ -85,7 +83,6 @@ bootstrap. The installer is a convenience. These commands are equivalent:
 ln -s ~/.fuseforge/skills ~/.claude/skills/fuseforge
 ln -s ~/.fuseforge/commands ~/.claude/commands/fuseforge
 ln -s ~/.fuseforge/skills ~/.codex/skills/fuseforge
-mkdir -p ~/.agents/skills && ln -s ~/.fuseforge/skills ~/.agents/skills/fuseforge
 ```
 
 ## Confirm activation
@@ -99,8 +96,8 @@ Assumptions
 Selection Gate
 ```
 
-See [`claude-code.md`](claude-code.md), [`codex.md`](codex.md), and
-[`cursor.md`](cursor.md) for the per-harness invocation.
+See [`claude-code.md`](claude-code.md) and [`codex.md`](codex.md) for the
+per-harness invocation.
 
 ## Specialist packs
 
@@ -125,20 +122,14 @@ bash ~/.fuseforge/scripts/setup/uninstall.sh
 
 This removes only links that point at that checkout. It leaves links owned by
 another checkout, paths that are not symlinks, the specialist packs, and the pack
-source itself. To remove the source too:
+source itself. It also removes `~/.agents/skills/fuseforge` when an earlier
+version linked it for Cursor Agent. To remove the source too:
 
 ```bash
 rm -rf ~/.fuseforge
 ```
 
 ## Unsupported install paths
-
-`cursor-agent --plugin-dir <fuseforge-checkout>` does not make the skill
-available. On Cursor Agent `2026.08.25` the skill is absent from the loaded skill
-list and the probe returns free-form text. A `~/.cursor/plugins/local/fuseforge`
-link behaves the same way. A minimal synthetic plugin reproduced the same result,
-so the limitation is in plugin-directory skill loading rather than in the
-FuseForge manifest.
 
 `claude --plugin-dir <fuseforge-checkout>` does load the plugin, but it needs an
 extra `--add-dir <fuseforge-checkout>` grant when the working directory differs
