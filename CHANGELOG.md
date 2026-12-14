@@ -6,6 +6,8 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-14
+
 ### Changed
 
 - The sister pack tables, positioning, and the forge marketplace entry name
