@@ -50,21 +50,21 @@ specialist track, so a browser-only result must never be an assumption.
 
 ## 3. Verify available choices
 
-For each required track, read the stack scope stated by the loaded specialist
-skill and offer only stacks that the observed pack version supports. Prefer that
-skill, whose scope is already available, and use the pack's support-scope
-document only to refine the list. That document sits outside the linked skill
-directory and may be unreadable; treat that as missing detail, not a missing
-pack, and report no blocker when the loaded skill already states the stacks.
-
-Report a blocker only when the required specialist skill itself cannot be found.
-Then point the user to `docs/setup/bootstrap.md` and stop. Craft never invokes
-bootstrap, applies environment changes, or invents choices.
+For each required track, offer only the stacks that the loaded specialist skill
+states for the observed pack version. Use the pack's support-scope document only
+to refine that list; it sits outside the linked skill directory, so an unreadable
+one is missing detail, not a missing pack. Report a blocker only when a required
+specialist skill cannot be found; point to `docs/setup/bootstrap.md` and stop.
+Craft never invokes bootstrap, applies environment changes, or invents choices.
 
 Expected current families are TypeScript + React from Compforge and Java Spring,
 Python FastAPI, and experimental Kotlin Spring or TypeScript NestJS from
 OOPforge. Treat this as orientation, not a substitute for inspecting the loaded
 pack; name experimental stacks as such, and do not offer planned support such as Vue until the loaded contract includes it.
+
+A Rust backend is outside FuseForge's support scope, even when the loaded
+specialist skill names it or the request already asks for it: do not offer or
+accept it. For a Rust backend, point the user to OOPforge alone.
 
 ## 4. Build one combined selection gate
 
