@@ -16,7 +16,7 @@ specialist ownership.
   validation, stage barriers, and user-facing integrated approval.
 - Compforge owns TypeScript and React frontend discipline.
 - OOPforge owns Java Spring and Python FastAPI backend OOP/DDD discipline, plus
-  experimental Kotlin Spring and TypeScript NestJS.
+  experimental Kotlin Spring, TypeScript NestJS, and Rust Axum.
 
 FuseForge does not duplicate specialist methodology. It recommends running the
 parts of a large request at the same time and starts agents through the harness;

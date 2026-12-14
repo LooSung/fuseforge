@@ -22,7 +22,7 @@ activation passed on all three. What each harness has actually run is in the
 | Pack | For | Stack |
 |---|---|---|
 | [Compforge](https://github.com/LooSung/compforge) | Frontend | TypeScript + React |
-| [OOPforge](https://github.com/LooSung/oopforge) | Backend | Java Spring · Python FastAPI · Kotlin Spring and TypeScript NestJS (experimental) |
+| [OOPforge](https://github.com/LooSung/oopforge) | Backend | Java Spring · Python FastAPI · Kotlin Spring, TypeScript NestJS, and Rust Axum (experimental) |
 | **FuseForge** (this repo) | Frontend, backend, or both | Start here: one set of commands that picks the right pack (experimental) |
 
 FuseForge needs both specialists. Either install below sets up all three.

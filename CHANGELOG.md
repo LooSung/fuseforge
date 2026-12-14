@@ -6,6 +6,13 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+### Changed
+
+- The sister pack tables, positioning, and the forge marketplace entry name
+  OOPforge's experimental Rust Axum stack, which OOPforge adds in v1.19.0.
+  Craft's orientation and FuseForge's support scope are unchanged; the support
+  scope does not include a Rust backend.
+
 ## [0.14.0] - 2026-12-11
 
 ### Added
