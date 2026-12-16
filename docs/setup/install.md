@@ -58,8 +58,38 @@ alias forge-update='bash ~/.fuseforge/scripts/setup/update-all.sh'
 
 It updates only when you run it. A checkout from before `update-all.sh` existed
 does not have it yet: rerun the quickstart once, which fast-forwards
-`~/.fuseforge`, or in a pinned checkout check out a newer release. A plugin marketplace install is updated from Claude Code's
-`/plugin` instead.
+`~/.fuseforge`, or in a pinned checkout check out a newer release. A plugin
+marketplace install is updated from Claude Code's `/plugin` instead.
+
+### Windows
+
+Checked once on one Windows PC, in Git Bash, in an administrator session only.
+Run as written, the quickstart fails yet exits 0 and says "installed", for two
+reasons:
+
+- `python3` is the Microsoft Store alias, not Python. Install Python 3, or turn
+  off the `python3` app execution alias, so `python3` runs a real Python.
+- Git Bash's default `ln -s` makes a copy instead of a link. Set
+  `MSYS=winsymlinks:nativestrict`, which needs Developer Mode or an
+  administrator Git Bash; only the administrator session was tried.
+
+Then install from Git Bash:
+
+```bash
+MSYS=winsymlinks:nativestrict bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
+```
+
+To update from PowerShell, add this function to `$PROFILE`. The execution
+policy must allow it (`RemoteSigned`), and the full Git Bash path matters,
+because a bare `bash` starts WSL:
+
+```powershell
+function forge-update { & "$env:ProgramFiles\Git\bin\bash.exe" -lc 'MSYS=winsymlinks:nativestrict bash ~/.fuseforge/scripts/setup/update-all.sh' }
+```
+
+This function exited 0, pulled a new OOPforge commit, and recreated the links
+as real symbolic links. Nothing in the scripts checks `python3` or sets `MSYS`
+for you. The Claude Code activation probe has not been checked on Windows.
 
 ## Claude Code plugin marketplace (experimental)
 

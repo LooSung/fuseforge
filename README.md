@@ -65,12 +65,24 @@ bash ~/.fuseforge/scripts/setup/update-all.sh
 It pulls each installed pack, relinks it, and runs its doctor; a pack with
 local changes or a pinned release is relinked but not pulled. If the file is
 missing, rerun the quickstart once first, or check out a newer release in a
-pinned checkout. To type
-`forge-update` instead, add this line to `~/.zshrc` or `~/.bashrc`:
+pinned checkout. To type `forge-update` instead, add this line to `~/.zshrc` or
+`~/.bashrc`:
 
 ```bash
 alias forge-update='bash ~/.fuseforge/scripts/setup/update-all.sh'
 ```
+
+**Windows** was checked once, in an administrator Git Bash. Run as written, the
+quickstart fails yet exits 0 and says "installed". It needs a real `python3`
+(install Python 3, or turn off the `python3` app execution alias) and native
+links, which take Developer Mode or an administrator Git Bash:
+
+```bash
+MSYS=winsymlinks:nativestrict bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
+```
+
+To update from PowerShell, see [Windows](docs/setup/install.md#windows). The
+Claude Code activation probe has not been checked on Windows.
 
 ## Use
 

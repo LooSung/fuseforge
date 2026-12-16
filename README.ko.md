@@ -65,12 +65,24 @@ bash ~/.fuseforge/scripts/setup/update-all.sh
 설치된 팩마다 pull하고 다시 링크한 뒤 doctor로 확인한다. 로컬 수정이 있거나
 릴리스에 고정된 팩은 다시 링크만 하고 pull하지 않는다. 파일이 없으면 먼저
 quickstart를 한 번 다시 실행하거나, 릴리스에 고정한 체크아웃이면 새 릴리스를
-checkout한다. 매번 치기 귀찮으면
-`~/.zshrc`나 `~/.bashrc`에 이 줄을 넣고 `forge-update`로 부른다:
+checkout한다. 매번 치기 귀찮으면 `~/.zshrc`나 `~/.bashrc`에 이 줄을 넣고
+`forge-update`로 부른다:
 
 ```bash
 alias forge-update='bash ~/.fuseforge/scripts/setup/update-all.sh'
 ```
+
+**Windows**는 관리자 Git Bash에서 한 번 확인했다. 문서 그대로 quickstart를
+돌리면 실패하는데도 종료 코드 0으로 "installed"라고 나온다. 진짜 `python3`가
+필요하고(Python 3를 설치하거나 `python3` 앱 실행 별칭을 끈다), 진짜 심볼릭
+링크가 필요하다. 링크는 개발자 모드나 관리자 Git Bash에서만 만들어진다:
+
+```bash
+MSYS=winsymlinks:nativestrict bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
+```
+
+PowerShell에서 업데이트하는 방법은 [Windows](docs/setup/install.md#windows)를
+본다. Windows에서 Claude Code 활성화 프로브는 확인하지 못했다.
 
 ## 사용
 

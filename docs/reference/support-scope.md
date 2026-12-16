@@ -127,14 +127,22 @@ coordinator run from a plugin-only install are still pending. Evidence:
 Use one Claude Code path, not both.
 
 `scripts/setup/update-all.sh` updates the installed packs when the user runs
-it: a fetch and fast-forward-only merge, each pack's own `install.sh update`, then each
-pack's doctor. It never pulls a checkout with local changes, a detached HEAD, or
-no upstream branch.
+it: a fetch and fast-forward-only merge, each pack's own `install.sh update`,
+then each pack's doctor. It never pulls a checkout with local changes, a
+detached HEAD, or no upstream branch.
 
-Not covered: Windows, a package registry, updating a pack without the user
-running `update-all.sh`, and repairing a pack that is already installed. Isolated `install-smoke.sh` also runs on GitHub
-Actions `ubuntu-latest`. A live `install.sh` round trip has been run on macOS
-only.
+Windows was checked once, and only under these conditions: Git Bash, a real
+`python3` rather than the Microsoft Store alias, and native symbolic links
+(`MSYS=winsymlinks:nativestrict`, in an administrator session). Nothing detects
+or sets these, and without them the quickstart fails while exiting 0; see
+[Windows](../setup/install.md#windows). The Claude Code activation probe was not
+run there.
+
+Not covered: Windows outside those conditions, a package registry, updating a
+pack without the user running `update-all.sh`, and repairing a pack that is
+already installed. Isolated `install-smoke.sh` also runs on GitHub Actions
+`ubuntu-latest`. A live `install.sh` round trip has been run on macOS, and the
+quickstart and `update-all.sh` once on Windows as above.
 
 ## Harness evidence
 

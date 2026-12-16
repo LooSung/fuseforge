@@ -17,6 +17,15 @@ future plans, private backlogs, and unsupported claims do not belong here.
   and exits non-zero naming any pack that failed while
   the others still run. The README, install guide, and quickstart output show
   the command and an optional `forge-update` shell alias.
+- The README and install guide describe the one Windows setup that was checked:
+  Git Bash with a real `python3` and `MSYS=winsymlinks:nativestrict`, and a
+  PowerShell `forge-update` function.
+
+### Known limitations
+
+- On Windows, the quickstart run as written fails yet exits 0 when `python3` is
+  the Microsoft Store alias or Git Bash's `ln -s` copies instead of linking.
+  Nothing checks `python3` or sets `MSYS` yet.
 
 ## [0.16.0] - 2026-12-16
 
