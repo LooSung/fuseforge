@@ -6,6 +6,8 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-16
+
 ### Changed
 
 - **Breaking:** the backend specialist OOPforge is now DomainForge 2.0.0.
