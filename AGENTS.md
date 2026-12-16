@@ -62,16 +62,17 @@ bash scripts/ci/install-smoke.sh
 ## Product boundaries
 
 - FuseForge coordinates; it does not duplicate frontend or backend methodology.
-  Compforge owns TypeScript and React discipline; OOPforge owns Java Spring and
-  Python FastAPI OOP/DDD discipline.
+  Compforge owns TypeScript and React discipline; OOPforge owns backend OOP/DDD
+  discipline for Java Spring, Python FastAPI, and its experimental stacks.
 - FuseForge never writes application source or runs a package manager.
   Specialists do that inside their own work target. Consult never implements
   product behavior. Specialist bootstrap is an explicit script, never an implicit
   Craft mutation.
 - Audit is the one workflow outside full-stack coordination: in any
   repository, it checks the agent instruction files against the code and docs
-  and fixes them. It writes instruction files and docs, never application
-  source.
+  and fixes them. It writes instruction files, the docs or templates their text
+  moves to, and files the change makes wrong; never application source, tests,
+  or tool settings.
 - The user approves product behavior in their own language. Internal terms and
   specialist contracts must not replace that checkpoint.
 - The parent agent owns shared decisions and user interaction. Specialist work
