@@ -6,6 +6,8 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-16
+
 ### Changed
 
 - The integrated Design checkpoint treats backend outbound port candidates as
