@@ -6,6 +6,8 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-16
+
 ### Added
 
 - `scripts/setup/update-all.sh` updates FuseForge, Compforge, and OOPforge in
