@@ -6,6 +6,12 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+### Changed
+
+- The integrated Design checkpoint treats backend outbound port candidates as
+  internal names: backend Implement may drop or add them without a new
+  contract revision while the approved wire semantics hold.
+
 ## [0.14.1] - 2026-12-14
 
 ### Changed

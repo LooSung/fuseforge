@@ -43,7 +43,9 @@ both artifact references. It is not authoritative.
 Present one product-language checkpoint. Technical naming that preserves
 meaning may be resolved by the parent. Ask only about public names, and show
 internal names as one list of defaults the user may override (`delegation.md`,
-Names). When the contract requires authentication, the proposal names the
+Names). Backend outbound port candidates are internal names; backend
+Implement may drop or add them without a new revision while the approved wire
+semantics hold. When the contract requires authentication, the proposal names the
 connected-check credential source (`connected-verification.md`). Observable
 behavior, accepted data, error recovery, acceptance criteria, or scope conflicts
 require the user.
