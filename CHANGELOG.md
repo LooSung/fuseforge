@@ -6,6 +6,8 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-16
+
 ### Changed
 
 - The connected check confirms the backend's port is free before starting it.
