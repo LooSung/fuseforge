@@ -41,7 +41,7 @@ Environment:
   INSTALL_ANTIGRAVITY=0|1  Set 1 to install even when ~/.gemini/config is missing
 
 This installs FuseForge only. Run scripts/setup/bootstrap.sh for the Compforge
-and OOPforge specialist packs.
+and DomainForge specialist packs.
 USAGE
 }
 

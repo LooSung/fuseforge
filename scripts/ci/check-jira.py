@@ -38,9 +38,9 @@ def check_template_source() -> None:
     """The template is read from a specialist pack, never copied or rebuilt."""
     text = flatten(read(POLICY))
     compforge = text.find("the loaded Compforge skill's")
-    oopforge = text.find("the loaded OOPforge skill's")
-    if compforge < 0 or oopforge < 0 or compforge > oopforge:
-        raise AssertionError(f"{POLICY} must read Compforge first, then OOPforge")
+    domainforge = text.find("the loaded DomainForge skill's")
+    if compforge < 0 or domainforge < 0 or compforge > domainforge:
+        raise AssertionError(f"{POLICY} must read Compforge first, then DomainForge")
     require(
         POLICY,
         "FuseForge keeps no Jira template of its own.",

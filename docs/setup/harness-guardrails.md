@@ -45,7 +45,7 @@ equivalents, which this page does not cover and FuseForge has not exercised.
   its own files and leaves commits, merges, and pushes to the parent and the
   user.
 - Each specialist pack carries its own rules for long runs and parallel
-  sessions (`workflow/long-run.md` in OOPforge and Compforge).
+  sessions (`workflow/long-run.md` in DomainForge and Compforge).
 
 
 These are instructions. A hook or a permission rule is what makes one of them

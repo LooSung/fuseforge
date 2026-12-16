@@ -64,7 +64,7 @@ An absent root is eligible. An existing empty directory is eligible only when
 the checkpoint explicitly names it as reused. A non-empty directory, file, or
 symlink blocks creation. Recheck immediately before mutation.
 
-Never create a product under a FuseForge, Compforge, or OOPforge pack root.
+Never create a product under a FuseForge, Compforge, or DomainForge pack root.
 Never run `git init`.
 
 ## Minimal local state

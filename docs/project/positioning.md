@@ -1,7 +1,7 @@
 # FuseForge positioning
 
 FuseForge is where a developer starts with the Forge packs: a thin coordinator
-that sends each request to Compforge, OOPforge, or both, while they retain their
+that sends each request to Compforge, DomainForge, or both, while they retain their
 specialist ownership.
 
 ## Category
@@ -15,7 +15,7 @@ specialist ownership.
 - FuseForge owns cross-stack semantics, workspace coordination, delegation
   validation, stage barriers, and user-facing integrated approval.
 - Compforge owns TypeScript and React frontend discipline.
-- OOPforge owns Java Spring and Python FastAPI backend OOP/DDD discipline, plus
+- DomainForge owns Java Spring and Python FastAPI backend OOP/DDD discipline, plus
   experimental Kotlin Spring, TypeScript NestJS, and Rust Axum.
 
 FuseForge does not duplicate specialist methodology. It recommends running the

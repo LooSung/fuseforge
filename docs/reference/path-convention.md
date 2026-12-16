@@ -13,8 +13,8 @@ FuseForge:
 
 Specialists:
 
-1. `$COMPFORGE_HOME` or `$OOPFORGE_HOME`;
-2. `~/.compforge` or `~/.oopforge`;
+1. `$COMPFORGE_HOME` or `$DOMAINFORGE_HOME`;
+2. `~/.compforge` or `~/.domainforge`;
 3. an explicitly supplied compatible checkout.
 
 ## Canonical source paths

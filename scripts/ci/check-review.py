@@ -40,7 +40,7 @@ def check_target() -> None:
         POLICY,
         "Resolve exactly one target in the specialists' order",
         "Every track reviews that same target and base commit.",
-        "A change in one track only stops and names `/compforge:review` or `/oopforge:review`",
+        "A change in one track only stops and names `/compforge:review` or `/domainforge:review`",
         "When a file's owner is ambiguous, ask instead of guessing.",
         "listed under **Not checked**",
     )
@@ -50,7 +50,7 @@ def check_specialist_rules() -> None:
     """Each track uses its own pack's review file, never a copy or the other pack's."""
     text = flatten(read(POLICY))
     frontend = text.find("frontend: the loaded Compforge skill's `workflow/review.md`")
-    backend = text.find("backend: the loaded OOPforge skill's `workflow/review.md`")
+    backend = text.find("backend: the loaded DomainForge skill's `workflow/review.md`")
     if frontend < 0 or backend < 0:
         raise AssertionError(f"{POLICY} must name each track's own specialist review file")
     require(

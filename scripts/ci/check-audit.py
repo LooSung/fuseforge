@@ -137,7 +137,7 @@ def check_routing() -> None:
     require(
         COMMAND,
         "This command has no frontend or backend side.",
-        "hand nothing to Compforge or OOPforge.",
+        "hand nothing to Compforge or DomainForge.",
         "If neither path can be read, stop and report which paths failed.",
         "Never edit an instruction file without this workflow.",
         "Do not stop to ask which items to apply.",

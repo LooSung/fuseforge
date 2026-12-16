@@ -40,13 +40,13 @@ if ! command -v python3 >/dev/null 2>&1; then
 fi
 
 COMP_ROOT="$(pack_root compforge)"
-OOP_ROOT="$(pack_root oopforge)"
+OOP_ROOT="$(pack_root domainforge)"
 
 IFS='|' read -r COMP_STATUS COMP_VERSION COMP_REASON <<EOF
 $(inspect_pack compforge "$COMP_ROOT")
 EOF
 IFS='|' read -r OOP_STATUS OOP_VERSION OOP_REASON <<EOF
-$(inspect_pack oopforge "$OOP_ROOT")
+$(inspect_pack domainforge "$OOP_ROOT")
 EOF
 
 SELF_ROOT="$(fuseforge_root "$SETUP_DIR")"
@@ -54,10 +54,10 @@ SELF_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[
   "$SELF_ROOT/skills/stability.json" 2>/dev/null || printf '%s' '-')"
 
 printf 'FuseForge Pack Doctor\n\n'
-printf '%-10s %-13s %-10s %s\n' "Pack" "Status" "Version" "Root"
+printf '%-12s %-13s %-10s %s\n' "Pack" "Status" "Version" "Root"
 print_pack_row "FuseForge" "self" "$SELF_VERSION" "$SELF_ROOT"
 print_pack_row "Compforge" "$COMP_STATUS" "$COMP_VERSION" "$COMP_ROOT"
-print_pack_row "OOPforge" "$OOP_STATUS" "$OOP_VERSION" "$OOP_ROOT"
+print_pack_row "DomainForge" "$OOP_STATUS" "$OOP_VERSION" "$OOP_ROOT"
 
 # Tracked apart from FAILED so the closing hint names only what is actually
 # wrong, rather than telling a user to install something already installed.
@@ -69,7 +69,7 @@ if [ "$COMP_STATUS" != "compatible" ]; then
   SPEC_FAILED=1
 fi
 if [ "$OOP_STATUS" != "compatible" ]; then
-  printf 'OOPforge: %s\n' "$OOP_REASON"
+  printf 'DomainForge: %s\n' "$OOP_REASON"
   FAILED=1
   SPEC_FAILED=1
 fi
@@ -186,18 +186,18 @@ printf '\nSpecialist harness links\n'
 start_harness "Claude Code"
 tally_link "Compforge skills" "$HOME/.claude/skills/compforge" "$COMP_ROOT/skills"
 tally_link "Compforge commands" "$HOME/.claude/commands/compforge" "$COMP_ROOT/commands"
-tally_link "OOPforge skills" "$HOME/.claude/skills/oopforge" "$OOP_ROOT/skills"
-tally_link "OOPforge commands" "$HOME/.claude/commands/oopforge" "$OOP_ROOT/commands"
+tally_link "DomainForge skills" "$HOME/.claude/skills/domainforge" "$OOP_ROOT/skills"
+tally_link "DomainForge commands" "$HOME/.claude/commands/domainforge" "$OOP_ROOT/commands"
 end_harness "Claude Code"
 
 start_harness "Codex CLI"
 tally_link "Compforge skills" "$HOME/.codex/skills/compforge" "$COMP_ROOT/skills"
-tally_link "OOPforge skills" "$HOME/.codex/skills/oopforge" "$OOP_ROOT/skills"
+tally_link "DomainForge skills" "$HOME/.codex/skills/domainforge" "$OOP_ROOT/skills"
 end_harness "Codex CLI"
 
 start_harness "Antigravity"
 tally_link "Compforge skills" "$HOME/.gemini/config/skills/compforge" "$COMP_ROOT/skills"
-tally_link "OOPforge skills" "$HOME/.gemini/config/skills/oopforge" "$OOP_ROOT/skills"
+tally_link "DomainForge skills" "$HOME/.gemini/config/skills/domainforge" "$OOP_ROOT/skills"
 end_harness "Antigravity"
 
 printf '\n'

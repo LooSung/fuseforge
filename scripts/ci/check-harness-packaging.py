@@ -62,8 +62,8 @@ def check_catalog(root: Path) -> None:
     delegation fails."""
     plugins = load_json(root / ".claude-plugin/marketplace.json")["plugins"]
     entry = next(item for item in plugins if item["name"] == "fuseforge")
-    assert entry.get("dependencies") == ["compforge", "oopforge"], (
-        "the catalog's fuseforge entry must depend on compforge and oopforge"
+    assert entry.get("dependencies") == ["compforge", "domainforge"], (
+        "the catalog's fuseforge entry must depend on compforge and domainforge"
     )
 
 

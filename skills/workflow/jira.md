@@ -12,7 +12,7 @@ write. Never write code, tests, the shared contract, a workspace, or
 ## When to use
 
 Use when one card, or one parent's children, covers both tracks. A request for
-one track only stops and names `/compforge:jira` or `/oopforge:jira`.
+one track only stops and names `/compforge:jira` or `/domainforge:jira`.
 
 ## Template source
 
@@ -23,7 +23,7 @@ first readable in this order, and report which one was read:
    `workflow/jira-children.md` — in a skill-directory install,
    `~/.claude/skills/compforge/workflow/`, `~/.codex/skills/compforge/workflow/`,
    or `~/.gemini/config/skills/compforge/workflow/`;
-2. the loaded OOPforge skill's same files.
+2. the loaded DomainForge skill's same files.
 
 If neither is readable, stop, report which paths failed, and point to
 `docs/setup/bootstrap.md`. Never reconstruct the template, its sections, or its

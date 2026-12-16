@@ -36,7 +36,7 @@ cd ~/.fuseforge
 
 Follow [`docs/setup/install.md`](../docs/setup/install.md) to link the skill for
 your harness, and [`docs/setup/bootstrap.md`](../docs/setup/bootstrap.md) to
-prepare the Compforge and OOPforge packs. Bootstrap without `--apply` first; it
+prepare the Compforge and DomainForge packs. Bootstrap without `--apply` first; it
 only prints a plan.
 
 ## Find the existing owner

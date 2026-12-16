@@ -97,12 +97,12 @@ def check_craft_boundary() -> None:
 
 
 def check_specialist_boundary() -> None:
-    """Consult does not impersonate Compforge or OOPforge methodology."""
+    """Consult does not impersonate Compforge or DomainForge methodology."""
     require(
         POLICY,
         "It does not duplicate",
         "A purely frontend question stops and names Compforge Consult.",
-        "A purely backend question stops and names OOPforge Consult.",
+        "A purely backend question stops and names DomainForge Consult.",
         "Do not impersonate the specialist.",
         "Never claim a specialist Consult was executed.",
     )

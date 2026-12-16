@@ -18,7 +18,7 @@ Its approved interface contains:
 - evidence ownership;
 - unresolved product decisions.
 
-Compforge and OOPforge artifacts reference this revision but remain separate.
+Compforge and DomainForge artifacts reference this revision but remain separate.
 OpenAPI is a wire projection, not the complete product contract.
 
 ## Initial contract

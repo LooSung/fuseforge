@@ -42,12 +42,12 @@ product files. If those already exist, read them as evidence.
 ## Coordinator vs specialist
 
 FuseForge Consult answers coordination questions. It does not duplicate
-Compforge or OOPforge methodology.
+Compforge or DomainForge methodology.
 
 - Cross-stack meaning, shared-contract alignment, track ownership, stage
   barriers, topology-as-coordination, and resume or retry rules stay here.
 - A purely frontend question stops and names Compforge Consult.
-- A purely backend question stops and names OOPforge Consult.
+- A purely backend question stops and names DomainForge Consult.
 - A mixed question answers the coordination part and names the specialist
   Consult for the rest. Do not impersonate the specialist.
 

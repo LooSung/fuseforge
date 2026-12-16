@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Forge update
-# Updates FuseForge, Compforge, and OOPforge where they are installed: for each
+# Updates FuseForge, Compforge, and DomainForge where they are installed: for each
 # pack, git fetch and a fast-forward-only merge, then that pack's own
 # `scripts/setup/install.sh update`, and finally every pack's doctor.sh. It runs
 # only when the user runs it; FuseForge never updates anything during a request.
@@ -19,9 +19,9 @@
 # own is used as is, so it must not prompt either.
 #
 # Environment:
-#   FUSEFORGE_HOME  FuseForge checkout, default ~/.fuseforge
-#   COMPFORGE_HOME  Compforge checkout, default ~/.compforge
-#   OOPFORGE_HOME   OOPforge checkout, default ~/.oopforge
+#   FUSEFORGE_HOME    FuseForge checkout, default ~/.fuseforge
+#   COMPFORGE_HOME    Compforge checkout, default ~/.compforge
+#   DOMAINFORGE_HOME  DomainForge checkout, default ~/.domainforge
 
 set -euo pipefail
 
@@ -29,7 +29,7 @@ SETUP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=scripts/setup/lib/common.sh
 source "$SETUP_DIR/lib/common.sh"
 
-PACKS="fuseforge compforge oopforge"
+PACKS="fuseforge compforge domainforge"
 UPDATED=""
 NOT_PULLED=""
 SKIPPED=""
@@ -43,14 +43,14 @@ Forge update
 Usage:
   bash scripts/setup/update-all.sh
 
-Updates FuseForge, Compforge, and OOPforge where they are installed: git fetch
+Updates FuseForge, Compforge, and DomainForge where they are installed: git fetch
 and merge --ff-only, then each pack's install.sh update, then each pack's
 doctor.sh.
 
 Environment:
-  FUSEFORGE_HOME  FuseForge checkout, default ~/.fuseforge
-  COMPFORGE_HOME  Compforge checkout, default ~/.compforge
-  OOPFORGE_HOME   OOPforge checkout, default ~/.oopforge
+  FUSEFORGE_HOME    FuseForge checkout, default ~/.fuseforge
+  COMPFORGE_HOME    Compforge checkout, default ~/.compforge
+  DOMAINFORGE_HOME  DomainForge checkout, default ~/.domainforge
 USAGE
 }
 
@@ -58,7 +58,7 @@ pack_label() {
   case "$1" in
     fuseforge) printf '%s\n' "FuseForge" ;;
     compforge) printf '%s\n' "Compforge" ;;
-    oopforge) printf '%s\n' "OOPforge" ;;
+    domainforge) printf '%s\n' "DomainForge" ;;
   esac
 }
 

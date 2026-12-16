@@ -39,7 +39,7 @@ def check_scope() -> None:
     """Both tracks, no behavior change, and Crucible keeps its own stage 5."""
     require(
         POLICY,
-        "A request for one track only stops and names `/compforge:refactor` or `/oopforge:refactor`",
+        "A request for one track only stops and names `/compforge:refactor` or `/domainforge:refactor`",
         "A request that changes behavior is not a refactor",
         "Inside a Crucible slice, Crucible's stage 5 governs instead.",
         "Ask when ownership is ambiguous.",
@@ -49,7 +49,7 @@ def check_scope() -> None:
 def check_specialist_rules() -> None:
     text = flatten(read(POLICY))
     frontend = text.find("frontend: the loaded Compforge skill's `workflow/refactor.md`")
-    backend = text.find("backend: the loaded OOPforge skill's `workflow/refactor.md`")
+    backend = text.find("backend: the loaded DomainForge skill's `workflow/refactor.md`")
     if frontend < 0 or backend < 0:
         raise AssertionError(f"{POLICY} must name each track's own specialist refactor file")
     require(

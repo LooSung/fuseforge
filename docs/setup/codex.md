@@ -4,7 +4,7 @@ Status: **Experimental; live activation verified on 2026-08-27**.
 
 Install with [`install.md`](install.md): the quickstart links
 `~/.codex/skills/fuseforge` to the canonical `skills/` directory and also installs
-Compforge and OOPforge.
+Compforge and DomainForge.
 
 Invoke:
 

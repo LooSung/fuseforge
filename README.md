@@ -4,7 +4,7 @@
 
 FuseForge is where to start with the Forge packs. It is a thin,
 **experimental** coordinator for coding agents: you describe the work, and it
-goes to Compforge for the frontend, to OOPforge for the backend, or to both.
+goes to Compforge for the frontend, to DomainForge for the backend, or to both.
 
 For a new full-stack feature, FuseForge also fixes one shared API contract and
 proves the real frontend client against the running backend before it calls the
@@ -22,7 +22,7 @@ activation passed on all three. What each harness has actually run is in the
 | Pack | For | Stack |
 |---|---|---|
 | [Compforge](https://github.com/LooSung/compforge) | Frontend | TypeScript + React |
-| [OOPforge](https://github.com/LooSung/oopforge) | Backend | Java Spring · Python FastAPI · Kotlin Spring, TypeScript NestJS, and Rust Axum (experimental) |
+| [DomainForge](https://github.com/LooSung/domainforge) | Backend | Java Spring · Python FastAPI · Kotlin Spring, TypeScript NestJS, and Rust Axum (experimental) |
 | **FuseForge** (this repo) | Frontend, backend, or both | Start here: one set of commands that picks the right pack (experimental) |
 
 FuseForge needs both specialists. Either install below sets up all three.
@@ -36,7 +36,7 @@ FuseForge needs both specialists. Either install below sets up all three.
 /plugin install fuseforge@forge
 ```
 
-Installing FuseForge also installs Compforge and OOPforge as its dependencies.
+Installing FuseForge also installs Compforge and DomainForge as its dependencies.
 If `forge` is already added from another Forge repo, skip the first line. Skip
 `doctor.sh` and `bootstrap.sh` on this path; they check script installs only.
 Plugin files sit outside your project, so allow reading them once:
@@ -50,7 +50,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 ```
 
 That one line installs FuseForge into the harnesses it finds, then adds
-Compforge and OOPforge if they are missing; it never updates or replaces a
+Compforge and DomainForge if they are missing; it never updates or replaces a
 specialist pack that is already installed. Check the result with `bash ~/.fuseforge/scripts/setup/doctor.sh`.
 Pick one path per harness. Set `FUSEFORGE_SPECIALISTS=0` to install FuseForge
 alone. Pinned releases and removal:
@@ -143,7 +143,7 @@ time" or "one at a time" to choose yourself. Merging and pushing stay yours.
    data must outlive the browser.
 2. **Shared contract.** After you confirm the exact workspace paths, it writes
    the product-semantics contract `rev-1`.
-3. **Specialist Design, then Implement.** Compforge and OOPforge each design
+3. **Specialist Design, then Implement.** Compforge and DomainForge each design
    their side. You approve one integrated result (`rev-2`). Each specialist then
    implements inside its own write roots, and FuseForge rejects results that
    claim work they did not do.

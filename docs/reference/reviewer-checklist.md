@@ -13,7 +13,7 @@ frontend or backend architecture.
 
 ## Ownership and scope
 
-- [ ] Compforge and OOPforge methodology remains in specialist packs.
+- [ ] Compforge and DomainForge methodology remains in specialist packs.
 - [ ] Delegated write roots are explicit and non-overlapping.
 - [ ] Application source is absent unless its vertical slice was approved.
 - [ ] Existing installations and unrelated files are preserved.

@@ -37,7 +37,7 @@ What the documentation led you to expect.
 - Harness and version: <!-- e.g. claude 2.1.212 / codex-cli 0.148.0 -->
 - FuseForge version or commit:
 - Install path: <!-- ~/.claude/skills, ~/.codex/skills, ~/.agents/skills, or session plugin -->
-- Compforge and OOPforge versions:
+- Compforge and DomainForge versions:
 
 ## Doctor output
 

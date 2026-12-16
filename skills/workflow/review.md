@@ -13,8 +13,8 @@ code, tests, configuration, the shared contract, or coordinator state.
 
 Use for a pull request, branch, pasted diff, or working tree whose changed
 files fall in both tracks. A change in one track only stops and names
-`/compforge:review` or `/oopforge:review` (Codex and Antigravity:
-`Use Compforge review:` or `Use OOPforge review:`). A review of a plan or a
+`/compforge:review` or `/domainforge:review` (Codex and Antigravity:
+`Use Compforge review:` or `Use DomainForge review:`). A review of a plan or a
 shared contract without a code change is Consult's Review mode.
 
 ## Target
@@ -47,7 +47,7 @@ read:
   skill-directory install `~/.claude/skills/compforge/workflow/review.md`,
   `~/.codex/skills/compforge/workflow/review.md`, or
   `~/.gemini/config/skills/compforge/workflow/review.md`;
-- backend: the loaded OOPforge skill's `workflow/review.md` at the same places.
+- backend: the loaded DomainForge skill's `workflow/review.md` at the same places.
 
 Run each track as its own review, both at the same time — a fresh agent per
 track, started in one message, where the harness has them; otherwise one track
@@ -107,7 +107,7 @@ Rules read: <frontend review path> · <backend review path>
 ### Frontend — Compforge
 <the specialist report's levels, findings, and Next, verbatim>
 
-### Backend — OOPforge
+### Backend — DomainForge
 <the specialist report's levels, findings, and Next, verbatim>
 
 ### Cross-stack

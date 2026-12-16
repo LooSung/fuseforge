@@ -13,8 +13,8 @@ FuseForge itself writes no application source.
 
 Use when the request asks to restructure code on both the frontend and the
 backend. A request for one track only stops and names `/compforge:refactor` or
-`/oopforge:refactor` (Codex and Antigravity: `Use Compforge refactor:` or
-`Use OOPforge refactor:`). A request that changes behavior is not a refactor:
+`/domainforge:refactor` (Codex and Antigravity: `Use Compforge refactor:` or
+`Use DomainForge refactor:`). A request that changes behavior is not a refactor:
 name the specialist Craft and stop. Inside a Crucible slice, Crucible's stage 5
 governs instead.
 
@@ -32,7 +32,7 @@ was read:
   skill-directory install `~/.claude/skills/compforge/workflow/refactor.md`,
   `~/.codex/skills/compforge/workflow/refactor.md`, or
   `~/.gemini/config/skills/compforge/workflow/refactor.md`;
-- backend: the loaded OOPforge skill's `workflow/refactor.md` at the same
+- backend: the loaded DomainForge skill's `workflow/refactor.md` at the same
   places.
 
 If a track's refactor workflow cannot be read, stop, report the failed paths,

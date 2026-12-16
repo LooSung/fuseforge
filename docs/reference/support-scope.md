@@ -110,7 +110,7 @@ checkout without `--force`. `uninstall.sh` removes only links pointing at its ow
 checkout and never deletes a pack source.
 
 `scripts/setup/bootstrap.sh` installs the *specialist* packs. In Compforge and
-OOPforge that filename is the self-install entry point, so the habit transfers to
+DomainForge that filename is the self-install entry point, so the habit transfers to
 the wrong action; FuseForge itself is `install.sh`. `scripts/setup/quickstart.sh`
 runs both: `install.sh`, then `bootstrap.sh --apply`, which adds only what is
 missing (`FUSEFORGE_SPECIALISTS=0` skips it). Evidence:
@@ -119,7 +119,7 @@ missing (`FUSEFORGE_SPECIALISTS=0` skips it). Evidence:
 Claude Code can instead install all three packs from the `forge` plugin
 marketplace: `/plugin marketplace add LooSung/fuseforge`, then
 `/plugin install fuseforge@forge`; the catalog declares `compforge` and
-`oopforge` as its dependencies. This path is **experimental**: install, update,
+`domainforge` as its dependencies. This path is **experimental**: install, update,
 removal, and positive live probes passed, but a clean negative control and a full
 coordinator run from a plugin-only install are still pending. Evidence:
 [marketplace-2026-11-19](../verification/marketplace-2026-11-19.md) and
@@ -188,7 +188,7 @@ FuseForge offers only capabilities observed in compatible loaded specialist
 packs. Current families are:
 
 - Compforge: TypeScript + React with Vite or Next.js;
-- OOPforge: Java Spring or Python FastAPI.
+- DomainForge: Java Spring or Python FastAPI.
 
 FuseForge does not silently choose stacks and does not offer planned specialist
 capabilities.

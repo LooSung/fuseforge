@@ -59,12 +59,12 @@ Craft never invokes bootstrap, applies environment changes, or invents choices.
 
 Expected current families are TypeScript + React from Compforge and Java Spring,
 Python FastAPI, and experimental Kotlin Spring or TypeScript NestJS from
-OOPforge. Treat this as orientation, not a substitute for inspecting the loaded
+DomainForge. Treat this as orientation, not a substitute for inspecting the loaded
 pack; name experimental stacks as such, and do not offer planned support such as Vue until the loaded contract includes it.
 
 A Rust backend is outside FuseForge's support scope, even when the loaded
 specialist skill names it or the request already asks for it: do not offer or
-accept it. For a Rust backend, point the user to OOPforge alone.
+accept it. For a Rust backend, point the user to DomainForge alone.
 
 ## 4. Build one combined selection gate
 
@@ -172,7 +172,7 @@ Stop after workspace creation. Specialist Design begins only in a separately app
 ## 8. Specialist Design integration
 
 For an approved Design turn, read `../coordination/delegation.md` and
-`../coordination/stage-barrier.md`. Verify Compforge and OOPforge activation,
+`../coordination/stage-barrier.md`. Verify Compforge and DomainForge activation,
 then delegate the same current contract revision with disjoint Design-document
 write roots. Validate both result envelopes before integration.
 

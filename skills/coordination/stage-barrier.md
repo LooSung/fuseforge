@@ -24,7 +24,7 @@ and returns to the smallest affected decision.
 
 For Design, the barrier also requires:
 
-- Compforge and OOPforge activation evidence;
+- Compforge and DomainForge activation evidence;
 - frontend and backend `design.md` artifacts;
 - Component and OOP Contracts;
 - result envelopes using the same current revision;
@@ -58,7 +58,7 @@ correction. Specialists never edit the shared contract.
 
 For Implement, the barrier also requires:
 
-- Compforge and OOPforge activation evidence;
+- Compforge and DomainForge activation evidence;
 - both tracks on the current `rev-2`;
 - specialist test evidence naming commands and observed results;
 - source confined to each track's work target;

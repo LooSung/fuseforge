@@ -16,7 +16,7 @@ Selection Gate
 ## No side
 
 This command has no frontend or backend side. Do not pick one, and hand
-nothing to Compforge or OOPforge.
+nothing to Compforge or DomainForge.
 
 Read and execute the first path that exists:
 

@@ -14,7 +14,7 @@ stages, carries the approved plan forward, and decides when to stop.
 
 The request asks for the whole path of one full-stack slice: plan, build, clean
 up, test. For one step, use that step's command. Advice only stays in Consult.
-Work on one track only goes to `/compforge:crucible` or `/oopforge:crucible`.
+Work on one track only goes to `/compforge:crucible` or `/domainforge:crucible`.
 
 ## Load order
 

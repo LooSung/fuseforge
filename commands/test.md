@@ -1,6 +1,6 @@
 ---
 name: test
-description: Verify, write, or strengthen tests on both sides of a full-stack app, the backend with OOPforge and the frontend with Compforge. A one-side request goes to that pack's own test.
+description: Verify, write, or strengthen tests on both sides of a full-stack app, the backend with DomainForge and the frontend with Compforge. A one-side request goes to that pack's own test.
 argument-hint: "[what to test]"
 ---
 
@@ -40,8 +40,8 @@ Then write one line, before any hand-over or question:
 `Route: frontend | backend | both | none | ask — <evidence>`.
 
 - **frontend:** invoke `compforge:test` with the request unchanged.
-- **backend:** invoke `oopforge:test` with the request unchanged.
-- **none:** for `jira`, invoke `oopforge:jira` the same way. Otherwise say what
+- **backend:** invoke `domainforge:test` with the request unchanged.
+- **none:** for `jira`, invoke `domainforge:jira` the same way. Otherwise say what
   the files are and ask whether to do it without a pack.
 - **both:** continue with the next section.
 - **several separate jobs:** pick a side for each, then follow *Side by side*
@@ -78,7 +78,7 @@ without being asked.
    read.
 4. **Start one agent per part, all in the same message**, at most four at once,
    on that branch. Tell each agent:
-   - to invoke `compforge:test` or `oopforge:test` first, with the
+   - to invoke `compforge:test` or `domainforge:test` first, with the
      Skill tool (neither for `none`);
    - its job in the user's words, and the API;
    - the only files it may write;

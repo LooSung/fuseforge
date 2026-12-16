@@ -67,8 +67,8 @@ pack_root() {
     compforge)
       printf '%s\n' "${COMPFORGE_HOME:-$HOME/.compforge}"
       ;;
-    oopforge)
-      printf '%s\n' "${OOPFORGE_HOME:-$HOME/.oopforge}"
+    domainforge)
+      printf '%s\n' "${DOMAINFORGE_HOME:-$HOME/.domainforge}"
       ;;
     *)
       printf 'Unknown pack: %s\n' "$pack" >&2
@@ -83,8 +83,8 @@ pack_repo_url() {
     compforge)
       printf '%s\n' "${COMPFORGE_REPO_URL:-https://github.com/LooSung/compforge.git}"
       ;;
-    oopforge)
-      printf '%s\n' "${OOPFORGE_REPO_URL:-https://github.com/LooSung/oopforge.git}"
+    domainforge)
+      printf '%s\n' "${DOMAINFORGE_REPO_URL:-https://github.com/LooSung/domainforge.git}"
       ;;
     *)
       printf 'Unknown pack: %s\n' "$pack" >&2
@@ -99,8 +99,8 @@ pack_branch() {
     compforge)
       printf '%s\n' "${COMPFORGE_BRANCH:-}"
       ;;
-    oopforge)
-      printf '%s\n' "${OOPFORGE_BRANCH:-}"
+    domainforge)
+      printf '%s\n' "${DOMAINFORGE_BRANCH:-}"
       ;;
     *)
       printf 'Unknown pack: %s\n' "$pack" >&2
@@ -180,12 +180,12 @@ if pack == "compforge":
         "Assumptions",
         "Component Contract",
     )
-elif pack == "oopforge":
+elif pack == "domainforge":
     markers = (
         "Java with Spring",
         "Python with FastAPI",
-        "OOPFORGE_ACTIVATION_PROBE",
-        "OOPFORGE_LOADED",
+        "DOMAINFORGE_ACTIVATION_PROBE",
+        "DOMAINFORGE_LOADED",
         "Assumptions",
         "OOP Contract",
     )
@@ -233,5 +233,5 @@ print_pack_row() {
   local status="$2"
   local version="$3"
   local root="$4"
-  printf '%-10s %-13s %-10s %s\n' "$label" "$status" "$version" "$root"
+  printf '%-12s %-13s %-10s %s\n' "$label" "$status" "$version" "$root"
 }

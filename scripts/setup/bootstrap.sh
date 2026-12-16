@@ -16,7 +16,7 @@ Usage:
   bash scripts/setup/bootstrap.sh          Inspect and print a safe change plan
   bash scripts/setup/bootstrap.sh --apply  Clone and link only missing items
 
-This installs the Compforge and OOPforge specialist packs. Unlike those packs,
+This installs the Compforge and DomainForge specialist packs. Unlike those packs,
 FuseForge's bootstrap does not install FuseForge itself; use
 scripts/setup/install.sh for that.
 
@@ -48,13 +48,13 @@ if ! command -v python3 >/dev/null 2>&1; then
 fi
 
 COMP_ROOT="$(pack_root compforge)"
-OOP_ROOT="$(pack_root oopforge)"
+OOP_ROOT="$(pack_root domainforge)"
 
 IFS='|' read -r COMP_STATUS COMP_VERSION COMP_REASON <<EOF
 $(inspect_pack compforge "$COMP_ROOT")
 EOF
 IFS='|' read -r OOP_STATUS OOP_VERSION OOP_REASON <<EOF
-$(inspect_pack oopforge "$OOP_ROOT")
+$(inspect_pack domainforge "$OOP_ROOT")
 EOF
 
 BLOCKED=0
@@ -68,11 +68,11 @@ add_plan() {
 }
 
 printf 'FuseForge Bootstrap Plan\n\n'
-printf 'This installs Compforge and OOPforge. For FuseForge itself, run\n'
+printf 'This installs Compforge and DomainForge. For FuseForge itself, run\n'
 printf 'scripts/setup/install.sh.\n\n'
-printf '%-10s %-13s %-10s %s\n' "Pack" "Status" "Version" "Root"
+printf '%-12s %-13s %-10s %s\n' "Pack" "Status" "Version" "Root"
 print_pack_row "Compforge" "$COMP_STATUS" "$COMP_VERSION" "$COMP_ROOT"
-print_pack_row "OOPforge" "$OOP_STATUS" "$OOP_VERSION" "$OOP_ROOT"
+print_pack_row "DomainForge" "$OOP_STATUS" "$OOP_VERSION" "$OOP_ROOT"
 
 case "$COMP_STATUS" in
   missing) add_plan "clone Compforge to $COMP_ROOT" ;;
@@ -82,9 +82,9 @@ case "$COMP_STATUS" in
     ;;
 esac
 case "$OOP_STATUS" in
-  missing) add_plan "clone OOPforge to $OOP_ROOT" ;;
+  missing) add_plan "clone DomainForge to $OOP_ROOT" ;;
   incompatible)
-    printf 'OOPforge: %s\n' "$OOP_REASON"
+    printf 'DomainForge: %s\n' "$OOP_REASON"
     BLOCKED=1
     ;;
 esac
@@ -100,7 +100,7 @@ preflight_link() {
   IFS='|' read -r status detail <<EOF
 $(link_status "$destination" "$expected")
 EOF
-  printf '%-28s %-13s %s\n' "$label" "$status" "$detail"
+  printf '%-30s %-13s %s\n' "$label" "$status" "$detail"
   case "$status" in
     missing)
       add_plan "link $destination -> $expected"
@@ -114,10 +114,10 @@ EOF
 
 preflight_link "Claude Compforge skills" "$HOME/.claude/skills/compforge" "$COMP_ROOT/skills"
 preflight_link "Claude Compforge commands" "$HOME/.claude/commands/compforge" "$COMP_ROOT/commands"
-preflight_link "Claude OOPforge skills" "$HOME/.claude/skills/oopforge" "$OOP_ROOT/skills"
-preflight_link "Claude OOPforge commands" "$HOME/.claude/commands/oopforge" "$OOP_ROOT/commands"
+preflight_link "Claude DomainForge skills" "$HOME/.claude/skills/domainforge" "$OOP_ROOT/skills"
+preflight_link "Claude DomainForge commands" "$HOME/.claude/commands/domainforge" "$OOP_ROOT/commands"
 preflight_link "Codex Compforge skills" "$HOME/.codex/skills/compforge" "$COMP_ROOT/skills"
-preflight_link "Codex OOPforge skills" "$HOME/.codex/skills/oopforge" "$OOP_ROOT/skills"
+preflight_link "Codex DomainForge skills" "$HOME/.codex/skills/domainforge" "$OOP_ROOT/skills"
 
 # Antigravity is linked only where it is set up, as install.sh decides for
 # FuseForge itself: creating ~/.gemini/config here would make every later
@@ -128,7 +128,7 @@ antigravity_wanted() {
 
 if antigravity_wanted; then
   preflight_link "Antigravity Compforge skills" "$HOME/.gemini/config/skills/compforge" "$COMP_ROOT/skills"
-  preflight_link "Antigravity OOPforge skills" "$HOME/.gemini/config/skills/oopforge" "$OOP_ROOT/skills"
+  preflight_link "Antigravity DomainForge skills" "$HOME/.gemini/config/skills/domainforge" "$OOP_ROOT/skills"
 fi
 
 printf '\n'
@@ -203,7 +203,7 @@ if [ "$COMP_STATUS" = "missing" ]; then
   clone_missing_pack compforge "$COMP_ROOT"
 fi
 if [ "$OOP_STATUS" = "missing" ]; then
-  clone_missing_pack oopforge "$OOP_ROOT"
+  clone_missing_pack domainforge "$OOP_ROOT"
 fi
 
 install_specialist_links() {
@@ -217,7 +217,7 @@ install_specialist_links() {
 }
 
 install_specialist_links "Compforge" "$COMP_ROOT"
-install_specialist_links "OOPforge" "$OOP_ROOT"
+install_specialist_links "DomainForge" "$OOP_ROOT"
 
 # Antigravity reads global skills from ~/.gemini/config/skills. Linking here,
 # rather than through the specialist's installer, gives the same result for a
@@ -236,15 +236,15 @@ create_antigravity_skill_link() {
 
 if antigravity_wanted; then
   create_antigravity_skill_link "$COMP_ROOT/skills" "$HOME/.gemini/config/skills/compforge"
-  create_antigravity_skill_link "$OOP_ROOT/skills" "$HOME/.gemini/config/skills/oopforge"
+  create_antigravity_skill_link "$OOP_ROOT/skills" "$HOME/.gemini/config/skills/domainforge"
 fi
 
 if ! env COMPFORGE_HOME="$COMP_ROOT" bash "$COMP_ROOT/scripts/setup/doctor.sh"; then
   printf 'Compforge doctor failed. Existing installations were not changed or removed.\n' >&2
   exit 1
 fi
-if ! env OOPFORGE_HOME="$OOP_ROOT" bash "$OOP_ROOT/scripts/setup/doctor.sh"; then
-  printf 'OOPforge doctor failed. Existing installations were not changed or removed.\n' >&2
+if ! env DOMAINFORGE_HOME="$OOP_ROOT" bash "$OOP_ROOT/scripts/setup/doctor.sh"; then
+  printf 'DomainForge doctor failed. Existing installations were not changed or removed.\n' >&2
   exit 1
 fi
 

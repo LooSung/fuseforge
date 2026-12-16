@@ -3,9 +3,9 @@
 Status: **Experimental — implementation slice 2**.
 
 This setup path inspects and, only with explicit approval, installs missing
-Compforge and OOPforge packs and harness links.
+Compforge and DomainForge packs and harness links.
 
-It does **not** install FuseForge. In Compforge and OOPforge, `bootstrap.sh` is
+It does **not** install FuseForge. In Compforge and DomainForge, `bootstrap.sh` is
 the self-install entry point; here it installs those two packs instead. FuseForge
 itself is [`install.md`](install.md). The quickstart runs `install.sh` and then
 `bootstrap.sh --apply` for you, so a first-time user rarely runs this by hand; it
@@ -72,21 +72,21 @@ Pack roots:
 
 ```text
 COMPFORGE_HOME, otherwise ~/.compforge
-OOPFORGE_HOME, otherwise ~/.oopforge
+DOMAINFORGE_HOME, otherwise ~/.domainforge
 ```
 
 Missing-pack sources:
 
 ```text
 COMPFORGE_REPO_URL, otherwise https://github.com/LooSung/compforge.git
-OOPFORGE_REPO_URL, otherwise https://github.com/LooSung/oopforge.git
+DOMAINFORGE_REPO_URL, otherwise https://github.com/LooSung/domainforge.git
 ```
 
 Optional development/test branches:
 
 ```text
 COMPFORGE_BRANCH
-OOPFORGE_BRANCH
+DOMAINFORGE_BRANCH
 ```
 
 An explicit root that exists but fails its capability contract is
@@ -111,20 +111,20 @@ There is no hard-coded minimum version or automatic update.
 Claude:
 
 ```text
-~/.claude/skills/{compforge,oopforge}
-~/.claude/commands/{compforge,oopforge}
+~/.claude/skills/{compforge,domainforge}
+~/.claude/commands/{compforge,domainforge}
 ```
 
 Codex:
 
 ```text
-~/.codex/skills/{compforge,oopforge}
+~/.codex/skills/{compforge,domainforge}
 ```
 
 Antigravity:
 
 ```text
-~/.gemini/config/skills/{compforge,oopforge}
+~/.gemini/config/skills/{compforge,domainforge}
 ```
 
 Bootstrap makes the Antigravity links itself, so the result is the same for a

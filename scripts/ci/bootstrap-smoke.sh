@@ -42,10 +42,10 @@ make_pack() {
       contract="Component Contract"
       support="TypeScript + React"
       ;;
-    oopforge)
+    domainforge)
       version="1.4.2"
-      marker="OOPFORGE_ACTIVATION_PROBE"
-      loaded="OOPFORGE_LOADED"
+      marker="DOMAINFORGE_ACTIVATION_PROBE"
+      loaded="DOMAINFORGE_LOADED"
       contract="OOP Contract"
       support="Java with Spring
 Python with FastAPI"
@@ -121,22 +121,22 @@ make_remote() {
 }
 
 COMP_REMOTE="$TEMP_ROOT/remotes/compforge"
-OOP_REMOTE="$TEMP_ROOT/remotes/oopforge"
+OOP_REMOTE="$TEMP_ROOT/remotes/domainforge"
 mkdir -p "$TEMP_ROOT/remotes"
 make_remote compforge "$COMP_REMOTE"
-make_remote oopforge "$OOP_REMOTE"
+make_remote domainforge "$OOP_REMOTE"
 
 PLAN_HOME="$TEMP_ROOT/plan-home"
 mkdir -p "$PLAN_HOME"
 PLAN_OUTPUT="$(
   HOME="$PLAN_HOME" \
     COMPFORGE_REPO_URL="$COMP_REMOTE" \
-    OOPFORGE_REPO_URL="$OOP_REMOTE" \
+    DOMAINFORGE_REPO_URL="$OOP_REMOTE" \
     bash "$BOOTSTRAP"
 )"
 assert_contains "$PLAN_OUTPUT" "Run with --apply to create only the listed missing items."
 assert_missing "$PLAN_HOME/.compforge"
-assert_missing "$PLAN_HOME/.oopforge"
+assert_missing "$PLAN_HOME/.domainforge"
 assert_missing "$PLAN_HOME/.claude"
 assert_missing "$PLAN_HOME/.codex"
 assert_missing "$PLAN_HOME/.agents"
@@ -145,20 +145,20 @@ assert_missing "$PLAN_HOME/.gemini"
 APPLY_OUTPUT="$(
   HOME="$PLAN_HOME" \
     COMPFORGE_REPO_URL="$COMP_REMOTE" \
-    OOPFORGE_REPO_URL="$OOP_REMOTE" \
+    DOMAINFORGE_REPO_URL="$OOP_REMOTE" \
     bash "$BOOTSTRAP" --apply
 )"
 assert_contains "$APPLY_OUTPUT" "Bootstrap applied. Existing installations were preserved."
 
 for path in \
   "$PLAN_HOME/.compforge" \
-  "$PLAN_HOME/.oopforge" \
+  "$PLAN_HOME/.domainforge" \
   "$PLAN_HOME/.claude/skills/compforge" \
   "$PLAN_HOME/.claude/commands/compforge" \
-  "$PLAN_HOME/.claude/skills/oopforge" \
-  "$PLAN_HOME/.claude/commands/oopforge" \
+  "$PLAN_HOME/.claude/skills/domainforge" \
+  "$PLAN_HOME/.claude/commands/domainforge" \
   "$PLAN_HOME/.codex/skills/compforge" \
-  "$PLAN_HOME/.codex/skills/oopforge"; do
+  "$PLAN_HOME/.codex/skills/domainforge"; do
   if [ ! -e "$path" ] && [ ! -L "$path" ]; then
     fail "expected applied path: $path"
   fi
@@ -170,7 +170,7 @@ COMP_LINK_BEFORE="$(readlink "$PLAN_HOME/.claude/skills/compforge")"
 SECOND_OUTPUT="$(
   HOME="$PLAN_HOME" \
     COMPFORGE_REPO_URL="$COMP_REMOTE" \
-    OOPFORGE_REPO_URL="$OOP_REMOTE" \
+    DOMAINFORGE_REPO_URL="$OOP_REMOTE" \
     bash "$BOOTSTRAP" --apply
 )"
 assert_contains "$SECOND_OUTPUT" "No changes required."
@@ -189,21 +189,21 @@ for agy_case in detected forced; do
   fi
   AGY_PLAN="$(
     HOME="$AGY_HOME" INSTALL_ANTIGRAVITY="$agy_flag" \
-      COMPFORGE_REPO_URL="$COMP_REMOTE" OOPFORGE_REPO_URL="$OOP_REMOTE" \
+      COMPFORGE_REPO_URL="$COMP_REMOTE" DOMAINFORGE_REPO_URL="$OOP_REMOTE" \
       bash "$BOOTSTRAP"
   )"
   assert_contains "$AGY_PLAN" "Antigravity Compforge skills"
   assert_missing "$AGY_HOME/.gemini/config/skills"
   HOME="$AGY_HOME" INSTALL_ANTIGRAVITY="$agy_flag" \
-    COMPFORGE_REPO_URL="$COMP_REMOTE" OOPFORGE_REPO_URL="$OOP_REMOTE" \
+    COMPFORGE_REPO_URL="$COMP_REMOTE" DOMAINFORGE_REPO_URL="$OOP_REMOTE" \
     bash "$BOOTSTRAP" --apply >/dev/null
-  for pack in compforge oopforge; do
+  for pack in compforge domainforge; do
     [ "$(readlink "$AGY_HOME/.gemini/config/skills/$pack")" = "$AGY_HOME/.$pack/skills" ] ||
       fail "expected the Antigravity $pack link ($agy_case)"
   done
   AGY_SECOND="$(
     HOME="$AGY_HOME" INSTALL_ANTIGRAVITY="$agy_flag" \
-      COMPFORGE_REPO_URL="$COMP_REMOTE" OOPFORGE_REPO_URL="$OOP_REMOTE" \
+      COMPFORGE_REPO_URL="$COMP_REMOTE" DOMAINFORGE_REPO_URL="$OOP_REMOTE" \
       bash "$BOOTSTRAP" --apply
   )"
   assert_contains "$AGY_SECOND" "No changes required."
@@ -214,7 +214,7 @@ mkdir -p "$BLOCK_HOME/.claude/skills" "$BLOCK_HOME/existing"
 ln -s "$BLOCK_HOME/existing" "$BLOCK_HOME/.claude/skills/compforge"
 if HOME="$BLOCK_HOME" \
   COMPFORGE_HOME="$COMP_REMOTE" \
-  OOPFORGE_HOME="$OOP_REMOTE" \
+  DOMAINFORGE_HOME="$OOP_REMOTE" \
   bash "$BOOTSTRAP" >"$TEMP_ROOT/block-output" 2>&1; then
   fail "wrong existing symlink should block bootstrap"
 fi
@@ -224,14 +224,14 @@ assert_missing "$BLOCK_HOME/.claude/commands/compforge"
 
 NONLINK_HOME="$TEMP_ROOT/nonlink-home"
 mkdir -p "$NONLINK_HOME/.codex/skills"
-printf 'preserve me\n' >"$NONLINK_HOME/.codex/skills/oopforge"
+printf 'preserve me\n' >"$NONLINK_HOME/.codex/skills/domainforge"
 if HOME="$NONLINK_HOME" \
   COMPFORGE_HOME="$COMP_REMOTE" \
-  OOPFORGE_HOME="$OOP_REMOTE" \
+  DOMAINFORGE_HOME="$OOP_REMOTE" \
   bash "$BOOTSTRAP" >"$TEMP_ROOT/nonlink-output" 2>&1; then
   fail "existing non-symlink destination should block bootstrap"
 fi
-[ "$(<"$NONLINK_HOME/.codex/skills/oopforge")" = "preserve me" ] ||
+[ "$(<"$NONLINK_HOME/.codex/skills/domainforge")" = "preserve me" ] ||
   fail "blocked bootstrap changed an existing non-symlink destination"
 assert_missing "$NONLINK_HOME/.agents"
 assert_missing "$NONLINK_HOME/.gemini"
@@ -244,14 +244,14 @@ MISMATCH_HOME="$TEMP_ROOT/mismatch-home"
 mkdir -p "$MISMATCH_HOME"
 if HOME="$MISMATCH_HOME" \
   COMPFORGE_HOME="$MISMATCH_PACK" \
-  OOPFORGE_HOME="$OOP_REMOTE" \
+  DOMAINFORGE_HOME="$OOP_REMOTE" \
   bash "$BOOTSTRAP" >"$TEMP_ROOT/mismatch-output" 2>&1; then
   fail "manifest version mismatch should block bootstrap"
 fi
 assert_contains "$(<"$TEMP_ROOT/mismatch-output")" "manifest versions differ"
 assert_missing "$MISMATCH_HOME/.claude"
 
-CAPABILITY_PACK="$TEMP_ROOT/capability-oopforge"
+CAPABILITY_PACK="$TEMP_ROOT/capability-domainforge"
 cp -R "$OOP_REMOTE" "$CAPABILITY_PACK"
 python3 - "$CAPABILITY_PACK/docs/reference/support-scope.md" <<'PY'
 import sys
@@ -267,7 +267,7 @@ CAPABILITY_HOME="$TEMP_ROOT/capability-home"
 mkdir -p "$CAPABILITY_HOME"
 if HOME="$CAPABILITY_HOME" \
   COMPFORGE_HOME="$COMP_REMOTE" \
-  OOPFORGE_HOME="$CAPABILITY_PACK" \
+  DOMAINFORGE_HOME="$CAPABILITY_PACK" \
   bash "$BOOTSTRAP" >"$TEMP_ROOT/capability-output" 2>&1; then
   fail "missing capability should block bootstrap"
 fi

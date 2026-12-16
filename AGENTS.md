@@ -7,7 +7,7 @@ product, follow `skills/SKILL.md` instead; it owns the workflow policy.
 
 A thin, experimental full-stack coordinator over
 [Compforge](https://github.com/LooSung/compforge) (frontend) and
-[OOPforge](https://github.com/LooSung/oopforge) (backend). It gives a developer
+[DomainForge](https://github.com/LooSung/domainforge) (backend). It gives a developer
 one feature-level workflow, one shared contract, and one integrated approval per
 stage, while each specialist keeps its own scope.
 
@@ -62,7 +62,7 @@ bash scripts/ci/install-smoke.sh
 ## Product boundaries
 
 - FuseForge coordinates; it does not duplicate frontend or backend methodology.
-  Compforge owns TypeScript and React discipline; OOPforge owns backend OOP/DDD
+  Compforge owns TypeScript and React discipline; DomainForge owns backend OOP/DDD
   discipline for Java Spring, Python FastAPI, and its experimental stacks.
 - FuseForge never writes application source or runs a package manager.
   Specialists do that inside their own work target. Consult never implements

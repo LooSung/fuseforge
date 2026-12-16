@@ -4,7 +4,7 @@
 
 Forge를 처음 쓴다면 FuseForge부터 시작한다. FuseForge는 코딩 에이전트용 얇은
 **실험적** 코디네이터다. 할 일을 말하면 프론트엔드는 Compforge에, 백엔드는
-OOPforge에, 둘 다 필요하면 두 팩에 맡긴다.
+DomainForge에, 둘 다 필요하면 두 팩에 맡긴다.
 
 새 풀스택 기능이면 두 쪽이 함께 쓸 API 계약을 먼저 고정하고, 실제 프론트엔드
 클라이언트가 실행 중인 백엔드와 동작하는지 증명한 뒤에야 완료라고 말한다.
@@ -22,7 +22,7 @@ FuseForge 자신은 애플리케이션 코드를 쓰지 않는다. 각 전문 �
 | 팩 | 대상 | 스택 |
 |---|---|---|
 | [Compforge](https://github.com/LooSung/compforge) | 프론트엔드 | TypeScript + React |
-| [OOPforge](https://github.com/LooSung/oopforge) | 백엔드 | Java Spring · Python FastAPI · Kotlin Spring·TypeScript NestJS·Rust Axum (실험적) |
+| [DomainForge](https://github.com/LooSung/domainforge) | 백엔드 | Java Spring · Python FastAPI · Kotlin Spring·TypeScript NestJS·Rust Axum (실험적) |
 | **FuseForge** (이 저장소) | 프론트엔드, 백엔드, 또는 둘 다 | 여기서 시작: 알맞은 팩을 골라 주는 명령 한 벌 (실험적) |
 
 FuseForge는 두 전문 팩이 모두 필요하다. 아래 어느 방법으로든 셋 다 준비된다.
@@ -36,7 +36,7 @@ FuseForge는 두 전문 팩이 모두 필요하다. 아래 어느 방법으로�
 /plugin install fuseforge@forge
 ```
 
-FuseForge를 설치하면 Compforge와 OOPforge도 의존성으로 함께 설치된다.
+FuseForge를 설치하면 Compforge와 DomainForge도 의존성으로 함께 설치된다.
 다른 Forge 저장소에서 `forge`를 이미 추가했다면 첫 줄은 건너뛴다. 이 경로에서는
 `doctor.sh`와 `bootstrap.sh`를 쓰지 않는다. 둘은 스크립트 설치만 확인한다.
 플러그인 파일은 프로젝트 밖에 있으므로 한 번 읽기 허용이 필요하다:
@@ -49,7 +49,7 @@ FuseForge를 설치하면 Compforge와 OOPforge도 의존성으로 함께 설치
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
 ```
 
-이 한 줄이 FuseForge를 발견한 하니스에 설치하고, Compforge와 OOPforge가 없으면
+이 한 줄이 FuseForge를 발견한 하니스에 설치하고, Compforge와 DomainForge가 없으면
 함께 추가한다. 이미 설치된 전문 팩은 갱신하거나 바꾸지 않는다. 결과는
 `bash ~/.fuseforge/scripts/setup/doctor.sh`로 확인한다. 하니스마다 한 가지
 경로만 쓴다. FuseForge만 설치하려면 `FUSEFORGE_SPECIALISTS=0`을 준다.
@@ -139,7 +139,7 @@ FuseForge가 일을 어떻게 나눌지 보여 주고 한 번만 묻는다. 그�
 1. **선택 게이트.** 요청이 비워 둔 것을 묻는다: 프론트엔드·백엔드 스택,
    모노레포인지 저장소 분리인지, 데이터가 브라우저를 넘어 남아야 하는지.
 2. **공유 계약.** 정확한 작업 경로를 확인받은 뒤 제품 의미 계약 `rev-1`을 쓴다.
-3. **전문 팩의 Design, 그다음 Implement.** Compforge와 OOPforge가 각자
+3. **전문 팩의 Design, 그다음 Implement.** Compforge와 DomainForge가 각자
    설계하고, 사용자는 통합된 결과(`rev-2`) 하나를 승인한다. 이어서 각 전문 팩이
    자기 쓰기 범위 안에서 구현하고, FuseForge는 하지 않은 작업을 했다고 주장하는
    결과를 거절한다.

@@ -15,7 +15,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 
 This clones or updates `~/.fuseforge`, installs FuseForge into the harnesses
 present on the machine, then runs `bootstrap.sh --apply` to add Compforge and
-OOPforge when they are missing. It is safe to rerun and safe to pipe from curl.
+DomainForge when they are missing. It is safe to rerun and safe to pipe from curl.
 Bootstrap never updates or replaces an existing pack or link.
 
 If bootstrap is blocked, FuseForge itself stays installed, the blocked item is
@@ -32,7 +32,7 @@ bash ~/.fuseforge/scripts/setup/doctor.sh
 ## Update
 
 Bootstrap never updates a specialist pack that is already installed, and the
-quickstart only fast-forwards FuseForge. To update FuseForge, Compforge, and OOPforge together:
+quickstart only fast-forwards FuseForge. To update FuseForge, Compforge, and DomainForge together:
 
 ```bash
 bash ~/.fuseforge/scripts/setup/update-all.sh
@@ -46,9 +46,9 @@ local changes to tracked files, a detached HEAD such as a pinned release, or no
 upstream branch is relinked but not pulled, and the reason is printed; nothing
 is overwritten. If one pack fails, the others still run, and the script exits
 non-zero and names the failed pack. FuseForge's check fails while Compforge or
-OOPforge is missing, because FuseForge cannot run a feature without them. It finds the packs at `FUSEFORGE_HOME`,
-`COMPFORGE_HOME`, and `OOPFORGE_HOME`, defaulting to `~/.fuseforge`,
-`~/.compforge`, and `~/.oopforge`.
+DomainForge is missing, because FuseForge cannot run a feature without them. It finds the packs at `FUSEFORGE_HOME`,
+`COMPFORGE_HOME`, and `DOMAINFORGE_HOME`, defaulting to `~/.fuseforge`,
+`~/.compforge`, and `~/.domainforge`.
 
 To type `forge-update` instead, add this line to `~/.zshrc` or `~/.bashrc`:
 
@@ -94,7 +94,7 @@ for you. The Claude Code activation probe has not been checked on Windows.
 ## Claude Code plugin marketplace (experimental)
 
 Claude Code can install all three packs from the `forge` catalog instead:
-`/plugin install fuseforge@forge` also installs Compforge and OOPforge. See
+`/plugin install fuseforge@forge` also installs Compforge and DomainForge. See
 [Claude Code setup](claude-code.md#plugin-marketplace-experimental).
 
 ## Install a fixed release instead
@@ -116,7 +116,7 @@ newer release with `git checkout` yourself.
 The checkout location matters. Harnesses restrict file reads to the workspace and
 the home directory, so a checkout outside `$HOME` loads `SKILL.md` but then fails
 to read `skills/workflow/craft.md`. Use `~/.fuseforge` to match the sibling
-`~/.compforge` and `~/.oopforge` convention.
+`~/.compforge` and `~/.domainforge` convention.
 
 ## Installer options
 
@@ -170,7 +170,7 @@ See [`claude-code.md`](claude-code.md), [`codex.md`](codex.md), and
 
 ## Specialist packs
 
-FuseForge delegates to Compforge and OOPforge and cannot run a feature without
+FuseForge delegates to Compforge and DomainForge and cannot run a feature without
 them. The quickstart already installs them; after a manual `install.sh`, or after
 a blocked or skipped quickstart, install them with [`bootstrap.md`](bootstrap.md):
 
@@ -179,7 +179,7 @@ bash ~/.fuseforge/scripts/setup/bootstrap.sh          # print a plan
 bash ~/.fuseforge/scripts/setup/bootstrap.sh --apply  # create missing items only
 ```
 
-Unlike Compforge and OOPforge, where `bootstrap.sh` installs the pack itself,
+Unlike Compforge and DomainForge, where `bootstrap.sh` installs the pack itself,
 FuseForge's `bootstrap.sh` installs its *specialists*. FuseForge itself is
 `install.sh`. FuseForge never installs or updates anything during a Craft request.
 

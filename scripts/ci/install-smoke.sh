@@ -36,8 +36,8 @@ make_fake_pack() {
     compforge)
       markers="TypeScript + React COMPFORGE_ACTIVATION_PROBE COMPFORGE_LOADED Assumptions Component Contract"
       ;;
-    oopforge)
-      markers="Java with Spring Python with FastAPI OOPFORGE_ACTIVATION_PROBE OOPFORGE_LOADED Assumptions OOP Contract"
+    domainforge)
+      markers="Java with Spring Python with FastAPI DOMAINFORGE_ACTIVATION_PROBE DOMAINFORGE_LOADED Assumptions OOP Contract"
       ;;
   esac
 
@@ -59,7 +59,7 @@ make_fake_pack() {
 
 install_fake_specialists() {
   local pack root
-  for pack in compforge oopforge; do
+  for pack in compforge domainforge; do
     root="$FAKE_HOME/.$pack"
     make_fake_pack "$pack" "$root"
     mkdir -p "$FAKE_HOME/.claude/skills" "$FAKE_HOME/.claude/commands" \
@@ -72,7 +72,7 @@ install_fake_specialists() {
 
 run_doctor() {
   env HOME="$FAKE_HOME" COMPFORGE_HOME="$FAKE_HOME/.compforge" \
-    OOPFORGE_HOME="$FAKE_HOME/.oopforge" \
+    DOMAINFORGE_HOME="$FAKE_HOME/.domainforge" \
     bash "$PACK_DIR/scripts/setup/doctor.sh" "$@" >"$WORK/out" 2>&1
 }
 
@@ -384,15 +384,15 @@ git -C "$PACK_DIR" ls-files --cached --others --exclude-standard |
 tar -C "$PACK_DIR" -cf - -T "$WORK/ff-files" | tar -C "$FF_REMOTE" -xf -
 git_commit_all "$FF_REMOTE"
 make_fake_remote compforge "$WORK/remotes/compforge"
-make_fake_remote oopforge "$WORK/remotes/oopforge"
+make_fake_remote domainforge "$WORK/remotes/domainforge"
 
 run_quickstart() {
-  env -u COMPFORGE_HOME -u OOPFORGE_HOME -u FUSEFORGE_BRANCH -u FUSEFORGE_SPECIALISTS \
+  env -u COMPFORGE_HOME -u DOMAINFORGE_HOME -u FUSEFORGE_BRANCH -u FUSEFORGE_SPECIALISTS \
     HOME="$FAKE_HOME" \
     FUSEFORGE_HOME="$FAKE_HOME/.fuseforge" \
     FUSEFORGE_REPO_URL="$FF_REMOTE" \
     COMPFORGE_REPO_URL="$WORK/remotes/compforge" \
-    OOPFORGE_REPO_URL="$WORK/remotes/oopforge" \
+    DOMAINFORGE_REPO_URL="$WORK/remotes/domainforge" \
     "$@" bash "$PACK_DIR/scripts/setup/quickstart.sh" </dev/null >"$WORK/out" 2>&1
 }
 
@@ -406,7 +406,7 @@ link_snapshot() {
 reset_home
 if run_quickstart; then
   missing=0
-  for pack in fuseforge compforge oopforge; do
+  for pack in fuseforge compforge domainforge; do
     for link in .claude/skills/$pack .claude/commands/$pack .codex/skills/$pack \
       .gemini/config/skills/$pack; do
       if [ ! -L "$FAKE_HOME/$link" ]; then
@@ -454,7 +454,7 @@ fi
 reset_home
 if run_quickstart FUSEFORGE_SPECIALISTS=0 &&
   [ "$(link_snapshot | wc -l | tr -d ' ')" = "4" ] &&
-  [ ! -e "$FAKE_HOME/.compforge" ] && [ ! -e "$FAKE_HOME/.oopforge" ]; then
+  [ ! -e "$FAKE_HOME/.compforge" ] && [ ! -e "$FAKE_HOME/.domainforge" ]; then
   pass "FUSEFORGE_SPECIALISTS=0 installs FuseForge alone"
 else
   fail "FUSEFORGE_SPECIALISTS=0 did not stop at FuseForge"
@@ -472,7 +472,7 @@ elif ! grep -q "FuseForge itself is installed" "$WORK/out" ||
   fail "quickstart did not explain the blocked specialists and the command to run"
 elif [ ! -L "$FAKE_HOME/.claude/skills/fuseforge" ] ||
   [ "$(readlink "$FAKE_HOME/.claude/skills/compforge")" != "$WORK/other" ] ||
-  [ -e "$FAKE_HOME/.oopforge" ]; then
+  [ -e "$FAKE_HOME/.domainforge" ]; then
   fail "a blocked quickstart lost FuseForge, replaced the blocker, or changed the specialists"
 else
   pass "a blocked bootstrap keeps FuseForge, preserves the blocker, and exits non-zero"
@@ -495,7 +495,7 @@ run_update_all() {
   env HOME="$FAKE_HOME" \
     FUSEFORGE_HOME="$FAKE_HOME/.fuseforge" \
     COMPFORGE_HOME="$FAKE_HOME/.compforge" \
-    OOPFORGE_HOME="$FAKE_HOME/.oopforge" \
+    DOMAINFORGE_HOME="$FAKE_HOME/.domainforge" \
     "$@" bash "$FAKE_HOME/.fuseforge/scripts/setup/update-all.sh" </dev/null >"$WORK/out" 2>&1
 }
 
@@ -528,26 +528,26 @@ else
 fi
 
 # 24. Local changes are never pulled over, and the reason is printed.
-commit_to_remote "$WORK/remotes/oopforge" "oopforge update"
-printf 'local edit\n' >"$FAKE_HOME/.oopforge/commands/craft.md"
-oop_head="$(git -C "$FAKE_HOME/.oopforge" rev-parse HEAD)"
+commit_to_remote "$WORK/remotes/domainforge" "domainforge update"
+printf 'local edit\n' >"$FAKE_HOME/.domainforge/commands/craft.md"
+oop_head="$(git -C "$FAKE_HOME/.domainforge" rev-parse HEAD)"
 if run_update_all && grep -q "Not pulled: local changes" "$WORK/out" &&
-  [ "$(git -C "$FAKE_HOME/.oopforge" rev-parse HEAD)" = "$oop_head" ] &&
-  [ "$(cat "$FAKE_HOME/.oopforge/commands/craft.md")" = "local edit" ]; then
+  [ "$(git -C "$FAKE_HOME/.domainforge" rev-parse HEAD)" = "$oop_head" ] &&
+  [ "$(cat "$FAKE_HOME/.domainforge/commands/craft.md")" = "local edit" ]; then
   pass "update-all keeps local changes and says why it did not pull"
 else
   fail "update-all pulled over local changes or did not say why"
 fi
-git -C "$FAKE_HOME/.oopforge" checkout -q -- commands/craft.md
+git -C "$FAKE_HOME/.domainforge" checkout -q -- commands/craft.md
 
 # 25. A pack whose pull fails is named, and the packs after it still update.
 git -C "$FAKE_HOME/.compforge" remote set-url origin "$WORK/remotes/gone"
-commit_to_remote "$WORK/remotes/oopforge" "oopforge pull-failure update"
+commit_to_remote "$WORK/remotes/domainforge" "domainforge pull-failure update"
 if run_update_all; then
   fail "update-all exited 0 while a pack's pull failed"
 elif ! grep -q "Failed: Compforge" "$WORK/out"; then
   fail "update-all did not name the pack whose pull failed"
-elif [ "$(git -C "$FAKE_HOME/.oopforge" rev-parse HEAD)" != "$(git -C "$WORK/remotes/oopforge" rev-parse HEAD)" ]; then
+elif [ "$(git -C "$FAKE_HOME/.domainforge" rev-parse HEAD)" != "$(git -C "$WORK/remotes/domainforge" rev-parse HEAD)" ]; then
   fail "a failed pull stopped the packs after it from updating"
 else
   pass "update-all continues past a failed pull, names it, and exits non-zero"
@@ -557,12 +557,12 @@ git -C "$FAKE_HOME/.compforge" remote set-url origin "$WORK/remotes/compforge"
 # 25b. A failing doctor is named too.
 printf '#!/usr/bin/env bash\nexit 1\n' >"$FAKE_HOME/.compforge/scripts/setup/doctor.sh"
 git -C "$FAKE_HOME/.compforge" update-index --assume-unchanged scripts/setup/doctor.sh
-commit_to_remote "$WORK/remotes/oopforge" "oopforge second update"
+commit_to_remote "$WORK/remotes/domainforge" "domainforge second update"
 if run_update_all; then
   fail "update-all exited 0 while a pack's doctor failed"
 elif ! grep -q "Failed: Compforge" "$WORK/out"; then
   fail "update-all did not name the failed pack"
-elif [ "$(git -C "$FAKE_HOME/.oopforge" rev-parse HEAD)" != "$(git -C "$WORK/remotes/oopforge" rev-parse HEAD)" ]; then
+elif [ "$(git -C "$FAKE_HOME/.domainforge" rev-parse HEAD)" != "$(git -C "$WORK/remotes/domainforge" rev-parse HEAD)" ]; then
   fail "a failing pack stopped the others from updating"
 else
   pass "update-all names a pack whose doctor fails and exits non-zero"
@@ -574,9 +574,9 @@ reset_home
 run_quickstart FUSEFORGE_SPECIALISTS=0
 if run_update_all; then
   fail "update-all exited 0 with both specialists missing"
-elif grep -q "Skipped: Compforge, OOPforge" "$WORK/out" &&
+elif grep -q "Skipped: Compforge, DomainForge" "$WORK/out" &&
   grep -q "Failed: FuseForge" "$WORK/out" &&
-  [ ! -e "$FAKE_HOME/.compforge" ] && [ ! -e "$FAKE_HOME/.oopforge" ] &&
+  [ ! -e "$FAKE_HOME/.compforge" ] && [ ! -e "$FAKE_HOME/.domainforge" ] &&
   [ -L "$FAKE_HOME/.claude/skills/fuseforge" ]; then
   pass "update-all skips a pack that is not installed and installs nothing"
 else
@@ -603,12 +603,12 @@ rm "$FAKE_HOME/.compforge/notes.txt"
 
 # 28. An inherited GIT_DIR and GIT_WORK_TREE do not redirect the update to
 # another repository.
-git clone -q "$WORK/remotes/oopforge" "$WORK/other-oopforge"
-other_head="$(git -C "$WORK/other-oopforge" rev-parse HEAD)"
-commit_to_remote "$WORK/remotes/oopforge" "oopforge env update"
-if run_update_all GIT_DIR="$WORK/other-oopforge/.git" GIT_WORK_TREE="$WORK/other-oopforge" &&
-  [ "$(git -C "$WORK/other-oopforge" rev-parse HEAD)" = "$other_head" ] &&
-  [ "$(git -C "$FAKE_HOME/.oopforge" rev-parse HEAD)" = "$(git -C "$WORK/remotes/oopforge" rev-parse HEAD)" ]; then
+git clone -q "$WORK/remotes/domainforge" "$WORK/other-domainforge"
+other_head="$(git -C "$WORK/other-domainforge" rev-parse HEAD)"
+commit_to_remote "$WORK/remotes/domainforge" "domainforge env update"
+if run_update_all GIT_DIR="$WORK/other-domainforge/.git" GIT_WORK_TREE="$WORK/other-domainforge" &&
+  [ "$(git -C "$WORK/other-domainforge" rev-parse HEAD)" = "$other_head" ] &&
+  [ "$(git -C "$FAKE_HOME/.domainforge" rev-parse HEAD)" = "$(git -C "$WORK/remotes/domainforge" rev-parse HEAD)" ]; then
   pass "update-all ignores an inherited GIT_DIR and updates the pack itself"
 else
   fail "update-all followed an inherited GIT_DIR or did not update the pack"

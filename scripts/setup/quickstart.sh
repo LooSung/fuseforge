@@ -2,7 +2,7 @@
 #
 # FuseForge quickstart
 # Clones or updates ~/.fuseforge, installs FuseForge into the harnesses it finds,
-# then runs bootstrap.sh --apply so the Compforge and OOPforge specialist packs
+# then runs bootstrap.sh --apply so the Compforge and DomainForge specialist packs
 # FuseForge delegates to are installed too. Safe to pipe from curl, and safe to
 # rerun.
 #
@@ -18,8 +18,8 @@
 #   FUSEFORGE_REPO_URL Clone source, default the public GitHub repository
 #   FUSEFORGE_BRANCH   Branch or tag to check out, default the remote default
 #   FUSEFORGE_SPECIALISTS=0  Install FuseForge only; skip the specialist packs
-#                            (COMPFORGE_HOME, OOPFORGE_HOME, COMPFORGE_REPO_URL,
-#                            and OOPFORGE_REPO_URL are passed through to bootstrap)
+#                            (COMPFORGE_HOME, DOMAINFORGE_HOME, COMPFORGE_REPO_URL,
+#                            and DOMAINFORGE_REPO_URL are passed through to bootstrap)
 
 set -euo pipefail
 
@@ -111,11 +111,11 @@ FUSEFORGE_QUICKSTART=1 bash "$PACK_DIR/scripts/setup/install.sh"
 
 if [ "$SPECIALISTS" = "1" ]; then
   printf '\n'
-  cyan "==> Specialist packs (Compforge, OOPforge)"
+  cyan "==> Specialist packs (Compforge, DomainForge)"
   # stdin is closed so nothing in bootstrap can read what is left of a piped script.
   if ! bash "$PACK_DIR/scripts/setup/bootstrap.sh" --apply </dev/null; then
     printf '\n'
-    red "FuseForge itself is installed. The Compforge and OOPforge specialist"
+    red "FuseForge itself is installed. The Compforge and DomainForge specialist"
     red "packs may not be: bootstrap was blocked or failed (the blocked item is"
     red "named above). It never replaces an existing pack or link."
     red "Fix that, then run: bash $DISPLAY_DIR/scripts/setup/bootstrap.sh --apply"
@@ -133,18 +133,18 @@ absolute_path() {
 
 UPDATE_FUSEFORGE="$(absolute_path "$PACK_DIR")"
 UPDATE_COMPFORGE="$(absolute_path "${COMPFORGE_HOME:-$HOME/.compforge}")"
-UPDATE_OOPFORGE="$(absolute_path "${OOPFORGE_HOME:-$HOME/.oopforge}")"
+UPDATE_DOMAINFORGE="$(absolute_path "${DOMAINFORGE_HOME:-$HOME/.domainforge}")"
 if [ "$UPDATE_FUSEFORGE" = "$HOME/.fuseforge" ] &&
   [ "$UPDATE_COMPFORGE" = "$HOME/.compforge" ] &&
-  [ "$UPDATE_OOPFORGE" = "$HOME/.oopforge" ]; then
+  [ "$UPDATE_DOMAINFORGE" = "$HOME/.domainforge" ]; then
   # shellcheck disable=SC2088 # printed for the user's shell to expand
   UPDATE_COMMAND="bash ~/.fuseforge/scripts/setup/update-all.sh"
   UPDATE_ALIAS="alias forge-update='$UPDATE_COMMAND'"
 else
-  # A one-off COMPFORGE_HOME or OOPFORGE_HOME is gone in the next shell, so the
+  # A one-off COMPFORGE_HOME or DOMAINFORGE_HOME is gone in the next shell, so the
   # printed command carries all three locations.
-  UPDATE_COMMAND="$(printf 'FUSEFORGE_HOME=%q COMPFORGE_HOME=%q OOPFORGE_HOME=%q bash %q' \
-    "$UPDATE_FUSEFORGE" "$UPDATE_COMPFORGE" "$UPDATE_OOPFORGE" \
+  UPDATE_COMMAND="$(printf 'FUSEFORGE_HOME=%q COMPFORGE_HOME=%q DOMAINFORGE_HOME=%q bash %q' \
+    "$UPDATE_FUSEFORGE" "$UPDATE_COMPFORGE" "$UPDATE_DOMAINFORGE" \
     "$UPDATE_FUSEFORGE/scripts/setup/update-all.sh")"
   UPDATE_ALIAS="$(printf 'alias forge-update=%q' "$UPDATE_COMMAND")"
 fi
@@ -156,10 +156,10 @@ printf 'Update:  %s\n' "$UPDATE_COMMAND"
 printf 'To type forge-update instead, add this line to ~/.zshrc or ~/.bashrc:\n'
 printf '  %s\n' "$UPDATE_ALIAS"
 if [ "$SPECIALISTS" = "1" ]; then
-  printf '\nFuseForge, Compforge, and OOPforge are installed. Restart your agent, then\n'
+  printf '\nFuseForge, Compforge, and DomainForge are installed. Restart your agent, then\n'
   printf 'start with /fuseforge:craft (Claude Code) or "Use FuseForge craft: ..." (Codex, Antigravity).\n'
 else
   printf 'Specialist packs:   bash %s/scripts/setup/bootstrap.sh --apply\n' "$DISPLAY_DIR"
-  printf '\nFUSEFORGE_SPECIALISTS=0 skipped Compforge and OOPforge. FuseForge needs both\n'
+  printf '\nFUSEFORGE_SPECIALISTS=0 skipped Compforge and DomainForge. FuseForge needs both\n'
   printf 'before a Craft request can be delegated. Bootstrap prints a plan without --apply.\n'
 fi

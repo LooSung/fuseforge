@@ -1,7 +1,7 @@
 {
   "name": "fuseforge",
   "version": "0.17.0",
-  "description": "Start here: sends each request to Compforge, OOPforge, or both (experimental).",
+  "description": "Start here: sends each request to Compforge, DomainForge, or both (experimental).",
   "author": {
     "name": "Mr.Louis",
     "url": "https://github.com/LooSung"

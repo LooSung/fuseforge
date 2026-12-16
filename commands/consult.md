@@ -40,8 +40,8 @@ Then write one line, before any hand-over or question:
 `Route: frontend | backend | both | none | ask — <evidence>`.
 
 - **frontend:** invoke `compforge:consult` with the request unchanged.
-- **backend:** invoke `oopforge:consult` with the request unchanged.
-- **none:** for `jira`, invoke `oopforge:jira` the same way. Otherwise say what
+- **backend:** invoke `domainforge:consult` with the request unchanged.
+- **none:** for `jira`, invoke `domainforge:jira` the same way. Otherwise say what
   the files are and ask whether to do it without a pack.
 - **both:** continue with the next section.
 - **several separate jobs:** pick a side for each, then follow *Side by side*

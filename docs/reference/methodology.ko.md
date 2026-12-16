@@ -8,10 +8,10 @@
 
 ## 1. FuseForge가 무엇인가
 
-FuseForge는 Compforge와 OOPforge 위에 놓이는 **얇은 풀스택 코디네이터**다.
+FuseForge는 Compforge와 DomainForge 위에 놓이는 **얇은 풀스택 코디네이터**다.
 
 - Compforge: TypeScript·React 프런트엔드 규율
-- OOPforge: Java Spring·Python FastAPI 백엔드 OOP/DDD 규율
+- DomainForge: Java Spring·Python FastAPI 백엔드 OOP/DDD 규율
 - FuseForge: 공유 제품 의미, 작업공간, 위임, 결과 검증과 통합 승인
 
 FuseForge는 전문 팩의 방법론을 복제하지 않는다. 백엔드가 프런트엔드 의미를
@@ -56,15 +56,15 @@ FuseForge는 누락된 기술 선택을 조용히 추정하지 않는다.
 
 `/fuseforge:jira`는 풀스택 Jira 카드 1개, 또는 에픽·스토리 하나의 `[F.E]`·`[B.E]`
 하위 작업을 쓴다. 두 트랙 모두 이 코디네이터가 맡으므로 둘 다 home으로 쓰고,
-템플릿은 전문 팩(Compforge, 없으면 OOPforge)의 jira 파일을 읽어 쓴다.
+템플릿은 전문 팩(Compforge, 없으면 DomainForge)의 jira 파일을 읽어 쓴다.
 
 `/fuseforge:review`는 두 트랙에 걸친 변경 1건(PR, 브랜치, diff, 작업 트리)을 리뷰한다.
-프론트 파일은 Compforge의 review 파일로, 백엔드 파일은 OOPforge의 review 파일로 각각
+프론트 파일은 Compforge의 review 파일로, 백엔드 파일은 DomainForge의 review 파일로 각각
 판단하고, FuseForge는 두 쪽이 서로 어긋난 곳(필드, 상태 코드, 에러 형태, 공유 계약)만
 더한다. 코드는 바꾸지 않는다.
 
 `/fuseforge:refactor`는 두 트랙에 걸친 기존 코드를 동작을 바꾸지 않고 정리한다. 프론트는
-Compforge의 refactor 파일로, 백엔드는 OOPforge의 refactor 파일로 각각 진행하고,
+Compforge의 refactor 파일로, 백엔드는 DomainForge의 refactor 파일로 각각 진행하고,
 FuseForge는 두 쪽 사이의 API(경로, 요청·응답 형태, 상태 코드, 프론트 호출)를 고정한다.
 고치기 전에 트랙별 쓰기 범위, 작업 계약, 고정한 API, 전후 테스트 명령을 보여 주고 승인을
 받는다.

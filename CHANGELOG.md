@@ -6,6 +6,21 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the backend specialist OOPforge is now DomainForge 2.0.0.
+  FuseForge delegates to `domainforge:<command>` (`Use DomainForge …` in Codex
+  and Antigravity), installs and checks `~/.domainforge` and the
+  `domainforge` harness links, reads `DOMAINFORGE_HOME`,
+  `DOMAINFORGE_REPO_URL`, and `DOMAINFORGE_BRANCH`, and expects the
+  `DOMAINFORGE_ACTIVATION_PROBE` / `DOMAINFORGE_LOADED` markers. The old
+  `oopforge` name, path, and variables are no longer read, and an OOPforge
+  1.x install reports as missing, and `update-all.sh` skips it. Remove the
+  old `oopforge` links and `~/.oopforge` as DomainForge's install guide shows
+  ("Upgrade from OOPforge 1.x"), then run the quickstart or bootstrap again. The `forge` catalog entry is
+  `domainforge`. Doctor and bootstrap tables have a wider pack column.
+  Dated records keep the name OOPforge.
+
 ## [0.17.0] - 2026-12-16
 
 ### Added

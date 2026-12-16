@@ -6,7 +6,7 @@ exercised.
 
 Install with [`install.md`](install.md): the quickstart links
 `~/.gemini/config/skills/fuseforge` to the canonical `skills/` directory and also
-installs Compforge and OOPforge. The installer links Antigravity when
+installs Compforge and DomainForge. The installer links Antigravity when
 `~/.gemini/config` exists; set `INSTALL_ANTIGRAVITY=1` to link it anyway.
 
 Invoke, in the app or with `agy`:
@@ -22,7 +22,7 @@ Use FuseForge audit: <what to audit, or nothing for this repository>
 ```
 
 Frontend-only or backend-only work goes to that pack directly:
-`Use Compforge craft: …` or `Use OOPforge craft: …`.
+`Use Compforge craft: …` or `Use DomainForge craft: …`.
 
 Activation request, from any folder:
 
@@ -61,7 +61,7 @@ FuseForge's own link there. The two specialist links that an earlier
 the same checkouts as the new links; to remove them:
 
 ```bash
-rm ~/.agents/skills/compforge ~/.agents/skills/oopforge
+rm ~/.agents/skills/compforge ~/.agents/skills/domainforge
 ```
 
 [`bootstrap.md`](bootstrap.md) adds missing specialist packs (the quickstart runs
