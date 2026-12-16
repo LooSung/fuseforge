@@ -75,6 +75,9 @@ def check_cross_stack() -> None:
         "a broken API contract between the halves is P1.",
         "### Cross-stack",
         "cross-stack fixes first, naming the specialist command for each side",
+        "a backend CORS policy that does not allow the frontend's origin",
+        "or that error responses do not carry",
+        "write `CORS not proven` under **Not checked**",
     )
 
 
@@ -84,6 +87,11 @@ def check_write_boundary() -> None:
         "Review reports findings and never changes code",
         "Never post to a pull request without an explicit request in this turn",
         "Never present an unrun check or an unread rule file as passed.",
+        "Unless the target is a pasted diff, compare the files before and after.",
+        "once in a monorepo",
+        "`git hash-object` of every existing path that status lists",
+        "On a difference, revert nothing",
+        "say whether it lies inside the reviewed diff",
     )
     require(
         COMMAND,

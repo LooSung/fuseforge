@@ -76,6 +76,23 @@ def check_lifecycle() -> None:
         "Teardown always runs",
         "stops the backend, including on failure",
         "Report a port conflict instead of editing product source",
+        "check that the backend's port is free",
+        "never move to another",
+        "`blocked — port in use`",
+        "its children have exited",
+        "with its PID and port",
+        "the port check, the readiness poll",
+    )
+
+
+def check_cors() -> None:
+    """CORS is compared, a missing allowance fails, and an unmade comparison is recorded."""
+    require(
+        POLICY,
+        "the check does not exercise CORS",
+        "CORS does not apply: record only that",
+        "A missing allowance makes the check failed.",
+        "write `CORS not proven` under what was not",
     )
 
 
@@ -170,6 +187,7 @@ def main() -> None:
     check_excluded_scopes()
     check_ownership()
     check_lifecycle()
+    check_cors()
     check_authenticated_backends()
     check_evidence_record()
     check_completion_rule()

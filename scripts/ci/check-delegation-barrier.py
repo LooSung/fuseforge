@@ -21,6 +21,7 @@ def main() -> None:
     require(
         "skills/coordination/delegation.md",
         "run its activation probe",
+        "what could not be checked, with the reason",
         "same shared contract `rev-1`",
         "disjoint roots",
         "creates application source",

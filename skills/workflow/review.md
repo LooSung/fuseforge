@@ -56,6 +56,16 @@ that track's files. The specialist file owns the checks, severity, finding
 format, tools, and `Next` commands. Drop its pointer to the other pack:
 FuseForge covers both tracks.
 
+Unless the target is a pasted diff, compare the files before and after. In
+each Git repository that holds a work target, once in a monorepo, record
+`git rev-parse HEAD`, `git status --short -uall`, and `git hash-object` of
+every existing path that status lists, before the track reviews start and
+again when they finish. On a difference, revert nothing: name each changed
+file under **Not checked** and say whether it lies inside the reviewed diff.
+A change inside it means the review may not match its target; another session
+may have made it. A work target outside Git gets `not checked` for this
+comparison.
+
 If a track's review workflow cannot be read, stop that track, list the failed
 paths under **Not checked**, and point to `docs/setup/bootstrap.md`. Never
 reconstruct a specialist's checks or severity from memory.
@@ -70,7 +80,12 @@ FuseForge adds only findings that need both halves:
 - a frontend call, new or existing, to an operation the backend does not
   provide or no longer provides;
 - with a shared contract (`docs/features/<slug>/contract.md`), any changed
-  operation that differs from its current revision.
+  operation that differs from its current revision;
+- a backend CORS policy that does not allow the frontend's origin, methods, or
+  headers, or that error responses do not carry, so the browser hides the error
+  from the frontend. It does not apply when one origin or a development proxy
+  serves both sides. When the allowed values come from configuration the
+  repository does not hold, write `CORS not proven` under **Not checked**.
 
 Without a contract, a cross-stack finding cites both lines: the backend wire
 shape and the frontend code that sends or reads it. Use the specialists'

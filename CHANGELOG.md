@@ -6,6 +6,26 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+### Changed
+
+- The connected check confirms the backend's port is free before starting it.
+  On a conflict it never stops the user's server or moves to another port: it
+  records the check as `blocked — port in use` and stops. Teardown counts as
+  done only when the started process and its children have exited and the port
+  is free; anything left is reported with its PID and port.
+- The connected check compares the backend's CORS allowances with the
+  frontend's origin and requests. A missing allowance fails the check; one
+  origin or a development proxy is recorded as CORS not applying; a comparison
+  that cannot be made is recorded as `CORS not proven` without blocking
+  completion. Review flags a CORS policy that misses the frontend or its error
+  responses.
+- Review, unless the target is a pasted diff, compares each listed file in
+  every work target's Git repository before and after the track reviews and,
+  on a difference, names the changed files and whether they lie inside the
+  reviewed diff, without reverting them.
+- Side-by-side agents (Craft, Review, Test) and specialist results in the
+  delegation result envelope also report what could not be checked, and why.
+
 ## [0.15.0] - 2026-12-16
 
 ### Changed

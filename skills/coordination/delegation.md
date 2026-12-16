@@ -33,7 +33,7 @@ summaries and failures from command output, never full logs.
 | `contract_revision` | Revision actually used |
 | `base_revision` | Code revision actually used |
 | `artifacts` | Specialist artifact references |
-| `evidence` | Specialist-owned checks |
+| `evidence` | Specialist-owned checks, and what could not be checked, with the reason |
 | `dependencies_added` | Packages installed in the owned target; Implement only |
 | `decision_requests` | Proposed shared changes |
 | `scope_drift` | Unexpected work |

@@ -38,6 +38,14 @@ HTTP adapter, never a re-implementation or a mock of either side. It proves:
 A browser is not required. Importing the real client module and pointing it at a
 running backend is the actual client boundary.
 
+Outside a browser the check does not exercise CORS. When one origin or a
+development proxy serves both sides, CORS does not apply: record only that.
+Otherwise compare the origins, methods, and headers the backend allows, on
+error responses too, with the frontend's origin and the requests it sends.
+A missing allowance makes the check failed.
+When the comparison cannot be made, write `CORS not proven` under what was not
+proven and continue; that alone does not block completion.
+
 ## Backend lifecycle
 
 The parent:
@@ -55,14 +63,21 @@ The parent:
 Poll for readiness rather than sleeping a fixed interval. A readiness timeout is
 a failed check, never a pass. Teardown always runs. Introduce no database server,
 container, or external service the approved contract does not name.
-Report a port conflict instead of editing product source.
+
+Before step 2, check that the backend's port is free. A server already
+listening there belongs to the user: never stop it, and never move to another
+port. Report a port conflict instead of editing product source, record the
+check as `blocked — port in use`, and stop.
+Teardown ends when the process the parent started and its children have exited
+and the port is free again, not when the stop command was sent. Report anything
+still running with its PID and port.
 
 ### Harness launch support
 
 When the harness provides a skill that launches and drives an application
 (Claude Code: `run`), the parent may use it to carry out steps 2–5. It changes
-how the steps run, not what they require: the readiness poll, teardown, the one
-named check, and the evidence record below all still apply. It must not write
+how the steps run, not what they require: the port check, the readiness poll,
+teardown, the one named check, and the evidence record below all still apply. It must not write
 product source, install dependencies, or replace the named check with a browser
 session. Without such a skill, run the steps directly.
 

@@ -84,7 +84,8 @@ without being asked.
    - the only files it may write;
    - that the plan and the branch are approved, so it asks nothing, runs only
      its own tests, commits nothing, and returns a question as its result;
-   - to report the files it changed, its test results, and any API change.
+   - to report the files it changed, its test results, any API change, and
+     what it could not check, with the reason.
 5. **Join.** When all have returned, compare both sides with the API and send a
    mismatch back to its agent. Run every side's tests once, then give one
    result: what each part changed, what was checked, and what was not. Merging

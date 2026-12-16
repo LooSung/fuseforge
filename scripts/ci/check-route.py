@@ -36,6 +36,7 @@ SIDE_MARKERS = (
     "**Start one agent per part, all in the same message**",
     "the only files it may write",
     "commits nothing",
+    "what it could not check, with the reason.",
     "Merging and pushing stay the user's decision.",
     "If this session cannot start agents, do the parts in order.",
 )
