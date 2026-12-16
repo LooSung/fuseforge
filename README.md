@@ -56,6 +56,21 @@ Pick one path per harness. Set `FUSEFORGE_SPECIALISTS=0` to install FuseForge
 alone. Pinned releases and removal:
 [install guide](docs/setup/install.md) · [bootstrap guide](docs/setup/bootstrap.md).
 
+To update all three packs later, run one line:
+
+```bash
+bash ~/.fuseforge/scripts/setup/update-all.sh
+```
+
+It pulls each installed pack, relinks it, and runs its doctor; a pack with
+local changes or a pinned release is relinked but not pulled. If the file is
+missing, rerun the quickstart once first. To type
+`forge-update` instead, add this line to `~/.zshrc` or `~/.bashrc`:
+
+```bash
+alias forge-update='bash ~/.fuseforge/scripts/setup/update-all.sh'
+```
+
 ## Use
 
 Start your agent in your project's folder, or in an empty folder for a new

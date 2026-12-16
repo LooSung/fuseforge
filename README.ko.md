@@ -56,6 +56,21 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 릴리스 고정 설치와 제거:
 [설치 가이드](docs/setup/install.md) · [bootstrap 가이드](docs/setup/bootstrap.md).
 
+나중에 세 팩을 업데이트할 때는 한 줄이면 된다:
+
+```bash
+bash ~/.fuseforge/scripts/setup/update-all.sh
+```
+
+설치된 팩마다 pull하고 다시 링크한 뒤 doctor로 확인한다. 로컬 수정이 있거나
+릴리스에 고정된 팩은 다시 링크만 하고 pull하지 않는다. 파일이 없으면 먼저
+quickstart를 한 번 다시 실행한다. 매번 치기 귀찮으면
+`~/.zshrc`나 `~/.bashrc`에 이 줄을 넣고 `forge-update`로 부른다:
+
+```bash
+alias forge-update='bash ~/.fuseforge/scripts/setup/update-all.sh'
+```
+
 ## 사용
 
 내 프로젝트 폴더에서, 새 제품이면 빈 폴더에서 에이전트를 시작한다. 따로 있는 기존

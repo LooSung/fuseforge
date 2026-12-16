@@ -10,7 +10,8 @@
 #
 # Bootstrap only adds what is missing; it never updates or replaces a specialist
 # pack or a link. If it is blocked, FuseForge stays installed, the blocked item is
-# named, and this script exits non-zero.
+# named, and this script exits non-zero. To update all three packs later, run
+# scripts/setup/update-all.sh.
 #
 # Environment:
 #   FUSEFORGE_HOME     Install location, default ~/.fuseforge
@@ -123,9 +124,19 @@ if [ "$SPECIALISTS" = "1" ]; then
   fi
 fi
 
+if [ "$PACK_DIR" = "$HOME/.fuseforge" ]; then
+  # shellcheck disable=SC2088 # printed for the user's shell to expand
+  UPDATE_COMMAND="bash ~/.fuseforge/scripts/setup/update-all.sh"
+else
+  UPDATE_COMMAND="FUSEFORGE_HOME=\"$PACK_DIR\" bash \"$PACK_DIR/scripts/setup/update-all.sh\""
+fi
+
 printf '\n'
 cyan "==> Next"
 printf 'Verify:  bash %s/scripts/setup/doctor.sh\n' "$DISPLAY_DIR"
+printf 'Update:  %s\n' "$UPDATE_COMMAND"
+printf 'To type forge-update instead, add this line to ~/.zshrc or ~/.bashrc:\n'
+printf "  alias forge-update='%s'\n" "$UPDATE_COMMAND"
 if [ "$SPECIALISTS" = "1" ]; then
   printf '\nFuseForge, Compforge, and OOPforge are installed. Restart your agent, then\n'
   printf 'start with /fuseforge:craft (Claude Code) or "Use FuseForge craft: ..." (Codex, Antigravity).\n'

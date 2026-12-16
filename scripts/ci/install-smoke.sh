@@ -418,6 +418,11 @@ if run_quickstart; then
   if [ "$missing" -eq 0 ] && [ "$(link_snapshot | wc -l | tr -d ' ')" = "12" ] &&
     [ "$(readlink "$FAKE_HOME/.claude/skills/fuseforge")" = "$FAKE_HOME/.fuseforge/skills" ]; then
     pass "quickstart links FuseForge and both specialists everywhere"
+    if grep -q "alias forge-update='bash ~/.fuseforge/scripts/setup/update-all.sh'" "$WORK/out"; then
+      pass "quickstart prints the update command and its alias"
+    else
+      fail "quickstart did not print the forge-update alias"
+    fi
   else
     fail "quickstart did not produce exactly the twelve expected links"
   fi
@@ -481,6 +486,101 @@ elif [ -e "$FAKE_HOME/.fuseforge" ]; then
   fail "quickstart cloned before validating FUSEFORGE_SPECIALISTS"
 else
   pass "quickstart refuses a bad FUSEFORGE_SPECIALISTS value first"
+fi
+
+# 22-26. update-all.sh updates the three packs a quickstart installed. It runs
+# from the installed copy, as the README tells users to, and every clone source
+# is a local repository.
+run_update_all() {
+  env HOME="$FAKE_HOME" \
+    FUSEFORGE_HOME="$FAKE_HOME/.fuseforge" \
+    COMPFORGE_HOME="$FAKE_HOME/.compforge" \
+    OOPFORGE_HOME="$FAKE_HOME/.oopforge" \
+    bash "$FAKE_HOME/.fuseforge/scripts/setup/update-all.sh" </dev/null >"$WORK/out" 2>&1
+}
+
+commit_to_remote() {
+  local remote="$1"
+  printf '%s\n' "$2" >"$remote/UPDATE-MARKER"
+  git -C "$remote" add -A
+  git -C "$remote" -c user.name="FuseForge Smoke" -c user.email="smoke@example.invalid" \
+    commit -q -m "$2"
+}
+
+# 22. On an up-to-date install it exits 0 and leaves the twelve links in place.
+reset_home
+run_quickstart
+before="$(link_snapshot)"
+if run_update_all && [ "$before" = "$(link_snapshot)" ] &&
+  [ "$(link_snapshot | wc -l | tr -d ' ')" = "12" ]; then
+  pass "update-all on an up-to-date install keeps all twelve links"
+else
+  fail "update-all failed or changed the links on an up-to-date install"
+fi
+
+# 23. A new commit upstream is pulled by fast-forward.
+commit_to_remote "$WORK/remotes/compforge" "compforge update"
+if run_update_all &&
+  [ "$(git -C "$FAKE_HOME/.compforge" rev-parse HEAD)" = "$(git -C "$WORK/remotes/compforge" rev-parse HEAD)" ]; then
+  pass "update-all pulls a new upstream commit"
+else
+  fail "update-all did not fast-forward to the new upstream commit"
+fi
+
+# 24. Local changes are never pulled over, and the reason is printed.
+commit_to_remote "$WORK/remotes/oopforge" "oopforge update"
+printf 'local edit\n' >"$FAKE_HOME/.oopforge/commands/craft.md"
+oop_head="$(git -C "$FAKE_HOME/.oopforge" rev-parse HEAD)"
+if run_update_all && grep -q "Not pulled: local changes" "$WORK/out" &&
+  [ "$(git -C "$FAKE_HOME/.oopforge" rev-parse HEAD)" = "$oop_head" ] &&
+  [ "$(cat "$FAKE_HOME/.oopforge/commands/craft.md")" = "local edit" ]; then
+  pass "update-all keeps local changes and says why it did not pull"
+else
+  fail "update-all pulled over local changes or did not say why"
+fi
+git -C "$FAKE_HOME/.oopforge" checkout -q -- commands/craft.md
+
+# 25. A pack whose pull fails is named, and the packs after it still update.
+git -C "$FAKE_HOME/.compforge" remote set-url origin "$WORK/remotes/gone"
+commit_to_remote "$WORK/remotes/oopforge" "oopforge pull-failure update"
+if run_update_all; then
+  fail "update-all exited 0 while a pack's pull failed"
+elif ! grep -q "Failed: Compforge" "$WORK/out"; then
+  fail "update-all did not name the pack whose pull failed"
+elif [ "$(git -C "$FAKE_HOME/.oopforge" rev-parse HEAD)" != "$(git -C "$WORK/remotes/oopforge" rev-parse HEAD)" ]; then
+  fail "a failed pull stopped the packs after it from updating"
+else
+  pass "update-all continues past a failed pull, names it, and exits non-zero"
+fi
+git -C "$FAKE_HOME/.compforge" remote set-url origin "$WORK/remotes/compforge"
+
+# 25b. A failing doctor is named too.
+printf '#!/usr/bin/env bash\nexit 1\n' >"$FAKE_HOME/.compforge/scripts/setup/doctor.sh"
+git -C "$FAKE_HOME/.compforge" update-index --assume-unchanged scripts/setup/doctor.sh
+commit_to_remote "$WORK/remotes/oopforge" "oopforge second update"
+if run_update_all; then
+  fail "update-all exited 0 while a pack's doctor failed"
+elif ! grep -q "Failed: Compforge" "$WORK/out"; then
+  fail "update-all did not name the failed pack"
+elif [ "$(git -C "$FAKE_HOME/.oopforge" rev-parse HEAD)" != "$(git -C "$WORK/remotes/oopforge" rev-parse HEAD)" ]; then
+  fail "a failing pack stopped the others from updating"
+else
+  pass "update-all names a pack whose doctor fails and exits non-zero"
+fi
+
+# 26. A pack that is not installed is skipped with a notice, and FuseForge's
+# doctor still fails, because FuseForge cannot work without its specialists.
+reset_home
+run_quickstart FUSEFORGE_SPECIALISTS=0
+if run_update_all; then
+  fail "update-all exited 0 with both specialists missing"
+elif grep -q "Not installed, skipped: Compforge, OOPforge" "$WORK/out" &&
+  grep -q "Failed: FuseForge" "$WORK/out" &&
+  [ ! -e "$FAKE_HOME/.compforge" ] && [ ! -e "$FAKE_HOME/.oopforge" ] &&
+  [ -L "$FAKE_HOME/.claude/skills/fuseforge" ]; then
+  pass "update-all skips a pack that is not installed and installs nothing"
+else
+  fail "update-all did not skip the missing packs cleanly"
 fi
 
 printf '\n'

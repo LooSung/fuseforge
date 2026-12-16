@@ -126,8 +126,13 @@ coordinator run from a plugin-only install are still pending. Evidence:
 [one-step-install-2026-12-11](../verification/one-step-install-2026-12-11.md).
 Use one Claude Code path, not both.
 
-Not covered: Windows, a package registry, and updating or repairing a specialist
-pack that is already installed. Isolated `install-smoke.sh` also runs on GitHub
+`scripts/setup/update-all.sh` updates the installed packs when the user runs
+it: a fast-forward-only pull, each pack's own `install.sh update`, then each
+pack's doctor. It never pulls a checkout with local changes, a detached HEAD, or
+no upstream branch.
+
+Not covered: Windows, a package registry, updating a pack without the user
+running `update-all.sh`, and repairing a pack that is already installed. Isolated `install-smoke.sh` also runs on GitHub
 Actions `ubuntu-latest`. A live `install.sh` round trip has been run on macOS
 only.
 
@@ -189,7 +194,8 @@ capabilities.
 - browser-driven end-to-end coverage;
 - calendar application source inside this pack, which is by design;
 - production deployment;
-- automatic updates or repair of existing specialist installations;
+- automatic updates (the user runs `update-all.sh`) or repair of existing
+  specialist installations;
 - an agent runtime, scheduler, or automatic merge of its own.
 
 See

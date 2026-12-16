@@ -63,7 +63,8 @@ Apply mode may:
   a machine that has `~/.gemini/config`.
 
 It never pulls, updates, replaces, force-links, or deletes an existing
-installation.
+installation. To update installed packs, run `update-all.sh`; see
+[Update](install.md#update).
 
 ## Resolution and overrides
 

@@ -29,6 +29,37 @@ Then confirm the install:
 bash ~/.fuseforge/scripts/setup/doctor.sh
 ```
 
+## Update
+
+The quickstart and bootstrap never update a pack that is already installed.
+To update FuseForge, Compforge, and OOPforge together:
+
+```bash
+bash ~/.fuseforge/scripts/setup/update-all.sh
+```
+
+For each pack that is installed, it runs `git pull --ff-only`, then that pack's
+own `scripts/setup/install.sh update`, and after all three, each pack's
+`doctor.sh`. A pack that is not installed is skipped with a notice. A pack with
+local changes to tracked files, a detached HEAD such as a pinned release, or no
+upstream branch is relinked but not pulled, and the reason is printed; nothing
+is overwritten. If one pack fails, the others still run, and the script exits
+non-zero and names the failed pack. FuseForge's check fails while Compforge or
+OOPforge is missing, because FuseForge cannot run a feature without them. It finds the packs at `FUSEFORGE_HOME`,
+`COMPFORGE_HOME`, and `OOPFORGE_HOME`, defaulting to `~/.fuseforge`,
+`~/.compforge`, and `~/.oopforge`.
+
+To type `forge-update` instead, add this line to `~/.zshrc` or `~/.bashrc`:
+
+```bash
+alias forge-update='bash ~/.fuseforge/scripts/setup/update-all.sh'
+```
+
+It updates only when you run it. A checkout from before `update-all.sh` existed
+does not have it yet: rerun the quickstart once, which fast-forwards
+`~/.fuseforge`. A plugin marketplace install is updated from Claude Code's
+`/plugin` instead.
+
 ## Claude Code plugin marketplace (experimental)
 
 Claude Code can install all three packs from the `forge` catalog instead:
@@ -47,6 +78,9 @@ chmod +x scripts/setup/*.sh
 ./scripts/setup/install.sh
 ./scripts/setup/doctor.sh
 ```
+
+`update-all.sh` relinks a pinned checkout but does not pull it; move it to a
+newer release with `git checkout` yourself.
 
 The checkout location matters. Harnesses restrict file reads to the workspace and
 the home directory, so a checkout outside `$HOME` loads `SKILL.md` but then fails

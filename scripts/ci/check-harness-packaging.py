@@ -171,6 +171,7 @@ def check_setup_parity(root: Path) -> None:
         "scripts/setup/uninstall.sh",
         "scripts/setup/doctor.sh",
         "scripts/setup/quickstart.sh",
+        "scripts/setup/update-all.sh",
     ):
         path = root / relative
         assert path.is_file(), f"missing setup script: {relative}"
@@ -192,6 +193,14 @@ def check_setup_parity(root: Path) -> None:
     )
     assert "FUSEFORGE_SPECIALISTS" in quickstart, (
         "quickstart.sh must keep its FUSEFORGE_SPECIALISTS=0 opt-out"
+    )
+
+    updater = (root / "scripts/setup/update-all.sh").read_text(encoding="utf-8")
+    assert "pull --ff-only" in updater, (
+        "update-all.sh must pull only by fast-forward, never over local work"
+    )
+    assert "install.sh\" update" in updater and "doctor.sh" in updater, (
+        "update-all.sh must relink with each pack's install.sh update and run its doctor"
     )
 
     # A link path known to only some of the three scripts would leak on uninstall
