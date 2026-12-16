@@ -50,8 +50,8 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 ```
 
 That one line installs FuseForge into the harnesses it finds, then adds
-Compforge and OOPforge if they are missing; it never updates or replaces an
-existing pack. Check the result with `bash ~/.fuseforge/scripts/setup/doctor.sh`.
+Compforge and OOPforge if they are missing; it never updates or replaces a
+specialist pack that is already installed. Check the result with `bash ~/.fuseforge/scripts/setup/doctor.sh`.
 Pick one path per harness. Set `FUSEFORGE_SPECIALISTS=0` to install FuseForge
 alone. Pinned releases and removal:
 [install guide](docs/setup/install.md) · [bootstrap guide](docs/setup/bootstrap.md).
@@ -64,7 +64,8 @@ bash ~/.fuseforge/scripts/setup/update-all.sh
 
 It pulls each installed pack, relinks it, and runs its doctor; a pack with
 local changes or a pinned release is relinked but not pulled. If the file is
-missing, rerun the quickstart once first. To type
+missing, rerun the quickstart once first, or check out a newer release in a
+pinned checkout. To type
 `forge-update` instead, add this line to `~/.zshrc` or `~/.bashrc`:
 
 ```bash

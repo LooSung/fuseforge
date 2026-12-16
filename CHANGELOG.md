@@ -9,10 +9,12 @@ future plans, private backlogs, and unsupported claims do not belong here.
 ### Added
 
 - `scripts/setup/update-all.sh` updates FuseForge, Compforge, and OOPforge in
-  one command: for each installed pack, `git pull --ff-only`, that pack's
-  `install.sh update`, then every pack's doctor. It skips a pack that is not
-  installed, relinks without pulling a pack with local changes, a detached HEAD,
-  or no upstream branch, and exits non-zero naming any pack that failed while
+  one command: for each installed pack, `git fetch` and a fast-forward-only
+  merge that never overwrites ignored files, that pack's `install.sh update`,
+  then every pack's doctor. Git never prompts. It skips a pack that is not
+  installed or whose plugin manifest names another pack, relinks without
+  pulling a pack with local changes, a detached HEAD, or no upstream branch,
+  and exits non-zero naming any pack that failed while
   the others still run. The README, install guide, and quickstart output show
   the command and an optional `forge-update` shell alias.
 

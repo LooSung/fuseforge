@@ -127,7 +127,7 @@ coordinator run from a plugin-only install are still pending. Evidence:
 Use one Claude Code path, not both.
 
 `scripts/setup/update-all.sh` updates the installed packs when the user runs
-it: a fast-forward-only pull, each pack's own `install.sh update`, then each
+it: a fetch and fast-forward-only merge, each pack's own `install.sh update`, then each
 pack's doctor. It never pulls a checkout with local changes, a detached HEAD, or
 no upstream branch.
 

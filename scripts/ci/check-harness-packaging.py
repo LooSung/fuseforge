@@ -196,7 +196,7 @@ def check_setup_parity(root: Path) -> None:
     )
 
     updater = (root / "scripts/setup/update-all.sh").read_text(encoding="utf-8")
-    assert "pull --ff-only" in updater, (
+    assert "merge --ff-only --no-overwrite-ignore" in updater, (
         "update-all.sh must pull only by fast-forward, never over local work"
     )
     assert "install.sh\" update" in updater and "doctor.sh" in updater, (

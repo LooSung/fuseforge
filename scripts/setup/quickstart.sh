@@ -124,11 +124,29 @@ if [ "$SPECIALISTS" = "1" ]; then
   fi
 fi
 
-if [ "$PACK_DIR" = "$HOME/.fuseforge" ]; then
+absolute_path() {
+  case "$1" in
+    /*) printf '%s' "$1" ;;
+    *) printf '%s/%s' "$PWD" "$1" ;;
+  esac
+}
+
+UPDATE_FUSEFORGE="$(absolute_path "$PACK_DIR")"
+UPDATE_COMPFORGE="$(absolute_path "${COMPFORGE_HOME:-$HOME/.compforge}")"
+UPDATE_OOPFORGE="$(absolute_path "${OOPFORGE_HOME:-$HOME/.oopforge}")"
+if [ "$UPDATE_FUSEFORGE" = "$HOME/.fuseforge" ] &&
+  [ "$UPDATE_COMPFORGE" = "$HOME/.compforge" ] &&
+  [ "$UPDATE_OOPFORGE" = "$HOME/.oopforge" ]; then
   # shellcheck disable=SC2088 # printed for the user's shell to expand
   UPDATE_COMMAND="bash ~/.fuseforge/scripts/setup/update-all.sh"
+  UPDATE_ALIAS="alias forge-update='$UPDATE_COMMAND'"
 else
-  UPDATE_COMMAND="FUSEFORGE_HOME=\"$PACK_DIR\" bash \"$PACK_DIR/scripts/setup/update-all.sh\""
+  # A one-off COMPFORGE_HOME or OOPFORGE_HOME is gone in the next shell, so the
+  # printed command carries all three locations.
+  UPDATE_COMMAND="$(printf 'FUSEFORGE_HOME=%q COMPFORGE_HOME=%q OOPFORGE_HOME=%q bash %q' \
+    "$UPDATE_FUSEFORGE" "$UPDATE_COMPFORGE" "$UPDATE_OOPFORGE" \
+    "$UPDATE_FUSEFORGE/scripts/setup/update-all.sh")"
+  UPDATE_ALIAS="$(printf 'alias forge-update=%q' "$UPDATE_COMMAND")"
 fi
 
 printf '\n'
@@ -136,7 +154,7 @@ cyan "==> Next"
 printf 'Verify:  bash %s/scripts/setup/doctor.sh\n' "$DISPLAY_DIR"
 printf 'Update:  %s\n' "$UPDATE_COMMAND"
 printf 'To type forge-update instead, add this line to ~/.zshrc or ~/.bashrc:\n'
-printf "  alias forge-update='%s'\n" "$UPDATE_COMMAND"
+printf '  %s\n' "$UPDATE_ALIAS"
 if [ "$SPECIALISTS" = "1" ]; then
   printf '\nFuseForge, Compforge, and OOPforge are installed. Restart your agent, then\n'
   printf 'start with /fuseforge:craft (Claude Code) or "Use FuseForge craft: ..." (Codex, Antigravity).\n'

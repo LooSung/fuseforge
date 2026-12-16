@@ -488,7 +488,7 @@ else
   pass "quickstart refuses a bad FUSEFORGE_SPECIALISTS value first"
 fi
 
-# 22-26. update-all.sh updates the three packs a quickstart installed. It runs
+# 22-30. update-all.sh updates the three packs a quickstart installed. It runs
 # from the installed copy, as the README tells users to, and every clone source
 # is a local repository.
 run_update_all() {
@@ -496,7 +496,7 @@ run_update_all() {
     FUSEFORGE_HOME="$FAKE_HOME/.fuseforge" \
     COMPFORGE_HOME="$FAKE_HOME/.compforge" \
     OOPFORGE_HOME="$FAKE_HOME/.oopforge" \
-    bash "$FAKE_HOME/.fuseforge/scripts/setup/update-all.sh" </dev/null >"$WORK/out" 2>&1
+    "$@" bash "$FAKE_HOME/.fuseforge/scripts/setup/update-all.sh" </dev/null >"$WORK/out" 2>&1
 }
 
 commit_to_remote() {
@@ -574,13 +574,67 @@ reset_home
 run_quickstart FUSEFORGE_SPECIALISTS=0
 if run_update_all; then
   fail "update-all exited 0 with both specialists missing"
-elif grep -q "Not installed, skipped: Compforge, OOPforge" "$WORK/out" &&
+elif grep -q "Skipped: Compforge, OOPforge" "$WORK/out" &&
   grep -q "Failed: FuseForge" "$WORK/out" &&
   [ ! -e "$FAKE_HOME/.compforge" ] && [ ! -e "$FAKE_HOME/.oopforge" ] &&
   [ -L "$FAKE_HOME/.claude/skills/fuseforge" ]; then
   pass "update-all skips a pack that is not installed and installs nothing"
 else
   fail "update-all did not skip the missing packs cleanly"
+fi
+
+# 27. A local ignored file is never replaced by one the upstream starts tracking.
+reset_home
+run_quickstart
+printf 'notes.txt\n' >>"$FAKE_HOME/.compforge/.git/info/exclude"
+printf 'my notes\n' >"$FAKE_HOME/.compforge/notes.txt"
+printf 'upstream notes\n' >"$WORK/remotes/compforge/notes.txt"
+commit_to_remote "$WORK/remotes/compforge" "track notes"
+if run_update_all; then
+  fail "update-all exited 0 while an ignored file blocked the merge"
+elif [ "$(cat "$FAKE_HOME/.compforge/notes.txt")" != "my notes" ]; then
+  fail "update-all replaced a local ignored file"
+elif ! grep -q "Failed: Compforge" "$WORK/out"; then
+  fail "update-all did not name the pack whose ignored file blocked the merge"
+else
+  pass "update-all keeps a local ignored file the upstream starts tracking"
+fi
+rm "$FAKE_HOME/.compforge/notes.txt"
+
+# 28. An inherited GIT_DIR and GIT_WORK_TREE do not redirect the update to
+# another repository.
+git clone -q "$WORK/remotes/oopforge" "$WORK/other-oopforge"
+other_head="$(git -C "$WORK/other-oopforge" rev-parse HEAD)"
+commit_to_remote "$WORK/remotes/oopforge" "oopforge env update"
+if run_update_all GIT_DIR="$WORK/other-oopforge/.git" GIT_WORK_TREE="$WORK/other-oopforge" &&
+  [ "$(git -C "$WORK/other-oopforge" rev-parse HEAD)" = "$other_head" ] &&
+  [ "$(git -C "$FAKE_HOME/.oopforge" rev-parse HEAD)" = "$(git -C "$WORK/remotes/oopforge" rev-parse HEAD)" ]; then
+  pass "update-all ignores an inherited GIT_DIR and updates the pack itself"
+else
+  fail "update-all followed an inherited GIT_DIR or did not update the pack"
+fi
+
+# 29. update-all really relinks: removed links come back.
+rm "$FAKE_HOME/.claude/commands/fuseforge" "$FAKE_HOME/.codex/skills/compforge"
+if run_update_all && [ -L "$FAKE_HOME/.claude/commands/fuseforge" ] &&
+  [ -L "$FAKE_HOME/.codex/skills/compforge" ]; then
+  pass "update-all runs each pack's install.sh update and restores its links"
+else
+  fail "update-all did not restore removed links"
+fi
+
+# 30. A folder with the same setup scripts but another pack's manifest is skipped
+# without running its installer.
+IMPOSTOR="$WORK/impostor"
+mkdir -p "$IMPOSTOR/scripts/setup" "$IMPOSTOR/.claude-plugin"
+printf '{"name":"something-else"}\n' >"$IMPOSTOR/.claude-plugin/plugin.json"
+printf '#!/usr/bin/env bash\ntouch "%s/ran"\n' "$IMPOSTOR" >"$IMPOSTOR/scripts/setup/install.sh"
+printf '#!/usr/bin/env bash\nexit 0\n' >"$IMPOSTOR/scripts/setup/doctor.sh"
+run_update_all COMPFORGE_HOME="$IMPOSTOR" || true
+if grep -q "not a Compforge checkout" "$WORK/out" && [ ! -e "$IMPOSTOR/ran" ]; then
+  pass "update-all skips a folder that is not the pack and names why"
+else
+  fail "update-all ran the installer of a folder that is not the pack"
 fi
 
 printf '\n'

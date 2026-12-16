@@ -50,7 +50,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 ```
 
 이 한 줄이 FuseForge를 발견한 하니스에 설치하고, Compforge와 OOPforge가 없으면
-함께 추가한다. 이미 있는 팩은 갱신하거나 바꾸지 않는다. 결과는
+함께 추가한다. 이미 설치된 전문 팩은 갱신하거나 바꾸지 않는다. 결과는
 `bash ~/.fuseforge/scripts/setup/doctor.sh`로 확인한다. 하니스마다 한 가지
 경로만 쓴다. FuseForge만 설치하려면 `FUSEFORGE_SPECIALISTS=0`을 준다.
 릴리스 고정 설치와 제거:
@@ -64,7 +64,8 @@ bash ~/.fuseforge/scripts/setup/update-all.sh
 
 설치된 팩마다 pull하고 다시 링크한 뒤 doctor로 확인한다. 로컬 수정이 있거나
 릴리스에 고정된 팩은 다시 링크만 하고 pull하지 않는다. 파일이 없으면 먼저
-quickstart를 한 번 다시 실행한다. 매번 치기 귀찮으면
+quickstart를 한 번 다시 실행하거나, 릴리스에 고정한 체크아웃이면 새 릴리스를
+checkout한다. 매번 치기 귀찮으면
 `~/.zshrc`나 `~/.bashrc`에 이 줄을 넣고 `forge-update`로 부른다:
 
 ```bash

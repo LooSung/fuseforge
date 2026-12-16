@@ -2,7 +2,7 @@
 #
 # Forge update
 # Updates FuseForge, Compforge, and OOPforge where they are installed: for each
-# pack, a fast-forward-only git pull, then that pack's own
+# pack, git fetch and a fast-forward-only merge, then that pack's own
 # `scripts/setup/install.sh update`, and finally every pack's doctor.sh. It runs
 # only when the user runs it; FuseForge never updates anything during a request.
 #
@@ -10,8 +10,13 @@
 #
 # A pack that is not installed is skipped with a notice. A pack with local
 # changes, a detached HEAD (such as a pinned release), or no upstream branch is
-# relinked but not pulled, and the reason is printed; nothing is overwritten. If
-# one pack fails, the others still run, and the script exits non-zero naming it.
+# relinked but not pulled, and the reason is printed; nothing is overwritten,
+# ignored files included. A folder that is not that pack is skipped. If one pack
+# fails, the others still run, and the script exits non-zero naming it.
+#
+# Git never prompts: askpass is disabled and the default ssh runs with
+# BatchMode=yes. A GIT_SSH_COMMAND, GIT_SSH, or global core.sshCommand of your
+# own is used as is, so it must not prompt either.
 #
 # Environment:
 #   FUSEFORGE_HOME  FuseForge checkout, default ~/.fuseforge
@@ -28,6 +33,7 @@ PACKS="fuseforge compforge oopforge"
 UPDATED=""
 NOT_PULLED=""
 SKIPPED=""
+SKIPPED_REASON=""
 FAILED=""
 
 usage() {
@@ -37,8 +43,9 @@ Forge update
 Usage:
   bash scripts/setup/update-all.sh
 
-Updates FuseForge, Compforge, and OOPforge where they are installed: git pull
---ff-only, then each pack's install.sh update, then each pack's doctor.sh.
+Updates FuseForge, Compforge, and OOPforge where they are installed: git fetch
+and merge --ff-only, then each pack's install.sh update, then each pack's
+doctor.sh.
 
 Environment:
   FUSEFORGE_HOME  FuseForge checkout, default ~/.fuseforge
@@ -72,19 +79,13 @@ append() {
   fi
 }
 
-# Prints why the checkout must not be pulled, or nothing when a fast-forward pull
-# is safe to try.
-pull_blocker() {
-  local root="$1"
-  if [ ! -e "$root/.git" ]; then
-    printf '%s' "not a Git checkout"
-  elif [ -n "$(git -C "$root" status --porcelain --untracked-files=no)" ]; then
-    printf '%s' "local changes"
-  elif ! git -C "$root" symbolic-ref --quiet HEAD >/dev/null; then
-    printf '%s' "detached HEAD, such as a pinned release"
-  elif ! git -C "$root" rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
-    printf '%s' "no upstream branch"
-  fi
+# A folder whose plugin manifest names another pack is not this pack, even when
+# it has the same setup scripts.
+is_pack() {
+  local pack="$1"
+  local root="$2"
+  [ -f "$root/scripts/setup/install.sh" ] && [ -f "$root/scripts/setup/doctor.sh" ] &&
+    grep -Eq "\"name\"[[:space:]]*:[[:space:]]*\"$pack\"" "$root/.claude-plugin/plugin.json" 2>/dev/null
 }
 
 # Returns 0 when the pack is up to date and relinked, 1 when it failed, and 2
@@ -92,7 +93,7 @@ pull_blocker() {
 update_pack() {
   local pack="$1"
   local root="$2"
-  local label blocker before after
+  local label blocker before after top changes
 
   label="$(pack_label "$pack")"
   cyan "==> $label (${root/#$HOME/~})"
@@ -101,21 +102,49 @@ update_pack() {
     yellow "Not installed; skipped."
     return 2
   fi
-  if [ ! -f "$root/scripts/setup/install.sh" ] || [ ! -f "$root/scripts/setup/doctor.sh" ]; then
-    red "Not a $label checkout: missing scripts/setup/install.sh or doctor.sh"
-    return 1
+  if ! is_pack "$pack" "$root"; then
+    yellow "Not a $label checkout: no .claude-plugin/plugin.json naming $pack; skipped."
+    SKIPPED_REASON=" (not a $label checkout)"
+    return 2
   fi
 
-  blocker="$(pull_blocker "$root")"
+  blocker=""
+  if [ ! -e "$root/.git" ]; then
+    blocker="not a Git checkout"
+  else
+    if ! top="$(git -C "$root" rev-parse --show-toplevel)"; then
+      red "git rev-parse failed in $root."
+      return 1
+    fi
+    if [ "$(cd "$top" && pwd -P)" != "$(cd "$root" && pwd -P)" ]; then
+      red "Git resolves $root to the repository at $top; not updated."
+      return 1
+    fi
+    if ! changes="$(git -C "$root" status --porcelain --untracked-files=no)"; then
+      red "git status failed in $root."
+      return 1
+    fi
+    if [ -n "$changes" ]; then
+      blocker="local changes"
+    elif ! git -C "$root" symbolic-ref --quiet HEAD >/dev/null; then
+      blocker="detached HEAD, such as a pinned release"
+    elif ! git -C "$root" rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+      blocker="no upstream branch"
+    fi
+  fi
+
   if [ -n "$blocker" ]; then
     yellow "Not pulled: $blocker. Left as is at $(git -C "$root" rev-parse --short HEAD 2>/dev/null || printf '%s' '-')."
-    NOT_PULLED="$(append "$NOT_PULLED" "$label ($blocker)")"
   else
     before="$(git -C "$root" rev-parse --short HEAD)"
-    # GIT_TERMINAL_PROMPT=0 makes a remote that wants credentials fail instead of
-    # waiting on a prompt nobody is watching.
-    if ! GIT_TERMINAL_PROMPT=0 git -C "$root" pull --ff-only --quiet </dev/null; then
-      red "git pull --ff-only failed; $label was not relinked."
+    if ! git -C "$root" fetch --quiet </dev/null; then
+      red "git fetch failed; $label was not relinked."
+      return 1
+    fi
+    # Unlike a plain pull, this refuses to replace a local ignored file with one
+    # the upstream starts tracking.
+    if ! git -C "$root" merge --ff-only --no-overwrite-ignore --quiet '@{u}' </dev/null; then
+      red "git merge --ff-only failed; $label was not relinked."
       return 1
     fi
     after="$(git -C "$root" rev-parse --short HEAD)"
@@ -129,6 +158,9 @@ update_pack() {
   if ! bash "$root/scripts/setup/install.sh" update </dev/null; then
     red "$label install.sh update failed."
     return 1
+  fi
+  if [ -n "$blocker" ]; then
+    NOT_PULLED="$(append "$NOT_PULLED" "$label ($blocker)")"
   fi
   return 0
 }
@@ -155,14 +187,25 @@ main() {
     exit 1
   fi
 
+  # An inherited GIT_DIR or GIT_WORK_TREE would point every git -C below at one
+  # other repository.
+  # shellcheck disable=SC2046
+  unset $(git rev-parse --local-env-vars)
+  export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/bin/false SSH_ASKPASS=/bin/false
+  if [ -z "${GIT_SSH_COMMAND:-}" ] && [ -z "${GIT_SSH:-}" ] &&
+    [ -z "$(git config --global --get core.sshCommand 2>/dev/null || true)" ]; then
+    export GIT_SSH_COMMAND="ssh -o BatchMode=yes"
+  fi
+
   for pack in $PACKS; do
     root="$(update_root "$pack")"
     label="$(pack_label "$pack")"
     status=0
+    SKIPPED_REASON=""
     update_pack "$pack" "$root" || status=$?
     case "$status" in
       0) UPDATED="$UPDATED $pack" ;;
-      2) SKIPPED="$(append "$SKIPPED" "$label")" ;;
+      2) SKIPPED="$(append "$SKIPPED" "$label$SKIPPED_REASON")" ;;
       *) FAILED="$(append "$FAILED" "$label")" ;;
     esac
     printf '\n'
@@ -183,7 +226,7 @@ main() {
 
   cyan "==> Summary"
   if [ -n "$SKIPPED" ]; then
-    yellow "Not installed, skipped: $SKIPPED"
+    yellow "Skipped: $SKIPPED"
   fi
   if [ -n "$NOT_PULLED" ]; then
     yellow "Relinked but not pulled: $NOT_PULLED"
@@ -199,6 +242,6 @@ main() {
   green "Done. Restart each agent to pick up changes."
 }
 
-# A pull can rewrite this file while it runs; bash has already read all of main,
+# A merge can rewrite this file while it runs; bash has already read all of main,
 # and the exit on the same line keeps it from reading any further.
 main "$@"; exit

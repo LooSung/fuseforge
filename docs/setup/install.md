@@ -31,14 +31,15 @@ bash ~/.fuseforge/scripts/setup/doctor.sh
 
 ## Update
 
-The quickstart and bootstrap never update a pack that is already installed.
-To update FuseForge, Compforge, and OOPforge together:
+Bootstrap never updates a specialist pack that is already installed, and the
+quickstart only fast-forwards FuseForge. To update FuseForge, Compforge, and OOPforge together:
 
 ```bash
 bash ~/.fuseforge/scripts/setup/update-all.sh
 ```
 
-For each pack that is installed, it runs `git pull --ff-only`, then that pack's
+For each pack that is installed, it runs `git fetch` and
+`git merge --ff-only --no-overwrite-ignore`, then that pack's
 own `scripts/setup/install.sh update`, and after all three, each pack's
 `doctor.sh`. A pack that is not installed is skipped with a notice. A pack with
 local changes to tracked files, a detached HEAD such as a pinned release, or no
@@ -57,7 +58,7 @@ alias forge-update='bash ~/.fuseforge/scripts/setup/update-all.sh'
 
 It updates only when you run it. A checkout from before `update-all.sh` existed
 does not have it yet: rerun the quickstart once, which fast-forwards
-`~/.fuseforge`. A plugin marketplace install is updated from Claude Code's
+`~/.fuseforge`, or in a pinned checkout check out a newer release. A plugin marketplace install is updated from Claude Code's
 `/plugin` instead.
 
 ## Claude Code plugin marketplace (experimental)
