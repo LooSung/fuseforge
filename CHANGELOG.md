@@ -6,6 +6,8 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-18
+
 ### Added
 
 - **Rust Axum backend accepted (slice 20).** Craft no longer refuses a Rust
