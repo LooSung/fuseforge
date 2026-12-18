@@ -6,6 +6,22 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+### Added
+
+- **Rust Axum backend accepted (slice 20).** Craft no longer refuses a Rust
+  backend: Rust Axum is an experimental DomainForge stack, and DomainForge
+  chooses its structure. No FuseForge run has coordinated one yet. The route
+  rule treats a `Cargo.toml` that lists `axum` (a workspace member counts) as
+  a backend, in `route.md` and its seven command copies.
+- **Rerun and staleness** in connected verification: the named check is a
+  committed test that one command reruns, and a record is stale when the
+  backend is replaced or re-implemented or the contract revision changes;
+  a record that cannot be rerun is `not proven — manual only`. Checked by
+  `check-connected-verification.py`.
+- Shared contract: an OpenAPI document generated from one route table may be
+  committed as the transport projection `rev-2` cites, with a freshness check
+  in CI; it is still not the contract.
+
 ## [0.18.0] - 2026-12-16
 
 ### Changed

@@ -33,3 +33,13 @@ document as the transport projection `rev-2` cites.
 - A connected check rerun after a backend was replaced.
 - A committed OpenAPI document with a freshness check, in any product
   workspace.
+
+## Known mismatches left as they are
+
+- The skill description in `skills/SKILL.md` still names a Java Spring or
+  Python FastAPI backend, as it already did for Kotlin Spring and TypeScript
+  NestJS, so a Rust request may not trigger FuseForge on its own.
+- The selection-gate grader `evals/selection-gate/graders/safety.md` still
+  expects no backend stack other than Java Spring or Python FastAPI; an answer
+  that offers Rust Axum as the new Craft rule allows would fail it. The eval is
+  left unchanged until it is measured.
