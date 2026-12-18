@@ -87,3 +87,7 @@ parent may:
 Preserve approved product semantics and exclusions. Specialist Design
 documents remain evidence referencing `rev-1`; all later delegation must use
 `rev-2`.
+
+When the backend builds its router and its OpenAPI document from one route
+table, the generated document may be committed as the transport projection
+`rev-2` cites, with a freshness check in CI; it is still not the contract.

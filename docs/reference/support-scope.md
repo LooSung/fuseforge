@@ -188,7 +188,9 @@ FuseForge offers only capabilities observed in compatible loaded specialist
 packs. Current families are:
 
 - Compforge: TypeScript + React with Vite or Next.js;
-- DomainForge: Java Spring or Python FastAPI.
+- DomainForge: Java Spring or Python FastAPI;
+- Rust Axum backend: accepted through DomainForge's experimental stack; static
+  checks only, no live run.
 
 FuseForge does not silently choose stacks and does not offer planned specialist
 capabilities.

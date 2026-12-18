@@ -19,10 +19,11 @@
 - [Slice 17 plan](implementation-slice-17-plan.md) and [evidence](implementation-slice-17.md)
 - [Slice 18 plan](implementation-slice-18-plan.md) and [evidence](implementation-slice-18.md)
 - [Slice 19 plan](implementation-slice-19-plan.md) and [evidence](implementation-slice-19.md)
+- [Slice 20 plan](implementation-slice-20-plan.md) and [evidence](implementation-slice-20.md)
 
 Each slice preserves its approved scope and checkpoint evidence.
 
-Slices 1 through 19 are implemented and statically verified. This pack contains no
+Slices 1 through 20 are implemented and statically verified. This pack contains no
 calendar application source by design.
 
 The coordinator flow has since been executed once end to end against a separate
@@ -67,3 +68,7 @@ coordination. Evidence: [slice 18](implementation-slice-18.md).
 
 Slice 19 changes the harness set: Cursor Agent out, Antigravity in. Evidence:
 [slice 19](implementation-slice-19.md).
+
+Slice 20 accepts a Rust Axum backend through DomainForge's experimental stack
+and makes the connected check rerunnable. Evidence:
+[slice 20](implementation-slice-20.md).

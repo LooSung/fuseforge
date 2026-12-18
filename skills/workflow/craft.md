@@ -58,13 +58,13 @@ specialist skill cannot be found; point to `docs/setup/bootstrap.md` and stop.
 Craft never invokes bootstrap, applies environment changes, or invents choices.
 
 Expected current families are TypeScript + React from Compforge and Java Spring,
-Python FastAPI, and experimental Kotlin Spring or TypeScript NestJS from
-DomainForge. Treat this as orientation, not a substitute for inspecting the loaded
+Python FastAPI, and experimental Kotlin Spring, TypeScript NestJS, or Rust Axum
+from DomainForge. Treat this as orientation, not a substitute for inspecting the loaded
 pack; name experimental stacks as such, and do not offer planned support such as Vue until the loaded contract includes it.
 
-A Rust backend is outside FuseForge's support scope, even when the loaded
-specialist skill names it or the request already asks for it: do not offer or
-accept it. For a Rust backend, point the user to DomainForge alone.
+A Rust Axum backend is an experimental DomainForge stack: accept it, and let
+DomainForge choose its structure (`lang/rust-axum.md` in the loaded pack). No
+FuseForge run has coordinated one yet; say so when offering it.
 
 ## 4. Build one combined selection gate
 

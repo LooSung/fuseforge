@@ -20,7 +20,7 @@ Decide this before reading any other FuseForge file.
 | What the request would change, or asks about | Side |
 |---|---|
 | Files under a `package.json` with `react` or `next` | frontend |
-| Files under Gradle or Maven with Spring, Python with FastAPI, or a `package.json` with `@nestjs/core` | backend |
+| Files under Gradle or Maven with Spring, Python with FastAPI, a `package.json` with `@nestjs/core`, or a `Cargo.toml` that lists `axum` (a workspace member counts) | backend |
 | Anything else | none |
 
 - Check the manifests first. A repository with one side needs no more reading,

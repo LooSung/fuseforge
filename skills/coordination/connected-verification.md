@@ -101,6 +101,18 @@ may be recorded beside it as supplementary evidence that names what it showed;
 it never satisfies the completion rule. Moving on to other work does not change
 that record.
 
+## Rerun and staleness
+
+The named check is a committed test in the frontend work target that one
+command reruns with no manual step, and the record names that command.
+
+A record proves only the backend it ran against. When the backend is replaced
+or re-implemented — another language, framework, or HTTP adapter for an
+operation the check covers — or the contract revision changes, the record is
+stale: rerun the check and write a new record before reporting the slice
+complete. A record that cannot be rerun, such as a browser session alone, is
+recorded as `not proven — manual only`.
+
 ## Evidence record
 
 The parent writes the record in the product workspace, beside the contract it

@@ -118,6 +118,20 @@ def check_authenticated_backends() -> None:
     )
 
 
+def check_rerun() -> None:
+    """The check reruns from one command, and a replaced backend makes the record stale."""
+    text = " ".join(read(POLICY).split())
+    markers = (
+        "## Rerun and staleness",
+        "one command reruns",
+        "the record is stale",
+        "`not proven — manual only`",
+    )
+    missing = [marker for marker in markers if marker not in text]
+    if missing:
+        raise AssertionError(f"{POLICY} missing: {', '.join(missing)}")
+
+
 def check_evidence_record() -> None:
     """Evidence is parent-written, product-located, and observation-only."""
     require(
@@ -189,6 +203,7 @@ def main() -> None:
     check_lifecycle()
     check_cors()
     check_authenticated_backends()
+    check_rerun()
     check_evidence_record()
     check_completion_rule()
     check_registry()
