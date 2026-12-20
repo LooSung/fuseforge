@@ -25,9 +25,9 @@ FuseForge has coordinated: one slice, one stack pair, one harness.
 | `skills/workflow/` | `craft.md`, `consult.md`, `jira.md`, `review.md`, `refactor.md`, `audit.md`, `crucible.md`, and `route.md` |
 | `skills/coordination/` | Workspace, shared contract, delegation (Design, Implement, Refactor, Test), stage barrier, connected verification |
 | `skills/stability.json` | Interface maturity, explained in `docs/reference/skill-stability.md` |
-| `commands/` | Claude Code entry points; each but `audit.md` carries a copy of the rule in `skills/workflow/route.md`, so edit that file first |
+| `commands/` | Claude Code entry points; each but `audit.md` carries a copy of `## Pick the side first` in `skills/workflow/route.md`, and `craft.md`, `review.md`, `test.md` also of its `## Side by side`, so edit that file first; `scripts/ci/check-route.py` keeps the copies equal |
 | `.claude-plugin/`, `.codex-plugin/` | Harness packaging only; `.claude-plugin/marketplace.json` is the `forge` catalog of all three packs, kept identical across the three repositories except for which entry is `./` |
-| `scripts/setup/` | `quickstart.sh` installs all three packs and `update-all.sh` updates them; `install.sh` installs FuseForge and `bootstrap.sh` the **specialists**, unlike the sibling packs |
+| `scripts/setup/` | `quickstart.sh` installs all three packs and `update-all.sh` updates them; `install.sh` installs FuseForge and `bootstrap.sh` the **specialists**, unlike the sibling packs; `doctor.sh` checks FuseForge and both specialists, `uninstall.sh` removes only FuseForge's links |
 | `scripts/ci/` | Packaging, policy, and smoke checks |
 | `docs/planning/` | Approved checkpoints and every slice's plan and evidence |
 | `docs/verification/` | Packaging and behavior evidence |
