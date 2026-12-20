@@ -11,9 +11,7 @@ A thin, experimental full-stack coordinator over
 one feature-level workflow, one shared contract, and one integrated approval per
 stage, while each specialist keeps its own scope.
 
-Current state: Discovery, Design, Delivery Plan, Skeleton, the Implement slices
-indexed in `docs/planning/implementation/README.md`, and the coordinator Test
-checkpoint are approved. The whole flow ran once against a real product. Read
+The whole flow ran once against a real product. Read
 `docs/verification/calendar-slice-1-2026-08-27.md` before describing what
 FuseForge has coordinated: one slice, one stack pair, one harness.
 
