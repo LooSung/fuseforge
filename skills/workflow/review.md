@@ -49,12 +49,27 @@ read:
   `~/.gemini/config/skills/compforge/workflow/review.md`;
 - backend: the loaded DomainForge skill's `workflow/review.md` at the same places.
 
-Run each track as its own review, both at the same time — a fresh agent per
-track, started in one message, where the harness has them; otherwise one track
-after the other in this session — with the target, the base commit, and only
-that track's files. The specialist file owns the checks, severity, finding
-format, tools, and `Next` commands. Drop its pointer to the other pack:
-FuseForge covers both tracks.
+Each track is read in the passes its specialist's `workflow/review-passes.md`,
+next to its review file, sets: two blind find passes, then one verify pass.
+FuseForge starts those agents itself, because an agent it starts may not be
+able to start more. Each agent gets the target, the base commit, only that
+track's files, that track's review file, and its role in the passes file.
+
+- **Dual** (default): both tracks' Finder A and Finder B, four fresh agents,
+  started in one message; then one verifier per track, two agents in one
+  message.
+- **Single**, per track, when that track's passes file says so (its opt-out
+  line, a diff larger than its limit counted over that track's files): one
+  fresh agent for the track runs its review in single mode, started in the
+  same message as the other track's agents.
+- When the harness cannot start agents, run each track in single mode in this
+  session, one track after the other.
+- A track whose passes file cannot be read runs single; name the path under
+  **Not checked**.
+
+The specialist file owns the checks, severity, finding format, tools, and
+`Next` commands. Drop its pointer to the other pack: FuseForge covers both
+tracks.
 
 Unless the target is a pasted diff, compare the files before and after. In
 each Git repository that holds a work target, once in a monorepo, record
@@ -103,6 +118,7 @@ in inline PR comments too.
 
 Before merge: <N> (P1 <a> · P2 <b>). Optional: <c> (P3).
 Rules read: <frontend review path> · <backend review path>
+Passes: frontend <dual (models) | single — reason> · backend <…> · Dropped after verify: <n>
 
 ### Frontend — Compforge
 <the specialist report's levels, findings, and Next, verbatim>
@@ -134,6 +150,6 @@ order. With no findings, say so and list what was checked.
 
 ## Completion
 
-Report the target and base commit, the rule files read per track, the counts
-per level per track and for cross-stack, the files not assigned to a track,
-what was not checked, and the ordered `Next` commands.
+Report the target and base commit, the rule files read and the passes run per
+track, the counts per level per track and for cross-stack, the files not
+assigned to a track, what was not checked, and the ordered `Next` commands.

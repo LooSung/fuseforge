@@ -6,6 +6,19 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+### Added
+
+- **Review runs each specialist's find and verify passes.** Compforge 1.19.0
+  and DomainForge 2.2.0 read a change in two blind find passes, then one verify
+  pass that keeps only the findings the code confirms
+  (`workflow/review-passes.md`). Since an agent FuseForge starts may not start
+  more, the coordinator starts them: both tracks' two finders, four agents in
+  one message, then one verifier per track. A track whose passes file says
+  single (opt-out line, diff over its limit), or whose passes file cannot be
+  read, runs one agent in single mode; without agents both tracks run single
+  in this session. The report adds a `Passes` line. Checked by
+  `check-review.py`.
+
 ## [0.19.0] - 2026-12-18
 
 ### Added

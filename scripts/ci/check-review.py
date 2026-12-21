@@ -66,6 +66,20 @@ def check_specialist_rules() -> None:
         raise AssertionError(f"{POLICY} must not carry a copy of a severity table")
 
 
+def check_passes() -> None:
+    """The coordinator runs each specialist's find and verify passes itself."""
+    require(
+        POLICY,
+        "the passes its specialist's `workflow/review-passes.md`",
+        "FuseForge starts those agents itself",
+        "both tracks' Finder A and Finder B, four fresh agents",
+        "one verifier per track",
+        "runs its review in single mode",
+        "A track whose passes file cannot be read runs single",
+        "Dropped after verify",
+    )
+
+
 def check_cross_stack() -> None:
     """FuseForge adds only findings that need both halves, with both lines as evidence."""
     require(
@@ -126,6 +140,7 @@ def main() -> None:
     check_status()
     check_target()
     check_specialist_rules()
+    check_passes()
     check_cross_stack()
     check_write_boundary()
     check_routing()
