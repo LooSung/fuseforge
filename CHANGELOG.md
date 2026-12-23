@@ -6,6 +6,8 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-23
+
 ### Changed
 
 - The skill description, the Korean guide, and the support scope now name the

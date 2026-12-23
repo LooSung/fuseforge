@@ -10,7 +10,7 @@ they do not create commits, tags, pushes, or GitHub Releases.
 - Keep the release version identical in both plugin manifests and
   `skills/stability.json`.
 - Treat `0.x` as initial development and keep experimental support boundaries
-  explicit. The current release version is `0.20.0`.
+  explicit. The current release version is `0.20.1`.
 
 ## Procedure
 
@@ -24,7 +24,7 @@ they do not create commits, tags, pushes, or GitHub Releases.
    then the two that only a release needs:
 
    ```bash
-   python3 scripts/ci/check-release-readiness.py --tag v0.20.0
+   python3 scripts/ci/check-release-readiness.py --tag v0.20.1
    git diff --check
    ```
 
