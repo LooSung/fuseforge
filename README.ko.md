@@ -62,10 +62,8 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/s
 bash ~/.fuseforge/scripts/setup/update-all.sh
 ```
 
-설치된 팩마다 pull하고 다시 링크한 뒤 doctor로 확인한다. 로컬 수정이 있거나
-릴리스에 고정된 팩은 다시 링크만 하고 pull하지 않는다. 파일이 없으면 먼저
-quickstart를 한 번 다시 실행하거나, 릴리스에 고정한 체크아웃이면 새 릴리스를
-checkout한다. 매번 치기 귀찮으면 `~/.zshrc`나 `~/.bashrc`에 이 줄을 넣고
+무엇을 pull하고 무엇을 건드리지 않는지는
+[Update](docs/setup/install.md#update)에 있다. 매번 치기 귀찮으면 `~/.zshrc`나 `~/.bashrc`에 이 줄을 넣고
 `forge-update`로 부른다:
 
 ```bash
