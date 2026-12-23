@@ -189,6 +189,8 @@ packs. Current families are:
 
 - Compforge: TypeScript + React with Vite or Next.js;
 - DomainForge: Java Spring or Python FastAPI;
+- Kotlin Spring and TypeScript NestJS backends: named as DomainForge's
+  experimental stacks; no connected run is recorded;
 - Rust Axum backend: accepted through DomainForge's experimental stack; static
   checks only, no live run.
 

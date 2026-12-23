@@ -11,7 +11,8 @@
 FuseForge는 Compforge와 DomainForge 위에 놓이는 **얇은 풀스택 코디네이터**다.
 
 - Compforge: TypeScript·React 프런트엔드 규율
-- DomainForge: Java Spring·Python FastAPI 백엔드 OOP/DDD 규율
+- DomainForge: Java Spring·Python FastAPI와 실험적 Kotlin Spring·TypeScript NestJS·Rust Axum
+  백엔드 OOP/DDD 규율
 - FuseForge: 공유 제품 의미, 작업공간, 위임, 결과 검증과 통합 승인
 
 FuseForge는 전문 팩의 방법론을 복제하지 않는다. 백엔드가 프런트엔드 의미를
