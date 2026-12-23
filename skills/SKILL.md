@@ -32,11 +32,6 @@ For a FuseForge Consult request:
 3. Never implement product behavior, change specialist source, or create a
    shared contract from Consult.
 
-If a required Consult policy file cannot be read, stop and report which file
-and why. Never reconstruct Consult from memory, and never emit `Mode` or any
-other section of the Consult response contract without having read the policy
-that defines it.
-
 For a FuseForge Jira request:
 
 1. Read `workflow/jira.md`.
@@ -117,7 +112,7 @@ specialist's branch check off.
 
 If a required policy file cannot be read, stop and report which file and why.
 Never reconstruct the workflow from memory, and never emit `Assumptions`,
-`Selection Gate`, or any other section of the response contract without having
+`Selection Gate`, `Mode`, or any other section of the response contract without having
 read the policy that defines it. Output shaped like the gate, produced without
 the gate, is indistinguishable from the real thing to the reader.
 
