@@ -3,13 +3,6 @@
 Use this index to find the smallest document for the job. Agent-facing
 canonical policy remains under [`../skills/`](../skills/).
 
-## Directory roles
-
-- [`project/`](project/positioning.md) — project positioning and ownership
-- [`reference/`](reference/support-scope.md) — stable concepts and support boundaries
-- [`setup/`](setup/bootstrap.md) — harness and specialist setup
-- [`verification/`](verification/README.md) — packaging and behavior evidence
-
 ## Setup
 
 - [Install FuseForge](setup/install.md)
@@ -35,17 +28,6 @@ canonical policy remains under [`../skills/`](../skills/).
 ## Verification
 
 - [Verification index](verification/README.md)
-- [Released-flow acceptance](verification/released-flow-acceptance-2026-08-27.md)
-- [Calendar Slice 1 connected proof](verification/calendar-slice-1-2026-08-27.md)
-- [Track classification](verification/track-classification-2026-08-27.md)
-- [Self-install](verification/self-install-2026-08-27.md)
-- [Consult](verification/consult-2026-08-27.md)
-- [Jira and Crucible](verification/jira-crucible-2026-11-19.md)
-- [Review](verification/review-2026-11-25.md)
-- [Refactor](verification/refactor-2026-11-25.md)
-- [One-side hand-over](verification/route-2026-12-11.md)
-- [Side by side](verification/side-by-side-2026-12-11.md)
-- [Audit](verification/audit-2026-12-11.md)
 
 ## Governance
 

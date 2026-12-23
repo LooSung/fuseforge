@@ -62,10 +62,8 @@ To update all three packs later, run one line:
 bash ~/.fuseforge/scripts/setup/update-all.sh
 ```
 
-It pulls each installed pack, relinks it, and runs its doctor; a pack with
-local changes or a pinned release is relinked but not pulled. If the file is
-missing, rerun the quickstart once first, or check out a newer release in a
-pinned checkout. To type `forge-update` instead, add this line to `~/.zshrc` or
+What it pulls and what it leaves alone:
+[Update](docs/setup/install.md#update). To type `forge-update` instead, add this line to `~/.zshrc` or
 `~/.bashrc`:
 
 ```bash

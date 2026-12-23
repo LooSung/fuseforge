@@ -25,28 +25,12 @@ Use FuseForge craft: FUSEFORGE_ACTIVATION_PROBE
 Use FuseForge consult: FUSEFORGE_CONSULT_PROBE
 ```
 
-Expected output:
-
-```text
-FUSEFORGE_LOADED
-Assumptions
-Selection Gate
-```
-
-Consult probe output:
-
-```text
-FUSEFORGE_CONSULT_LOADED
-Mode: answer
-Write permission: none
-```
+Expected output: [install.md](install.md#confirm-activation).
 
 Live Craft activation passed with `codex-cli 0.148.0` against the published
 `v0.1.0` checkout. Consult probe and one live Consult comparison against this
 checkout are in
-[consult verification](../verification/consult-2026-08-27.md). The earlier HTTP
-401 result recorded at the coordinator Test checkpoint was an unauthenticated
-environment, not a packaging failure. Evidence for the `v0.1.0` Craft flow is
+[consult verification](../verification/consult-2026-08-27.md). Evidence for the `v0.1.0` Craft flow is
 in
 [released-flow acceptance](../verification/released-flow-acceptance-2026-08-27.md).
 

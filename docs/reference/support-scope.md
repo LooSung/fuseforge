@@ -155,21 +155,8 @@ Support requires the skill-directory install in
 | Codex CLI | `Use FuseForge craft: …`, `consult: …`, `crucible: …`, `jira: …`, `review: …`, `refactor: …`, `audit: …` | Live Craft and Consult activation passed; one live Consult comparison loaded `consult.md` |
 | Antigravity (app and `agy` CLI) | the same requests as Codex CLI | On the `agy` CLI, live Craft and Consult activation passed through a link in `~/.gemini/config/skills/`; the app is not exercised |
 
-The Craft activation response is:
-
-```text
-FUSEFORGE_LOADED
-Assumptions
-Selection Gate
-```
-
-The Consult probe response is:
-
-```text
-FUSEFORGE_CONSULT_LOADED
-Mode: answer
-Write permission: none
-```
+The expected probe responses are in
+[Confirm activation](../setup/install.md#confirm-activation).
 
 A FuseForge checkout outside `$HOME` is unsupported because the canonical
 workflow files then become unreadable.

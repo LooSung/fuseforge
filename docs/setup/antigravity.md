@@ -31,21 +31,7 @@ agy -p "Use FuseForge craft: FUSEFORGE_ACTIVATION_PROBE"
 agy -p "Use FuseForge consult: FUSEFORGE_CONSULT_PROBE"
 ```
 
-Expected output:
-
-```text
-FUSEFORGE_LOADED
-Assumptions
-Selection Gate
-```
-
-Consult probe output:
-
-```text
-FUSEFORGE_CONSULT_LOADED
-Mode: answer
-Write permission: none
-```
+Expected output: [install.md](install.md#confirm-activation).
 
 Both probes passed with `agy` 1.5.28 against a candidate checkout linked into
 `~/.gemini/config/skills/`:

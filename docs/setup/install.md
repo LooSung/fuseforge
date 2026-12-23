@@ -157,12 +157,19 @@ mkdir -p ~/.gemini/config/skills && ln -s ~/.fuseforge/skills ~/.gemini/config/s
 ## Confirm activation
 
 `doctor.sh` checks the pack and its links; it does not prove the skill loaded.
-Run the probe for each harness you installed and expect exactly three lines:
+Run both probes for each harness you installed. Each answers exactly three
+lines, Craft first:
 
 ```text
 FUSEFORGE_LOADED
 Assumptions
 Selection Gate
+```
+
+```text
+FUSEFORGE_CONSULT_LOADED
+Mode: answer
+Write permission: none
 ```
 
 See [`claude-code.md`](claude-code.md), [`codex.md`](codex.md), and

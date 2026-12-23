@@ -31,21 +31,7 @@ Activation probe:
 /fuseforge:consult FUSEFORGE_CONSULT_PROBE
 ```
 
-Expected output:
-
-```text
-FUSEFORGE_LOADED
-Assumptions
-Selection Gate
-```
-
-Consult probe output:
-
-```text
-FUSEFORGE_CONSULT_LOADED
-Mode: answer
-Write permission: none
-```
+Expected output: [install.md](install.md#confirm-activation).
 
 ## Plugin marketplace (experimental)
 

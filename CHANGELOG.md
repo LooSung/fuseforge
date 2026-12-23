@@ -6,6 +6,19 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+### Changed
+
+- The policy checks share one helper module, `scripts/ci/policy_checks.py`, and
+  match sentences regardless of line wrapping. The setup pages state install,
+  update, and probe output once, in `docs/setup/install.md`.
+
+### Removed
+
+- `docs/planning/`: finished checkpoints and slice plans. They stay in the
+  v0.20.1 tag, as do the older release notes.
+- `install.sh update` and `uninstall.sh` no longer remove the
+  `~/.agents/skills/fuseforge` link that versions before 0.14.0 could create.
+
 ## [0.20.1] - 2026-12-23
 
 ### Changed
