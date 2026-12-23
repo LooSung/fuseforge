@@ -39,6 +39,9 @@ selection gate on a repository with a NestJS backend after OOPforge v1.15.0.
 [`review-2026-11-25.md`](review-2026-11-25.md) records the first live
 full-stack review against a seeded branch and its pass criteria.
 
+[`review-2026-12-01.md`](review-2026-12-01.md) records a static check of the
+review comment format; no live pull request review ran.
+
 [`refactor-2026-11-25.md`](refactor-2026-11-25.md) records the first live
 full-stack refactor run to its approval stop.
 

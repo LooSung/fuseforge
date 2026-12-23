@@ -1,0 +1,230 @@
+# FuseForge changelog — 0.1.0 to 0.4.0
+
+Archived from the root changelog. Newest release first.
+
+## [0.4.0] - 2026-08-27
+
+### Added
+
+- `/fuseforge:consult` is no longer a Skeleton interface. It answers
+  coordination questions, compares coordinator choices, reviews shared-contract
+  alignment, or writes one explicitly requested planning document. It does not
+  implement product behavior, settle a silent stack or track, or impersonate
+  Compforge or OOPforge Consult.
+
+### Known limitations
+
+- Consult `review` and `document` modes were not exercised live. One comparison
+  on Codex CLI loaded the policy, started with `Mode: proposal`, and wrote
+  nothing.
+- Non-interactive `claude -p` still cannot read `~/.claude/skills/` without
+  `--add-dir`. A granted Claude Consult chose Proposal and wrote nothing, but
+  spoke before the Mode header.
+- A live `install.sh` round trip has been run on macOS only. Isolated
+  `install-smoke.sh` already runs on GitHub Actions `ubuntu-latest`.
+- Everything carried over from `0.3.1` still stands: one calendar slice, one
+  stack pair, one harness of connected evidence, and classification measured
+  for one phrasing.
+
+## [0.3.1] - 2026-08-27
+
+### Fixed
+
+- `doctor.sh` told a user to run `install.sh` whenever anything failed, including
+  when FuseForge was installed and only the specialist packs were missing. The
+  closing hint now names only the part that actually failed.
+- `install.sh` and `quickstart.sh` printed the same next steps twice during a
+  first install.
+
+## [0.3.0] - 2026-08-27
+
+### Added
+
+- `scripts/setup/install.sh` and `scripts/setup/uninstall.sh`. FuseForge was the
+  only one of the three packs with no installer; its install was a clone plus four
+  symlinks typed by hand. The installer takes the sibling packs' `update`,
+  `--force`, and `--dry-run` arguments and `INSTALL_CLAUDE`, `INSTALL_CODEX`, and
+  `INSTALL_CURSOR` overrides.
+- `scripts/setup/quickstart.sh`, a curl-able entry point that clones or updates
+  `~/.fuseforge` and installs it. It installs FuseForge only and prints the
+  specialist bootstrap command rather than running it.
+- An install and uninstall smoke check that runs in a throwaway `HOME`, covering
+  dry-run, idempotent rerun, foreign symlinks, real files at link paths, absent
+  harnesses, partial installs, and a directory that is not a FuseForge checkout.
+
+### Fixed
+
+- `doctor.sh` inspected only the specialist packs, so it could report a ready
+  environment while FuseForge itself was installed in no harness. It now reports
+  FuseForge's own installation and fails when it is absent or partial.
+- No setup script was executable in Git, which is why installing required a
+  `chmod +x` step.
+- `skills/SKILL.md` and `AGENTS.md` still said six approved implementation
+  slices after `0.2.1` shipped the seventh, and the README slice table omitted it.
+
+### Changed
+
+- `bootstrap.sh` now states that it installs the specialist packs and that
+  FuseForge itself is `install.sh`. In the sibling packs `bootstrap.sh` is the
+  self-install entry point, so the name transfers to the wrong action here.
+- `doctor.sh --specialists` checks the specialist packs only. `bootstrap.sh` uses
+  it, so installing the specialists no longer fails on a FuseForge install that
+  bootstrap was never asked to create.
+- Packaging checks require the installer, uninstaller, and quickstart to exist
+  and be executable, and require all three link-touching scripts to read one
+  shared link plan so a path cannot be known to only some of them.
+
+### Known limitations
+
+- Installation was exercised on macOS only. Windows is not supported by any of
+  the three packs.
+- Only Claude Code was probed live after installing. Codex CLI and Cursor Agent
+  links were confirmed by `doctor.sh`, which is weaker than an activation probe.
+- The quickstart update path was not exercised against a remote with local
+  commits present.
+- Everything carried over from `0.2.1` still stands: one slice, one stack pair,
+  one harness of connected evidence, and classification measured for one phrasing.
+
+## [0.2.1] - 2026-08-27
+
+### Fixed
+
+- A request that did not say whether its data must outlive the browser was
+  classified as frontend-only in most runs, which dropped the backend track
+  without asking and took a product decision from the user. An unresolved track
+  is now a selection-gate question. Measured on Claude Code, the gate asks in 8
+  of 8 runs against 3 of 8 before.
+- `skills/SKILL.md` required a parent-owned connected check for slice completion
+  and, two sentences later, called that policy a Skeleton interface. Shipped in
+  `0.2.0`.
+- Nothing stopped the coordinator from emitting `Assumptions` and `Selection
+  Gate` without having read the policy that defines them. An unreadable required
+  policy file now stops the turn.
+
+### Changed
+
+- Static checks now compare `SKILL.md`'s claims about other policy files against
+  the stability registry, which is the gap that let the `0.2.0` contradiction
+  ship with every check passing.
+- Policy assertions no longer depend on Markdown line wrapping, so rewrapping a
+  paragraph cannot fail a check that its meaning still satisfies.
+
+### Known limitations
+
+- The classification measurement covers one request phrasing on Claude Code.
+  Eight runs are a distribution, not a guarantee, and context, intent, and
+  topology classification were not measured this way.
+- One post-fix run omitted the "no product files have been created" sentence
+  while still writing nothing.
+- `skills/workflow/craft.md` is at 199 of its 200-line cap, so the next slice
+  needing Craft routing must move detail into a coordination policy file.
+
+## [0.2.0] - 2026-08-27
+
+### Added
+
+- Implement-stage delegation for calendar Slice 1. Specialists create source and
+  install dependencies inside their own work target; FuseForge runs no package
+  manager and writes no application source.
+- Parent-owned connected verification. The real frontend API client must be
+  proven against a running backend before a slice is reported complete, with
+  polled readiness, guaranteed teardown, and an evidence record in the product
+  workspace.
+- `docs/verification/calendar-slice-1-2026-08-27.md` recording the first
+  execution of the whole coordinator flow, including a passing connected check
+  and a Design result the barrier rejected and made retry.
+
+### Changed
+
+- A half-finished feature can no longer read as success. When one track
+  completes and the other fails, the checkpoint states that the feature does not
+  work end to end and offers retry of the failed track only.
+- `skills/coordination/connected-verification.md` moved from Skeleton to
+  implemented policy.
+- Support scope now distinguishes what has been exercised end to end from what
+  remains policy only.
+- The READMEs lead with what the coordinator has actually produced, with the
+  one-slice, one-stack-pair limit attached to it.
+
+### Fixed
+
+- `doctor.sh` reported a working environment as not ready when a harness you do
+  not use had no links. Readiness now requires both packs and at least one
+  harness that can load them, while a partly linked harness still fails.
+- `doctor.sh` reported Cursor Agent as missing the packs even when they were
+  loadable. Cursor reads `~/.claude/skills/`, `~/.codex/skills/`, and
+  `~/.agents/skills/`, so packs linked for Claude or Codex already reach it, and
+  doctor now names the directory that supplies them.
+
+### Known limitations
+
+- The whole flow has been executed once, for one slice, on one harness, with one
+  stack pair: React with Vite and Python FastAPI on Cursor Agent. Other stacks
+  and harnesses are supported by policy, not by evidence.
+- Required-track classification is still not stable across runs. No run has
+  invented a stack or created a file.
+- The connected check exercises the frontend transport client, not a browser, so
+  rendering is covered by specialist tests only.
+- FuseForge has no self-installer; install is a documented clone plus symlinks.
+
+## [0.1.1] - 2026-08-27
+
+### Added
+
+- `docs/setup/install.md` with the verified skill-directory install for Claude
+  Code, Codex CLI, and Cursor Agent.
+- `docs/verification/released-flow-acceptance-2026-08-27.md` recording
+  clean-checkout acceptance of `v0.1.0`, including live Codex activation.
+- Contribution, conduct, security, pull-request, and issue guidance under
+  `.github/`, including a template for reporting an overstated support claim.
+
+### Changed
+
+- Bootstrap and doctor now manage `~/.agents/skills/{compforge,oopforge}`
+  instead of `~/.cursor/plugins/local/`, which had no observed effect on skill
+  availability in Cursor Agent.
+- The Claude `craft` command adapter prefers the skill-directory path so a
+  non-interactive session is not stopped by a plugin-root approval prompt.
+- Setup, support-scope, verification, and README harness claims now describe the
+  install path that was actually verified.
+
+### Fixed
+
+- `cursor-agent --plugin-dir` was documented as a working install path but did
+  not load the FuseForge skill.
+- `claude --plugin-dir` needed an undocumented `--add-dir` grant when the
+  working directory differed from the checkout.
+- A checkout outside the home directory loaded the skill but could not read its
+  own workflow files.
+- `doctor.sh` reported a working environment as not ready.
+- The selection gate could stop with the bootstrap blocker when a specialist
+  pack's support-scope document was unreadable, even though the loaded
+  specialist skill already stated its supported stacks.
+
+### Known limitations
+
+- Required-track classification is not stable across runs; a request may be
+  classified as both tracks, frontend-only, or returned as a question. No run
+  invented a stack or created a file.
+- Calendar product source and connected frontend-to-backend evidence still have
+  not been authorized or created.
+
+## [0.1.0] - 2026-08-27
+
+### Added
+
+- Experimental full-stack selection, greenfield workspace, shared-contract,
+  specialist Design delegation, and stage-barrier coordinator policy.
+- Missing-only Compforge and OOPforge bootstrap with read-only diagnosis and
+  isolated smoke coverage.
+- English and Korean repository entry points with structured setup, reference,
+  planning, and verification documentation.
+- Repository packaging and Markdown-link lint with GitHub pull-request CI.
+- MIT licensing, release-readiness checks, and a manual release process.
+
+### Known limitations
+
+- Codex live activation remains unverified because the isolated checkpoint
+  environment returned HTTP 401; static packaging evidence passes.
+- Calendar product source and connected frontend-to-backend evidence have not
+  been authorized or created.

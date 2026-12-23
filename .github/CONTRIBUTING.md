@@ -53,23 +53,14 @@ only prints a plan.
 | Behavior evidence | `docs/verification/` |
 | Completed user-visible changes | `CHANGELOG.md` → `Unreleased` |
 
-Extend the smallest existing owner before adding a file. Root-level historical
-document paths under `docs/` are compatibility stubs; do not edit them.
+Extend the smallest existing owner before adding a file.
 
 ## Verify locally
 
-```bash
-bash scripts/ci/lint-skills.sh
-python3 scripts/ci/test-doc-links.py
-python3 scripts/ci/check-release-readiness.py
-python3 scripts/ci/check-selection-gate.py
-python3 scripts/ci/check-workspace-contract.py
-python3 scripts/ci/check-delegation-barrier.py
-bash scripts/ci/bootstrap-smoke.sh
-```
+Run every command under **Checks** in [`AGENTS.md`](../AGENTS.md#checks); CI runs
+the same list.
 
-When you change a setup script, also run `shellcheck` on it. When you change a
-load path, run the activation probe on the harnesses you can authenticate and
+When you change a load path, run the activation probe on the harnesses you can authenticate and
 say which ones you could not.
 
 ## Evidence rules

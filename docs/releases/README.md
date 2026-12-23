@@ -1,6 +1,7 @@
-# Release archives
+# FuseForge release history
 
-Current release history lives in the repository-root `CHANGELOG.md`. Move older
-release notes here only when that changelog becomes difficult to navigate.
+The root [`CHANGELOG.md`](../../CHANGELOG.md) keeps recent releases and
+unreleased work. Older history is archived here:
 
-This directory does not imply a published FuseForge release.
+- [`changelog-0.5-0.9.md`](changelog-0.5-0.9.md)
+- [`changelog-0.1-0.4.md`](changelog-0.1-0.4.md)

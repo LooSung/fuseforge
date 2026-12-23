@@ -20,25 +20,10 @@ they do not create commits, tags, pushes, or GitHub Releases.
    - `skills/stability.json`
 2. Move completed `CHANGELOG.md` entries from `Unreleased` to a dated version
    heading. Leave an empty `Unreleased` heading for the next release.
-3. Run the repository and coordinator checks:
+3. Run every command under **Checks** in [`AGENTS.md`](../../AGENTS.md#checks),
+   then the two that only a release needs:
 
    ```bash
-   bash scripts/ci/lint-skills.sh
-   python3 scripts/ci/test-doc-links.py
-   python3 scripts/ci/check-selection-gate.py
-   python3 scripts/ci/check-workspace-contract.py
-   python3 scripts/ci/check-delegation-barrier.py
-   python3 scripts/ci/check-implement-delegation.py
-   python3 scripts/ci/check-connected-verification.py
-   python3 scripts/ci/check-consult.py
-   python3 scripts/ci/check-jira.py
-   python3 scripts/ci/check-crucible.py
-   python3 scripts/ci/check-review.py
-   python3 scripts/ci/check-refactor.py
-   python3 scripts/ci/check-audit.py
-   python3 scripts/ci/check-route.py
-   bash scripts/ci/bootstrap-smoke.sh
-   bash scripts/ci/install-smoke.sh
    python3 scripts/ci/check-release-readiness.py --tag v0.20.0
    git diff --check
    ```
