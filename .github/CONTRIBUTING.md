@@ -49,7 +49,6 @@ only prints a plan.
 | Repository checks | `scripts/ci/` |
 | Install and harness usage | `docs/setup/` |
 | Support boundaries | `docs/reference/support-scope.md` |
-| Approved stages | `docs/planning/` |
 | Behavior evidence | `docs/verification/` |
 | Completed user-visible changes | `CHANGELOG.md` → `Unreleased` |
 
@@ -74,7 +73,7 @@ Keep evidence levels distinct and never merge them in a summary:
 
 An authentication failure is an environment result, not a packaging failure.
 Report observed failures separately from ideas for future work. Do not describe
-an unverified harness or a later slice as supported.
+an unverified harness as supported.
 
 ## Skill rules
 

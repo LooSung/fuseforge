@@ -1,11 +1,10 @@
 # Antigravity activation — 2026-12-11
 
 - Subject: FuseForge loaded by Antigravity through a skill link.
-- Candidate: the working tree on top of `333abdc` (the commit that removed
-  Cursor Agent support), with slice 19's Antigravity files.
+- Candidate: the working tree on top of `333abdc`, with slice 19's Antigravity files.
 - Environment: macOS, `agy` 1.5.28, non-interactive (`agy -p`,
   `--print-timeout 120s`), the maintainer's existing login, the default model.
-- Installed at the time: FuseForge v0.13.1, linked for Cursor Agent at
+- Installed at the time: FuseForge v0.13.1, linked at
   `~/.agents/skills/fuseforge`. No Forge pack was linked under
   `~/.gemini/config/skills/`.
 - The candidate was a copy of `skills/` with its skill name changed to

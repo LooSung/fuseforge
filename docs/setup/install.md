@@ -191,8 +191,7 @@ bash ~/.fuseforge/scripts/setup/uninstall.sh
 
 This removes only links that point at that checkout. It leaves links owned by
 another checkout, paths that are not symlinks, the specialist packs, and the pack
-source itself. It also removes `~/.agents/skills/fuseforge` when an earlier
-version linked it for Cursor Agent. To remove the source too:
+source itself. To remove the source too:
 
 ```bash
 rm -rf ~/.fuseforge

@@ -1,7 +1,7 @@
 # FuseForge support scope
 
 This document records tested experimental scope, not a hosted-service SLA or a
-claim that the complete calendar workflow is available.
+claim that every stack and harness works.
 
 ## Implemented coordinator scope
 
@@ -11,7 +11,7 @@ claim that the complete calendar workflow is available.
 - product-semantics shared contract `rev-1` and local continuity state;
 - Design-only specialist delegation, result validation, stale handling, and
   approval-gated `rev-2` policy;
-- Implement-stage delegation policy for calendar Slice 1, covering write roots,
+- Implement-stage delegation policy, covering write roots,
   dependency ownership, result validation, and partial-completion reporting;
 - parent-owned connected-verification policy, covering the real client and HTTP
   adapter boundary, backend lifecycle, evidence record, and the rule that a
@@ -41,24 +41,24 @@ claim that the complete calendar workflow is available.
   request, ask once, and run one agent per part at the same time. Work of about
   ten files or fewer goes in order in one session.
 
-Jira and Crucible were added in slices 11 and 12. Jira passed a live Claude
+Jira passed a live Claude
 Code run on a pasted parent, plus a stop when its workflow was unreadable.
 Crucible passed a live Claude Code run to its first stop, the selection gate. Evidence:
 [jira and crucible](../verification/jira-crucible-2026-11-19.md).
 No Crucible run has reached Design, Refactor, or Test yet, and Codex and
 Antigravity are covered by static checks only.
 
-Review was added in slice 13 and passed one live Claude Code run on a seeded
-branch: [review](../verification/review-2026-11-25.md). Refactor was added in
-slice 14 and passed one live Claude Code run to its approval stop:
+Review passed one live Claude Code run on a seeded
+branch: [review](../verification/review-2026-11-25.md). Refactor
+passed one live Claude Code run to its approval stop:
 [refactor](../verification/refactor-2026-11-25.md); no run has edited code
 after approval yet. Codex and Antigravity are covered by static checks only.
 
-Route and `test` were added in slice 15. In 13 of 13 live Claude Code runs the
+In 13 of 13 live Claude Code runs the
 request took the expected route: [route](../verification/route-2026-12-11.md).
 Those runs ended at the specialist's first stop.
 
-Side by side was added in slice 17. On one scratch project, live Claude Code
+Side by side: on one scratch project, live Claude Code
 runs started one agent per part for a feature on both sides, and none for small
 jobs or a small review: [side by side](../verification/side-by-side-2026-12-11.md).
 It costs more than one session, and finished clearly sooner only on the largest
@@ -66,15 +66,15 @@ request.
 `test`, Gradle and Maven projects, Orca, both tracks of Design, Implement, or
 `refactor` at the same time, Codex CLI, and Antigravity are not exercised.
 
-Audit was added in slice 18 and passed one live Claude Code run on a scratch
+Audit passed one live Claude Code run on a scratch
 repository with planted defects: [audit](../verification/audit-2026-12-11.md).
 The branch question, a repository without Git, and several repositories in one
 workspace are not exercised, and Codex and Antigravity are covered by static
 checks only.
 
 Implement delegation and connected verification have been exercised once, end to
-end, on Cursor Agent with Compforge 1.3.1 and OOPforge 1.4.2, while Cursor Agent
-was still supported: calendar Slice 1 was built by delegated specialists and the
+end, with Compforge 1.3.1 and OOPforge 1.4.2 on a harness FuseForge no longer
+supports: calendar Slice 1 was built by delegated specialists and the
 real frontend client was proven against a running backend. See
 [calendar Slice 1](../verification/calendar-slice-1-2026-08-27.md).
 
@@ -82,7 +82,7 @@ Consult is experimental advisory policy. Live probe evidence is in
 [consult](../verification/consult-2026-08-27.md).
 
 That is one slice of one product with one stack pair. It is evidence that the
-flow works, not a guarantee for other stacks, harnesses, or later slices.
+flow works, not a guarantee for other stacks or harnesses.
 
 ## Classification stability
 
@@ -179,9 +179,6 @@ Antigravity evidence is in
 and nothing past them. The Antigravity link was added after the 2026-08-27
 installer run above and is covered by the install smoke and that record.
 
-Cursor Agent was supported through v0.13.1. Records under `docs/verification/`
-that name it describe those versions.
-
 ## Specialist and stack scope
 
 FuseForge offers only capabilities observed in compatible loaded specialist
@@ -199,7 +196,6 @@ capabilities.
 
 ## Not currently implemented
 
-- calendar slices 2 through 6;
 - the one-side hand-over and `test` in Codex CLI and Antigravity;
 - attaching two existing repositories as a coordinator flow; one field run
   decided the contract location and per-track approval ad hoc;
@@ -212,6 +208,4 @@ capabilities.
 
 See
 [released-flow acceptance](../verification/released-flow-acceptance-2026-08-27.md)
-for the current evidence boundary and
-[coordinator Test evidence](../verification/coordinator-test-2026-08-27.md)
-for the approved checkpoint it re-verified.
+for the evidence behind the install paths.

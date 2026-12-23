@@ -30,7 +30,7 @@ instead, it also reached folder loads:
 `scripts/ci/install-smoke.sh` runs it in a temporary home with local clones and
 no network:
 
-- all three packs are linked for Claude Code, Codex CLI, and Cursor Agent;
+- all three packs are linked for Claude Code and Codex CLI;
 - a second run changes nothing;
 - `FUSEFORGE_SPECIALISTS=0` installs FuseForge alone;
 - a blocked bootstrap keeps FuseForge, names the blocked item, and exits

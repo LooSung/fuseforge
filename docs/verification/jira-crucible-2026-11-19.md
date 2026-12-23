@@ -19,5 +19,5 @@
 
 - Crucible was not run past the selection gate: no plan, delegation, connected
   check, refactor, or test.
-- Codex CLI and Cursor Agent: static checks only.
+- Codex CLI: static checks only.
 - Real Jira writes, card mode, and a plugin-only install were not run live.

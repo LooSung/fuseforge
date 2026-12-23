@@ -157,7 +157,7 @@ feature: *a user creates a schedule and sees it on the month view after it is
 saved.* Evidence: [calendar Slice 1](docs/verification/calendar-slice-1-2026-08-27.md).
 
 That is **one slice, one stack pair, one harness**. It shows that the flow works;
-it does not promise other stacks, harnesses, or later slices. Read the
+it does not promise other stacks or harnesses. Read the
 [support scope](docs/reference/support-scope.md) before relying on anything.
 
 Out of scope for now: an agent runtime or daemon of its own, and merging or
@@ -171,8 +171,6 @@ pushing without you.
 - [Support scope](docs/reference/support-scope.md) ·
   [Verification evidence](docs/verification/README.md) ·
   [All docs](docs/README.md)
-- How it was built: [approved checkpoints](docs/planning/checkpoints/README.md) ·
-  [implementation slices](docs/planning/implementation/README.md)
 - [Changelog](CHANGELOG.md) · [Release process](docs/reference/release-process.md) ·
   [Contributing](.github/CONTRIBUTING.md) · [Agent notes for maintainers](AGENTS.md)
 

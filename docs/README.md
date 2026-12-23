@@ -5,10 +5,8 @@ canonical policy remains under [`../skills/`](../skills/).
 
 ## Directory roles
 
-- [`planning/`](planning/README.md) — approved checkpoints and implementation slices
 - [`project/`](project/positioning.md) — project positioning and ownership
 - [`reference/`](reference/support-scope.md) — stable concepts and support boundaries
-- [`releases/`](releases/README.md) — archived historical release notes
 - [`setup/`](setup/bootstrap.md) — harness and specialist setup
 - [`verification/`](verification/README.md) — packaging and behavior evidence
 
@@ -34,24 +32,10 @@ canonical policy remains under [`../skills/`](../skills/).
 
 - [Positioning](project/positioning.md)
 
-## Approved checkpoints
-
-- [Discovery](planning/checkpoints/discovery.md)
-- [Design](planning/checkpoints/design.md)
-- [Delivery Plan](planning/checkpoints/delivery-plan.md)
-- [Skeleton](planning/checkpoints/skeleton.md)
-
-## Implementation
-
-Every slice plan and evidence record is indexed in
-[planning/implementation/README.md](planning/implementation/README.md). Slices 1
-through 20 are implemented.
-
 ## Verification
 
 - [Verification index](verification/README.md)
 - [Released-flow acceptance](verification/released-flow-acceptance-2026-08-27.md)
-- [Approved coordinator Test evidence](verification/coordinator-test-2026-08-27.md)
 - [Calendar Slice 1 connected proof](verification/calendar-slice-1-2026-08-27.md)
 - [Track classification](verification/track-classification-2026-08-27.md)
 - [Self-install](verification/self-install-2026-08-27.md)

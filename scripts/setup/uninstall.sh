@@ -47,13 +47,6 @@ $(fuseforge_link_plan "$harness")
 EOF
 done
 
-while IFS='|' read -r destination source; do
-  [ -n "$destination" ] || continue
-  rm_link "$destination" "$PACK_DIR/$source"
-done <<EOF
-$(fuseforge_legacy_links)
-EOF
-
 printf '\n'
 if [ "$REMOVED" -eq 0 ]; then
   yellow "No FuseForge links from this checkout were found."

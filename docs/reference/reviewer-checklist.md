@@ -30,6 +30,6 @@ frontend or backend architecture.
 
 - [ ] Static, isolated, and live evidence are distinguished.
 - [ ] Authentication failures are not reported as packaging failures.
-- [ ] Unverified harnesses and future slices are not described as supported.
+- [ ] Unverified harnesses are not described as supported.
 - [ ] Connected verification is claimed only after a real frontend client calls
       a running backend.

@@ -1,6 +1,6 @@
 # FuseForge Specialist Pack Bootstrap
 
-Status: **Experimental — implementation slice 2**.
+Status: **Experimental**.
 
 This setup path inspects and, only with explicit approval, installs missing
 Compforge and DomainForge packs and harness links.

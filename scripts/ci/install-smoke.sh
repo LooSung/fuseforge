@@ -259,20 +259,6 @@ else
   fail "update left $actual_count symlinks"
 fi
 
-# 11b. update removes the link an earlier FuseForge made for Cursor Agent, and
-# keeps a neighbor that is not its own.
-reset_home
-mkdir -p "$FAKE_HOME/.agents/skills"
-ln -s "$PACK_DIR/skills" "$FAKE_HOME/.agents/skills/fuseforge"
-ln -s "$WORK/other" "$FAKE_HOME/.agents/skills/other-pack"
-env HOME="$FAKE_HOME" bash "$PACK_DIR/scripts/setup/install.sh" update >"$WORK/out" 2>&1
-if [ ! -e "$FAKE_HOME/.agents/skills/fuseforge" ] && [ ! -L "$FAKE_HOME/.agents/skills/fuseforge" ] &&
-  [ -L "$FAKE_HOME/.agents/skills/other-pack" ]; then
-  pass "update removes the earlier Cursor link and nothing beside it"
-else
-  fail "update did not clean up the earlier Cursor link"
-fi
-
 # 12. With the specialists satisfied, doctor must pass. This pins the baseline the
 # next two assertions depend on; without it they could pass for the wrong reason.
 reset_home

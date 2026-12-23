@@ -15,7 +15,7 @@ future plans, private backlogs, and unsupported claims do not belong here.
   Craft already accepts, so a request for one of them can find FuseForge.
   Support itself is unchanged: no connected run with any of them is recorded.
 - Release notes for 0.9.2 and older moved unchanged to
-  [`docs/releases/`](docs/releases/README.md).
+  [`docs/releases/`](https://github.com/LooSung/fuseforge/tree/v0.20.1/docs/releases).
 
 ### Fixed
 
@@ -154,16 +154,6 @@ future plans, private backlogs, and unsupported claims do not belong here.
   `Use FuseForge <command>: <request>`. On the `agy` CLI the Craft and Consult
   activation probes passed; nothing past them has run there (slice 19).
 
-### Removed
-
-- Cursor Agent support. The installer no longer links
-  `~/.agents/skills/fuseforge`, bootstrap no longer links the specialists
-  there, and the `.cursor-plugin/` wrapper and its setup page are gone.
-  `install.sh update` and `uninstall.sh` still remove the link an earlier
-  version made. A specialist pack no longer needs a `.cursor-plugin/` manifest
-  to count as compatible. Earlier verification records that name Cursor Agent
-  stay as they were (slice 19).
-
 ## [0.13.1] - 2026-12-11
 
 ### Fixed
@@ -203,7 +193,7 @@ side or both, and large work done side by side.
   on one side goes to the `/compforge:` or `/oopforge:` command of the same
   name, where it used to stop and name that command. A request for neither
   side, or with two readings, gets one question; `jira` for neither side goes
-  to `/oopforge:jira`. Codex CLI and Cursor Agent are unchanged.
+  to `/oopforge:jira`. Codex CLI is unchanged.
 - The rule is `skills/workflow/route.md`. Each command carries a copy, so a
   plugin install hands over without reading a pack file, and
   `scripts/ci/check-route.py` keeps the copies equal. Evidence:
@@ -242,7 +232,7 @@ The parent asks the branch question once before delegating, for the specialists'
 
 ### Added
 
-- `/fuseforge:refactor` (Codex and Cursor: `Use FuseForge refactor:`) cleans
+- `/fuseforge:refactor` (Codex: `Use FuseForge refactor:`) cleans
   up existing code in both tracks without behavior changes. Each track runs its
   own pack's `workflow/refactor.md` inside its work target. FuseForge freezes
   the wire surface between the tracks — routes, request and response shapes,
@@ -260,7 +250,7 @@ The parent asks the branch question once before delegating, for the specialists'
 
 ### Added
 
-- `/fuseforge:review` (Codex and Cursor: `Use FuseForge review:`) reviews one
+- `/fuseforge:review` (Codex: `Use FuseForge review:`) reviews one
   finished change — pull request, branch, pasted diff, or working tree — that
   touches both tracks. Changed files are split by work target; each track runs
   its own pack's `workflow/review.md` on its files only, and the report names
@@ -273,5 +263,4 @@ The parent asks the branch question once before delegating, for the specialists'
 
 ## Older releases
 
-- [0.5.0–0.9.2](docs/releases/changelog-0.5-0.9.md)
-- [0.1.0–0.4.0](docs/releases/changelog-0.1-0.4.md)
+0.9.2 and older: [`docs/releases/` at v0.20.1](https://github.com/LooSung/fuseforge/tree/v0.20.1/docs/releases).

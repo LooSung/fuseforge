@@ -6,8 +6,8 @@ have experimental behavior and which remain Skeleton-only.
 ## Experimental
 
 Experimental entries are implemented and checked, but may change while the
-coordinator contract is validated. User-visible changes require an updated
-slice artifact and evidence.
+coordinator contract is validated. User-visible changes require updated
+evidence.
 
 ## Skeleton
 

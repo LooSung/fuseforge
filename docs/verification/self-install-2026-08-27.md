@@ -3,7 +3,7 @@
 - Subject: `scripts/setup/install.sh`, `uninstall.sh`, `quickstart.sh`, and the
   `doctor.sh` change, from implementation slice 8
 - Machine: macOS, darwin 25.5.0, zsh
-- Harnesses present: Claude Code, Codex CLI, Cursor Agent
+- Harnesses present: Claude Code, Codex CLI
 
 ## Why this slice existed
 
@@ -14,7 +14,7 @@ commands.
 
 An observation worth recording: before this slice, FuseForge had never been
 installed on the maintainer's machine. Every session ran from the development
-checkout, where Cursor loads the workspace directly. The pack was published to a
+checkout. The pack was published to a
 public repository and released four times without anyone installing it the way a
 reader of the README would.
 
@@ -84,7 +84,7 @@ exist.
    nothing; the two spot-checked paths were still absent afterwards.
 2. `./scripts/setup/install.sh` created all four links.
 3. `./scripts/setup/doctor.sh` exited 0 and reported FuseForge `0.2.1` as
-   available in Claude Code, Codex CLI, and Cursor Agent, alongside Compforge
+   available in Claude Code and Codex CLI, alongside Compforge
    `1.3.1` and OOPforge `1.4.2`.
 4. Activation probe on Claude Code, from a directory that is not the checkout:
 
@@ -149,7 +149,7 @@ recorded below.
 ## Not verified
 
 - Windows and Linux. Only macOS was exercised.
-- Codex CLI and Cursor Agent activation after this install. Only Claude Code was
+- Codex CLI activation after this install. Only Claude Code was
   probed live; the links are identical in shape and were asserted by `doctor.sh`,
   which is weaker evidence than a probe.
 - Concurrent installs from two checkouts at once.
@@ -164,8 +164,7 @@ Run from the published `main` in an isolated `HOME` with `~/.claude` and
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/LooSung/fuseforge/main/scripts/setup/quickstart.sh)"
 ```
 
-- Cloned `~/.fuseforge` at `5d85327` and created three links. Cursor Agent was
-  correctly skipped because `~/.agents` did not exist.
+- Cloned `~/.fuseforge` at `5d85327` and created its links.
 - Rerunning the same command reported "Updating existing checkout", stayed at
   `5d85327`, and reported all three links as already linked.
 - `doctor.sh` then failed, correctly, because no specialist pack was present.

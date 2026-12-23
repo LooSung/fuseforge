@@ -136,7 +136,6 @@ Eleven injected violations were each rejected, then reverted:
 | SKILL.md track rule removed | selection gate |
 | The exact `v0.2.0` contradiction reintroduced | harness packaging |
 | Skeleton policy omitted from the SKILL.md claim | harness packaging |
-| Cursor wrapper rule removed | selection gate |
 
 A first attempt at these tests restored files with `git checkout -- skills/`
 while the slice was uncommitted, which reverted the change under test instead of

@@ -27,7 +27,6 @@ FuseForge has coordinated: one slice, one stack pair, one harness.
 | `.claude-plugin/`, `.codex-plugin/` | Harness packaging only; `.claude-plugin/marketplace.json` is the `forge` catalog of all three packs, kept identical across the three repositories except for which entry is `./` |
 | `scripts/setup/` | `quickstart.sh` installs all three packs and `update-all.sh` updates them; `install.sh` installs FuseForge and `bootstrap.sh` the **specialists**, unlike the sibling packs; `doctor.sh` checks FuseForge and both specialists, `uninstall.sh` removes only FuseForge's links |
 | `scripts/ci/` | Packaging, policy, and smoke checks |
-| `docs/planning/` | Approved checkpoints and every slice's plan and evidence |
 | `docs/verification/` | Packaging and behavior evidence |
 | `evals/` | `claude plugin eval` suites |
 
@@ -85,15 +84,11 @@ bash scripts/ci/install-smoke.sh
 ## Rules for changing the pack
 
 - A new capability goes through Discovery → Design → Delivery Plan → Skeleton →
-  Implement → Test, with human approval between stages. Read the four approved
-  checkpoints in `docs/planning/checkpoints/` before implementing behavior, and
-  implement exactly one approved vertical slice at a time. Read a slice's plan before working on it
-  and its evidence before reviewing it; `docs/planning/implementation/README.md`
-  indexes every slice. Stage completion criteria live in
-  `docs/planning/checkpoints/README.md`.
+  Implement → Test, with human approval between stages, one vertical slice at a
+  time. A focused fix does not need the full flow.
 - Read `docs/reference/support-scope.md` before describing support and
   `docs/verification/README.md` before changing evidence claims. Do not describe
-  later slices or unverified harnesses as implemented or supported.
+  unverified harnesses as supported.
 - Separate observed facts, hypotheses, decisions, and open questions.
 - Keep one source of truth for cross-stack semantics. Treat monorepo and
   polyrepo as distinct contexts; never assume atomic commits across repositories.

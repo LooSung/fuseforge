@@ -153,7 +153,7 @@ FuseForge가 일을 어떻게 나눌지 보여 주고 한 번만 묻는다. 그�
 [calendar Slice 1](docs/verification/calendar-slice-1-2026-08-27.md).
 
 이것은 **슬라이스 하나, 스택 조합 하나, 하니스 하나**다. 흐름이 작동한다는
-증거이지, 다른 스택·하니스·이후 슬라이스를 약속하지 않는다. 무엇이든 의존하기
+증거이지, 다른 스택·하니스를 약속하지 않는다. 무엇이든 의존하기
 전에 [지원 범위](docs/reference/support-scope.md)를 읽는다.
 
 현재 범위 밖: 자체 에이전트 런타임이나 데몬, 그리고 묻지 않고 하는 머지와 push.
@@ -166,8 +166,6 @@ FuseForge가 일을 어떻게 나눌지 보여 주고 한 번만 묻는다. 그�
 - [지원 범위](docs/reference/support-scope.md) ·
   [검증 기록](docs/verification/README.md) ·
   [한국어 방법론 가이드](docs/reference/methodology.ko.md) · [전체 문서](docs/README.md)
-- 만들어진 과정: [승인된 체크포인트](docs/planning/checkpoints/README.md) ·
-  [구현 슬라이스](docs/planning/implementation/README.md)
 - [변경 이력](CHANGELOG.md) · [릴리스 절차](docs/reference/release-process.md) ·
   [기여 가이드](.github/CONTRIBUTING.md) · [메인테이너용 에이전트 노트](AGENTS.md)
 

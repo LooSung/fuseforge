@@ -60,4 +60,4 @@ second always split and started them every time.
 - Not run: `test`; more than three agents; a part sent to Orca; a Gradle or
   Maven project; an agent that returns a question or a changed API; both tracks
   of Design, Implement, `refactor`, or one `review` at the same time.
-- Codex CLI and Cursor Agent were not exercised.
+- Codex CLI was not exercised.

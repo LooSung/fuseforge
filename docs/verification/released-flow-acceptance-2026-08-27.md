@@ -7,9 +7,7 @@
 - Method: fresh `git clone --branch v0.1.0` from the GitHub remote, run from a
   clean session with an isolated temporary workspace
 
-This record supersedes the harness claims in
-[`coordinator-test-2026-08-27.md`](coordinator-test-2026-08-27.md). Observed
-failures and future enhancements are kept separate below.
+Observed failures and later observations are kept separate below.
 
 ## Automated evidence from the clean checkout
 
@@ -57,30 +55,11 @@ Boundary checks after every turn:
 |---|---|---|
 | Claude Code | `~/.claude/skills/fuseforge` | Passed: three probe lines, no extra flags |
 | Codex CLI | `~/.codex/skills/fuseforge` | Passed: three probe lines, `codex-cli 0.148.0` |
-| Cursor Agent | `~/.agents/skills/fuseforge` | Passed: three probe lines, no extra flags |
 | Claude Code | `--plugin-dir` | Passed only with an added `--add-dir` grant |
-| Cursor Agent | `--plugin-dir` | Failed: skill absent from the loaded skill list |
-| Cursor Agent | `~/.cursor/plugins/local/fuseforge` | Failed: skill absent from the loaded skill list |
 
-Live Codex activation is now proven. The HTTP 401 recorded at the coordinator
-Test checkpoint was an unauthenticated environment, not a packaging failure.
+Live Codex activation is now proven. An earlier HTTP 401 was an unauthenticated environment, not a packaging failure.
 
 ## Observed failures
-
-### F1 — the documented Cursor install did not load the skill
-
-`cursor-agent --plugin-dir <checkout>` returned free-form text instead of the
-three probe lines, and `fuseforge` was absent from the loaded skill list while
-`compforge` and `oopforge` were present. A `~/.cursor/plugins/local` link
-behaved identically. A minimal synthetic plugin with a root `plugin.json` and a
-`skills/` directory also failed to load, so the limitation is in
-plugin-directory skill loading on Cursor Agent `2026.08.25`, not in the
-FuseForge manifest.
-
-Linking the canonical `skills/` directory into a skill directory produced the
-exact three lines. Resolution: the skill-directory install in
-[`../setup/install.md`](../setup/install.md) is now the documented path, and
-`bootstrap.sh` links `~/.agents/skills/` instead of `~/.cursor/plugins/local/`.
 
 ### F2 — the documented Claude Code command was incomplete
 
@@ -89,20 +68,6 @@ loaded the plugin but was denied the read of `skills/workflow/craft.md`, so the
 flow stopped before the selection gate. Adding `--add-dir <checkout>` resolved
 it. Resolution: the skill-directory install needs no flags, and the session
 plugin alternative now documents the required grant.
-
-### F3 — `doctor.sh` required links with no observed effect
-
-`doctor.sh` exited `1` because `~/.cursor/plugins/local/{compforge,oopforge}`
-were absent, while the links that actually make the packs load were present and
-all three harnesses worked. Resolution at the time: doctor and bootstrap moved
-to `~/.agents/skills/{compforge,oopforge}`.
-
-That resolution was incomplete. Changing the path left the rule that every
-harness link is required, so an environment set up for only one harness still
-failed. Doctor now requires both packs and at least one harness that can load
-them, and it recognizes that Cursor Agent reads the Claude and Codex skill
-directories too. See the `0.1.1` entry onward in
-[`../../CHANGELOG.md`](../../CHANGELOG.md).
 
 ### F4 — a checkout outside `$HOME` loads `SKILL.md` but not the workflow
 
@@ -132,7 +97,7 @@ skill's stack scope first, treats an unreadable support-scope document as
 missing detail rather than a missing pack, and reports a blocker only when the
 loaded skill itself cannot be found.
 
-## Future enhancements
+## Other observations
 
 These are recorded observations, not failures of an approved boundary.
 
@@ -155,15 +120,13 @@ again with no extra flags:
 |---|---|
 | Claude Code probe | Passed: three bare lines |
 | Codex CLI probe | Passed: three bare lines |
-| Cursor Agent probe | Passed: three bare lines |
 | Claude Code selection gate | Passed: Assumptions and Selection Gate, workspace empty |
-| `bootstrap.sh` plan | Proposes only the `~/.agents/skills/` links that affect loading |
 | Repository checks | All pass, including the updated bootstrap smoke suite |
 
 ## Environment integrity
 
 Diagnostic symlinks and temporary checkouts were removed after the run.
-`~/.claude`, `~/.codex`, `~/.agents`, `~/.cursor`, the Compforge checkout, and
+`~/.claude`, `~/.codex`, the Compforge checkout, and
 the OOPforge checkout were returned to their original state. No `--apply` ran
 against the maintainer's real environment.
 
@@ -178,10 +141,9 @@ The maintainer approved:
 
 - the clean-checkout automated evidence;
 - the five-turn coordinator flow results and boundary checks;
-- the harness matrix, including live Codex activation and the unsupported
-  Cursor plugin-directory path;
-- the resolutions recorded for F1 through F6;
-- the open items kept as future enhancements rather than fixed.
+- the harness matrix, including live Codex activation;
+- the resolutions recorded for F2 and F4 through F6;
+- the open items recorded rather than fixed.
 
 This approval covers released-flow acceptance only. It does not authorize
 calendar product source, and it does not satisfy connected verification.

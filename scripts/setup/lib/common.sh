@@ -33,12 +33,6 @@ fuseforge_link_plan() {
   esac
 }
 
-# Links an earlier FuseForge made for a harness it no longer installs into.
-# Only uninstall.sh reads this, so an update still removes them.
-fuseforge_legacy_links() {
-  printf '%s\n' "$HOME/.agents/skills/fuseforge|skills"
-}
-
 fuseforge_harness_dir() {
   local harness="$1"
   case "$harness" in

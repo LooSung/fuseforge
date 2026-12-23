@@ -24,10 +24,7 @@ it has no agent runtime of its own.
 
 ## Current evidence
 
-The experimental coordinator implements four approved slices covering
-selection, specialist bootstrap, greenfield workspace setup, and Design
-integration policy. See [support scope](../reference/support-scope.md) and
-[coordinator Test evidence](../verification/coordinator-test-2026-08-27.md).
-
-Calendar application source and connected client-to-backend evidence have not
-been created.
+The coordinator is experimental. One full flow has produced a feature whose
+frontend client passed against a running backend. See
+[support scope](../reference/support-scope.md) and
+[calendar Slice 1](../verification/calendar-slice-1-2026-08-27.md).

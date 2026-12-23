@@ -179,4 +179,3 @@ Crucible은 아직 선택 게이트 이후 단계를 실제로 실행해 본 적
 - [지원 범위](support-scope.md)
 - [경로 규약](path-convention.md)
 - [검토 체크리스트](reviewer-checklist.md)
-- [Test 증거](../verification/coordinator-test-2026-08-27.md)

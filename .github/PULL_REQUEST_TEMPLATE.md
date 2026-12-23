@@ -18,8 +18,6 @@ One sentence.
 - [ ] No calendar application source is added
 - [ ] No specialist frontend or backend methodology is duplicated
 - [ ] No dependency, external service, or agent runtime is introduced
-- [ ] Approved stage records under `docs/planning/` are unchanged, or the
-      change is a maintainer-approved correction
 
 ## FuseForge checklist
 
@@ -38,14 +36,7 @@ One sentence.
 
 State which level each result belongs to and do not merge them.
 
-- [ ] `bash scripts/ci/lint-skills.sh`
-- [ ] `python3 scripts/ci/test-doc-links.py`
-- [ ] `python3 scripts/ci/check-release-readiness.py`
-- [ ] `python3 scripts/ci/check-selection-gate.py`
-- [ ] `python3 scripts/ci/check-workspace-contract.py`
-- [ ] `python3 scripts/ci/check-delegation-barrier.py`
-- [ ] `bash scripts/ci/bootstrap-smoke.sh`
-- [ ] `shellcheck`, if a shell script changed
+- [ ] Every command under **Checks** in `AGENTS.md`
 - [ ] Live activation probe, if a load path changed
 
 Harnesses exercised live:

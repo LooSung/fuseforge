@@ -51,18 +51,3 @@ Both probes passed with `agy` 1.5.28 against a candidate checkout linked into
 `~/.gemini/config/skills/`:
 [antigravity verification](../verification/antigravity-2026-12-11.md). Nothing
 past the probes has run on Antigravity.
-
-## An earlier Cursor link
-
-Antigravity also reads `~/.agents/skills/`, where FuseForge up to v0.13.1 put
-its Cursor Agent links. `install.sh update` and `uninstall.sh` remove
-FuseForge's own link there. The two specialist links that an earlier
-`bootstrap.sh` made are left alone, because bootstrap never deletes. They point at
-the same checkouts as the new links; to remove them:
-
-```bash
-rm ~/.agents/skills/compforge ~/.agents/skills/domainforge
-```
-
-[`bootstrap.md`](bootstrap.md) adds missing specialist packs (the quickstart runs
-it); it does not install FuseForge itself.

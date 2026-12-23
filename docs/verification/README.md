@@ -4,12 +4,8 @@ Verification records packaging and coordinator behavior evidence. Product
 connected evidence lives in the product workspace; this directory records the
 coordinator's own account of it.
 
-The approved coordinator Test baseline is
-[`coordinator-test-2026-08-27.md`](coordinator-test-2026-08-27.md).
-
 [`released-flow-acceptance-2026-08-27.md`](released-flow-acceptance-2026-08-27.md)
-re-verifies that baseline against the published `v0.1.0` and supersedes its
-harness claims. Read it before describing install or harness support.
+checks the flow and the install paths against the published `v0.1.0`. Read it before describing install or harness support.
 
 [`calendar-slice-1-2026-08-27.md`](calendar-slice-1-2026-08-27.md) records the
 first execution of the full coordinator flow, including a passing
@@ -70,8 +66,7 @@ FuseForge install setting up all three packs. Read it with the record above.
 
 [`consult-2026-08-27.md`](consult-2026-08-27.md) records Consult moving from
 Skeleton to experimental advisory behavior, including the live probe and the
-Codex and Cursor Craft activation probes that slice 8 did not run after
-installing.
+Codex Craft activation probe.
 
 [`field-gaps-2026-11-18.md`](field-gaps-2026-11-18.md) records the policy
 changes made after a run against two existing repositories behind an
@@ -89,7 +84,7 @@ support.
 
 A coordinator Test record states:
 
-- the date and approved implementation slices;
+- the date and the behavior under test;
 - static and isolated checks;
 - live activation results per harness;
 - skipped or blocked checks and their impact;
@@ -102,10 +97,11 @@ Evidence levels must remain distinct:
 - authenticated live harness activation;
 - connected frontend-client-to-backend behavior.
 
-Released-flow acceptance has live Claude, Codex, and Cursor activation through
+Released-flow acceptance has live Claude and Codex activation through
 the skill-directory install, and no connected calendar evidence.
 
 The calendar Slice 1 record has connected evidence: the real frontend client
-called a running backend on Cursor Agent with Compforge 1.3.1 and OOPforge 1.4.2.
+called a running backend with Compforge 1.3.1 and OOPforge 1.4.2, on a
+harness no longer supported.
 It covers one slice of one product and does not generalize to other stacks,
-harnesses, or later calendar slices.
+or harnesses.

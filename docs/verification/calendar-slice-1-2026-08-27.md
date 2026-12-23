@@ -2,7 +2,7 @@
 
 - Date: 2026-08-27
 - Status: Recorded; awaiting maintainer approval
-- Harness: Cursor Agent
+- Harness: one FuseForge no longer supports
 - Packs: Compforge 1.3.1, OOPforge 1.4.2
 - Coordinator slices exercised: 1 through 6
 

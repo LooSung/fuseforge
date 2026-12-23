@@ -20,7 +20,7 @@ delegation prompt.
 - No live FuseForge delegation ran with this text. Whether the parent asks at
   the approval stop, and whether a delegated specialist then keeps silent, is
   unobserved.
-- Codex CLI and Cursor Agent.
+- Codex CLI.
 
 `docs/setup/harness-guardrails.md` is documentation only; FuseForge ships no
 hooks, permission rules, or agent definitions.
