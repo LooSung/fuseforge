@@ -6,6 +6,8 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.20.2] - 2026-12-23
+
 ### Changed
 
 - The policy checks share one helper module, `scripts/ci/policy_checks.py`, and

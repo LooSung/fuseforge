@@ -1,6 +1,6 @@
 {
   "name": "fuseforge",
-  "version": "0.20.1",
+  "version": "0.20.2",
   "description": "Start here: sends each request to Compforge, DomainForge, or both (experimental).",
   "author": {
     "name": "Mr.Louis",
