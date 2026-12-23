@@ -3,25 +3,7 @@
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
-
-ROOT = Path(__file__).resolve().parents[2]
-
-
-def require(path: str, *markers: str) -> None:
-    text = (ROOT / path).read_text(encoding="utf-8")
-    missing = [marker for marker in markers if marker not in text]
-    if missing:
-        raise AssertionError(f"{path} missing: {', '.join(missing)}")
-
-
-def forbid(path: str, *markers: str) -> None:
-    text = (ROOT / path).read_text(encoding="utf-8")
-    present = [marker for marker in markers if marker in text]
-    if present:
-        raise AssertionError(f"{path} must not claim: {', '.join(present)}")
+from policy_checks import ROOT, forbid, require, require_implemented
 
 
 def check_delegation() -> None:
@@ -89,16 +71,8 @@ def check_entry_points() -> None:
     )
 
 
-def check_registry() -> None:
-    """Implement policy lives in registered, implemented policy files."""
-    registry = json.loads((ROOT / "skills/stability.json").read_text(encoding="utf-8"))
-    for relative in ("coordination/delegation.md", "coordination/stage-barrier.md"):
-        if relative not in registry["implemented"]:
-            raise AssertionError(f"{relative} is not marked implemented")
-
-
 def check_feature_neutral_policy() -> None:
-    """Coordinator policy names no one product; the first proof lives in docs."""
+    """Coordinator policy names no one product."""
     for relative in (
         "skills/SKILL.md",
         "skills/workflow/craft.md",
@@ -108,11 +82,8 @@ def check_feature_neutral_policy() -> None:
         "skills/coordination/connected-verification.md",
         "commands/craft.md",
     ):
-        for word in ("Calendar", "Slice 1", "month view"):
-            forbid(relative, word)
-    text = (ROOT / "skills/coordination/delegation.md").read_text(encoding="utf-8")
-    if "calendar" in text:
-        raise AssertionError("delegation.md must not name a product")
+        forbid(relative, "Calendar", "Slice 1", "month view")
+    forbid("skills/coordination/delegation.md", "calendar")
 
 
 def check_no_calendar_source() -> None:
@@ -132,7 +103,7 @@ def main() -> None:
     check_delegation()
     check_barrier()
     check_entry_points()
-    check_registry()
+    require_implemented("coordination/delegation.md", "coordination/stage-barrier.md")
     check_feature_neutral_policy()
     check_no_calendar_source()
     print("FuseForge implement-delegation checks passed")

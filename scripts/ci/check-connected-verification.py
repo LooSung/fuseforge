@@ -3,23 +3,10 @@
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
+from policy_checks import ROOT, forbid, require, require_implemented
 
 
-ROOT = Path(__file__).resolve().parents[2]
 POLICY = "skills/coordination/connected-verification.md"
-
-
-def read(path: str) -> str:
-    return (ROOT / path).read_text(encoding="utf-8")
-
-
-def require(path: str, *markers: str) -> None:
-    text = read(path)
-    missing = [marker for marker in markers if marker not in text]
-    if missing:
-        raise AssertionError(f"{path} missing: {', '.join(missing)}")
 
 
 def check_real_boundary() -> None:
@@ -108,10 +95,7 @@ def check_authenticated_backends() -> None:
         "it never satisfies the completion rule",
         "Moving on to other work does not change",
     )
-    text = read(POLICY)
-    for loophole in ("accepted but not proven", "accept the slice anyway"):
-        if loophole in text:
-            raise AssertionError(f"{POLICY} must not offer a status that bypasses the check: {loophole}")
+    forbid(POLICY, "accepted but not proven", "accept the slice anyway")
     require(
         "skills/coordination/shared-contract.md",
         "name the connected-check",
@@ -120,16 +104,13 @@ def check_authenticated_backends() -> None:
 
 def check_rerun() -> None:
     """The check reruns from one command, and a replaced backend makes the record stale."""
-    text = " ".join(read(POLICY).split())
-    markers = (
+    require(
+        POLICY,
         "## Rerun and staleness",
         "one command reruns",
         "the record is stale",
         "`not proven — manual only`",
     )
-    missing = [marker for marker in markers if marker not in text]
-    if missing:
-        raise AssertionError(f"{POLICY} missing: {', '.join(missing)}")
 
 
 def check_evidence_record() -> None:
@@ -171,22 +152,6 @@ def check_completion_rule() -> None:
     )
 
 
-def check_registry() -> None:
-    """The policy is registered as implemented and no longer Skeleton."""
-    text = read(POLICY)
-    if "Skeleton only" in text:
-        raise AssertionError(f"{POLICY} still declares itself Skeleton only")
-    if "Experimental" not in text:
-        raise AssertionError(f"{POLICY} must state its experimental status")
-
-    registry = json.loads(read("skills/stability.json"))
-    relative = "coordination/connected-verification.md"
-    if relative not in registry["implemented"]:
-        raise AssertionError(f"{relative} must be registered as implemented")
-    if relative in registry["skeleton"]:
-        raise AssertionError(f"{relative} must no longer be registered as skeleton")
-
-
 def check_no_product_evidence_in_pack() -> None:
     """Product connected evidence must not be recorded inside the pack."""
     features = ROOT / "docs" / "features"
@@ -206,7 +171,7 @@ def main() -> None:
     check_rerun()
     check_evidence_record()
     check_completion_rule()
-    check_registry()
+    require_implemented("coordination/connected-verification.md")
     check_no_product_evidence_in_pack()
     print("FuseForge connected-verification checks passed")
 

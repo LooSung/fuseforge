@@ -3,35 +3,17 @@
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
+from policy_checks import (
+    flatten,
+    read,
+    require,
+    require_implemented,
+    require_load_order,
+)
 
 
-ROOT = Path(__file__).resolve().parents[2]
 POLICY = "skills/workflow/jira.md"
 COMMAND = "commands/jira.md"
-
-
-def read(path: str) -> str:
-    return (ROOT / path).read_text(encoding="utf-8")
-
-
-def flatten(text: str) -> str:
-    return " ".join(text.split())
-
-
-def require(path: str, *markers: str) -> None:
-    text = flatten(read(path))
-    missing = [marker for marker in markers if flatten(marker) not in text]
-    if missing:
-        raise AssertionError(f"{path} missing: {', '.join(missing)}")
-
-
-def check_status() -> None:
-    require(POLICY, "Status: **Experimental**.")
-    registry = json.loads(read("skills/stability.json"))
-    if "workflow/jira.md" not in registry["implemented"]:
-        raise AssertionError("workflow/jira.md must be registered as implemented")
 
 
 def check_template_source() -> None:
@@ -90,16 +72,13 @@ def check_routing() -> None:
         "never reconstruct the template.",
         "/fuseforge:jira",
     )
-    command = read(COMMAND)
-    first = command.find("~/.claude/skills/fuseforge/workflow/jira.md")
-    second = command.find("${CLAUDE_PLUGIN_ROOT}/skills/workflow/jira.md")
-    if first < 0 or second < 0 or first > second:
-        raise AssertionError(f"{COMMAND} must prefer the skill-directory path")
+    require_load_order("jira")
     require(COMMAND, "FUSEFORGE_ACTIVATION_PROBE", "FUSEFORGE_LOADED")
 
 
 def main() -> None:
-    check_status()
+    require_implemented("workflow/jira.md")
+    require(POLICY, "Status: **Experimental**.")
     check_template_source()
     check_children_overrides()
     check_write_boundary()

@@ -3,18 +3,7 @@
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
-
-ROOT = Path(__file__).resolve().parents[2]
-
-
-def require(path: str, *markers: str) -> None:
-    text = (ROOT / path).read_text(encoding="utf-8")
-    missing = [marker for marker in markers if marker not in text]
-    if missing:
-        raise AssertionError(f"{path} missing: {', '.join(missing)}")
+from policy_checks import require, require_implemented
 
 
 def main() -> None:
@@ -54,14 +43,7 @@ def main() -> None:
         "separate slice.",
     )
 
-    stability = json.loads((ROOT / "skills/stability.json").read_text())
-    implemented = set(stability["implemented"])
-    for path in (
-        "coordination/delegation.md",
-        "coordination/stage-barrier.md",
-    ):
-        if path not in implemented:
-            raise AssertionError(f"{path} is not marked implemented")
+    require_implemented("coordination/delegation.md", "coordination/stage-barrier.md")
 
     print("FuseForge delegation-barrier checks passed")
 

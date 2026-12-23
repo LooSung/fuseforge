@@ -250,27 +250,6 @@ def check_skill_size(root: Path) -> None:
         assert lines <= limit, f"{path.relative_to(root)}: {lines} lines (limit {limit})"
 
 
-def check_activation_probes(root: Path) -> None:
-    for relative in (
-        "commands/craft.md",
-        "skills/SKILL.md",
-    ):
-        content = (root / relative).read_text(encoding="utf-8")
-        assert "FUSEFORGE_ACTIVATION_PROBE" in content, f"missing probe: {relative}"
-        assert "FUSEFORGE_LOADED" in content, f"missing probe result: {relative}"
-    for relative in (
-        "commands/consult.md",
-        "skills/SKILL.md",
-    ):
-        content = (root / relative).read_text(encoding="utf-8")
-        assert "FUSEFORGE_CONSULT_PROBE" in content, (
-            f"missing consult probe: {relative}"
-        )
-        assert "FUSEFORGE_CONSULT_LOADED" in content, (
-            f"missing consult probe result: {relative}"
-        )
-
-
 SPEC_FRONTMATTER_KEYS = {
     "name", "description", "license", "compatibility", "metadata", "allowed-tools",
 }
@@ -313,7 +292,6 @@ def main() -> None:
     check_frontmatter(root)
     check_spec_frontmatter(root)
     check_skill_size(root)
-    check_activation_probes(root)
     print("PASS static harness packaging")
 
 

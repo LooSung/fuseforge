@@ -3,32 +3,7 @@
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
-
-ROOT = Path(__file__).resolve().parents[2]
-
-
-def read(relative_path: str) -> str:
-    return (ROOT / relative_path).read_text(encoding="utf-8")
-
-
-def flatten(text: str) -> str:
-    """Collapse whitespace so a marker survives Markdown reflow.
-
-    These assertions describe sentences, not line layout. Matching raw text made
-    them fail when an unrelated edit rewrapped a paragraph, which hides the real
-    signal and invites weakening the marker instead of reading it.
-    """
-    return " ".join(text.split())
-
-
-def require(source: str, *markers: str) -> None:
-    text = flatten(read(source))
-    missing = [marker for marker in markers if flatten(marker) not in text]
-    if missing:
-        raise AssertionError(f"{source} is missing: {', '.join(missing)}")
+from policy_checks import read, require, require_implemented
 
 
 def main() -> None:
@@ -65,12 +40,7 @@ def main() -> None:
         "specialist design. Do not guess",
     )
 
-    stability = json.loads(read("skills/stability.json"))
-    implemented = stability.get("implemented", [])
-    if "coordination/shared-contract.md" not in implemented:
-        raise AssertionError("shared-contract.md is not marked implemented")
-    if "coordination/shared-contract.md" in stability.get("skeleton", []):
-        raise AssertionError("shared-contract.md is still marked Skeleton-only")
+    require_implemented("coordination/shared-contract.md")
 
     require(
         "commands/craft.md",

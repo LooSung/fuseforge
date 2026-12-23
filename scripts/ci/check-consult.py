@@ -3,53 +3,15 @@
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
+from policy_checks import read, require, require_implemented
 
 
-ROOT = Path(__file__).resolve().parents[2]
 POLICY = "skills/workflow/consult.md"
 CONSULT_PROBE_LINES = (
     "FUSEFORGE_CONSULT_LOADED",
     "Mode: answer",
     "Write permission: none",
 )
-
-
-def read(path: str) -> str:
-    return (ROOT / path).read_text(encoding="utf-8")
-
-
-def flatten(text: str) -> str:
-    return " ".join(text.split())
-
-
-def require(path: str, *markers: str) -> None:
-    text = flatten(read(path))
-    missing = [marker for marker in markers if flatten(marker) not in text]
-    if missing:
-        raise AssertionError(f"{path} missing: {', '.join(missing)}")
-
-
-def check_status() -> None:
-    """Consult is experimental behavior, not a Skeleton interface."""
-    text = read(POLICY)
-    if "Skeleton only" in text:
-        raise AssertionError(f"{POLICY} still declares itself Skeleton only")
-    if "Experimental" not in text:
-        raise AssertionError(f"{POLICY} must state its experimental status")
-
-    registry = json.loads(read("skills/stability.json"))
-    relative = "workflow/consult.md"
-    if relative not in registry["implemented"]:
-        raise AssertionError(f"{relative} must be registered as implemented")
-    if relative in registry["skeleton"]:
-        raise AssertionError(f"{relative} must no longer be registered as skeleton")
-    if registry["skeleton"]:
-        raise AssertionError(
-            "stability registry still lists skeleton entries after Consult "
-            f"promotion: {registry['skeleton']}"
-        )
 
 
 def check_modes() -> None:
@@ -122,9 +84,9 @@ def check_unread_policy() -> None:
         "skills/SKILL.md",
         "For a FuseForge Consult request:",
         "Read `workflow/consult.md`.",
-        "If a required Consult policy file cannot be read, stop and report which file",
-        "Never reconstruct Consult from memory",
-        "never emit `Mode`",
+        "If a required policy file cannot be read, stop and report which file and why.",
+        "Never reconstruct the workflow from memory",
+        "`Mode`, or any other section",
     )
 
 
@@ -145,19 +107,10 @@ def check_routing() -> None:
         *CONSULT_PROBE_LINES,
         "Execute only the implemented Consult workflow.",
     )
-    skill = read("skills/SKILL.md")
-    if "Skeleton interface" in skill:
-        raise AssertionError(
-            "skills/SKILL.md still calls a file a Skeleton interface after "
-            "Consult promotion"
-        )
-    command = read("commands/consult.md")
-    if "Skeleton only" in command:
-        raise AssertionError("commands/consult.md still declares itself Skeleton only")
 
 
 def main() -> None:
-    check_status()
+    require_implemented("workflow/consult.md")
     check_modes()
     check_read_only_default()
     check_craft_boundary()

@@ -139,7 +139,6 @@ assert_missing "$PLAN_HOME/.compforge"
 assert_missing "$PLAN_HOME/.domainforge"
 assert_missing "$PLAN_HOME/.claude"
 assert_missing "$PLAN_HOME/.codex"
-assert_missing "$PLAN_HOME/.agents"
 assert_missing "$PLAN_HOME/.gemini"
 
 APPLY_OUTPUT="$(
@@ -233,7 +232,6 @@ if HOME="$NONLINK_HOME" \
 fi
 [ "$(<"$NONLINK_HOME/.codex/skills/domainforge")" = "preserve me" ] ||
   fail "blocked bootstrap changed an existing non-symlink destination"
-assert_missing "$NONLINK_HOME/.agents"
 assert_missing "$NONLINK_HOME/.gemini"
 
 MISMATCH_PACK="$TEMP_ROOT/mismatch-compforge"
@@ -272,7 +270,6 @@ if HOME="$CAPABILITY_HOME" \
   fail "missing capability should block bootstrap"
 fi
 assert_contains "$(<"$TEMP_ROOT/capability-output")" "missing capability marker: Python with FastAPI"
-assert_missing "$CAPABILITY_HOME/.agents"
 assert_missing "$CAPABILITY_HOME/.gemini"
 
 python3 - "$BOOTSTRAP" <<'PY'

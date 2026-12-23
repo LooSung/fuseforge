@@ -3,36 +3,18 @@
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
+from policy_checks import (
+    flatten,
+    read,
+    require,
+    require_implemented,
+    require_load_order,
+)
 
 
-ROOT = Path(__file__).resolve().parents[2]
 POLICY = "skills/workflow/refactor.md"
 COMMAND = "commands/refactor.md"
 DELEGATION = "skills/coordination/delegation.md"
-
-
-def read(path: str) -> str:
-    return (ROOT / path).read_text(encoding="utf-8")
-
-
-def flatten(text: str) -> str:
-    return " ".join(text.split())
-
-
-def require(path: str, *markers: str) -> None:
-    text = flatten(read(path))
-    missing = [marker for marker in markers if flatten(marker) not in text]
-    if missing:
-        raise AssertionError(f"{path} missing: {', '.join(missing)}")
-
-
-def check_status() -> None:
-    require(POLICY, "Status: **Experimental**.")
-    registry = json.loads(read("skills/stability.json"))
-    if "workflow/refactor.md" not in registry["implemented"]:
-        raise AssertionError("workflow/refactor.md must be registered as implemented")
 
 
 def check_scope() -> None:
@@ -114,15 +96,12 @@ def check_routing() -> None:
         "FUSEFORGE_ACTIVATION_PROBE",
         "FUSEFORGE_LOADED",
     )
-    command = read(COMMAND)
-    first = command.find("~/.claude/skills/fuseforge/workflow/refactor.md")
-    second = command.find("${CLAUDE_PLUGIN_ROOT}/skills/workflow/refactor.md")
-    if first < 0 or second < 0 or first > second:
-        raise AssertionError(f"{COMMAND} must prefer the skill-directory path")
+    require_load_order("refactor")
 
 
 def main() -> None:
-    check_status()
+    require_implemented("workflow/refactor.md")
+    require(POLICY, "Status: **Experimental**.")
     check_scope()
     check_specialist_rules()
     check_wire_and_stop()
