@@ -38,9 +38,11 @@ FuseForge changes only what the next sections name.
 A request for one issue follows `jira-card.md` as written. In `영향 범위`, a
 full-stack card names both the frontend and the backend repository and their
 modules.
-When the request asks for a new epic or story and its children, write the card
-first, then its children by the next section, in the same turn. A specialist
-file that still defers children to the next turn does not change this.
+When the request asks for a new or rewritten epic or story and its children,
+read both specialist files and settle every question about the children, the cap
+included, before any write. Then write the card first, then its children by the
+next section, in the same turn. A specialist file that still defers children to
+the next turn does not change this.
 
 ## Children mode
 

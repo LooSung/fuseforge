@@ -8,9 +8,10 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ### Changed
 
-- `jira`: when one request asks for a new epic or story and its children, the
-  card is written first and its children follow in the same turn. Before, the
-  children waited for the next turn. The cap of six children stays.
+- `jira`: when one request asks for a new or rewritten epic or story and its
+  children, questions come first, then the card, then its children in the same
+  turn. Before, the children waited for the next turn. The cap of six children
+  stays.
 
 ## [0.20.2] - 2026-12-23
 
