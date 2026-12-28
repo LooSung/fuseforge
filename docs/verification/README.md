@@ -105,3 +105,6 @@ called a running backend with Compforge 1.3.1 and OOPforge 1.4.2, on a
 harness no longer supported.
 It covers one slice of one product and does not generalize to other stacks,
 or harnesses.
+
+[`jira-same-turn-2026-12-28.md`](jira-same-turn-2026-12-28.md) records two
+Claude Code runs that ask for a parent and its children in one request.

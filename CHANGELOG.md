@@ -6,6 +6,8 @@ future plans, private backlogs, and unsupported claims do not belong here.
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-28
+
 ### Changed
 
 - `jira`: when one request asks for a new or rewritten epic or story and its
