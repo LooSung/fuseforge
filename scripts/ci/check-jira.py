@@ -45,6 +45,7 @@ def check_children_overrides() -> None:
         "`[AI]` and `[DOC]` keep the specialist foreign-child rules.",
         "never invent an endpoint, a payload, or a revision.",
         "The specialist cap of six children applies.",
+        "write the card first, then its children by the next section, in the same turn.",
     )
 
 

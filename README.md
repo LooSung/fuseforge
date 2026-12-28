@@ -109,7 +109,7 @@ product. Using two existing repositories together is not implemented yet.
 | `craft` | One full-stack feature, from selection gate to connected check | Picks a stack you left unspecified, or writes app code itself |
 | `consult` | Ask, compare, review, or write one planning document | Implements product behavior |
 | `crucible` | Plan → build → specialist refactor → specialist test → connected check, for one slice (not yet run past the selection gate) | Skips the plan or `rev-2` approval, or writes app code itself |
-| `jira` | One full-stack Jira card, or the `[F.E]` and `[B.E]` children of one epic or story | Writes anything but those issues, or copies its own template |
+| `jira` | One full-stack Jira card, the `[F.E]` and `[B.E]` children of one epic or story, or both together | Writes anything but those issues, or copies its own template |
 | `review` | One finished change in both tracks: each track by its own pack's review rules, plus cross-stack mismatches | Changes code, or judges one track by the other pack's rules |
 | `refactor` | Behavior-preserving cleanup in both tracks, each by its own pack's refactor rules, with the API between them frozen | Edits before your approval, or changes behavior or the API |
 | `audit` | A repository's agent instruction files (`AGENTS.md`, `CLAUDE.md`, rule files): checked against its code and docs, then fixed in two commits | Changes app code or tool settings, or cuts a rule to make a file shorter |

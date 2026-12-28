@@ -1,6 +1,6 @@
 ---
 name: jira
-description: Write one full-stack Jira issue, or the frontend and backend child tasks of one existing epic or story, from the specialist template without changing code. A one-side request goes to that pack's own jira.
+description: Write one full-stack Jira issue, the frontend and backend child tasks of one epic or story, or both together, from the specialist template without changing code. A one-side request goes to that pack's own jira.
 argument-hint: "[card request, or the parent key for child tasks]"
 ---
 

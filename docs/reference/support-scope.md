@@ -20,8 +20,8 @@ claim that every stack and harness works.
   with an unavailable credential recorded as blocked rather than passed;
 - read-only Consult: answer, compare, review, or write one planning document
   without implementing product behavior;
-- Jira: one full-stack card, or the `[F.E]` and `[B.E]` home children of one
-  epic or story, from the specialist Jira template;
+- Jira: one full-stack card, the `[F.E]` and `[B.E]` home children of one epic
+  or story, or both together, from the specialist Jira template;
 - Review: one finished change in both tracks, each by its own specialist's
   review rules, plus cross-stack findings citing both sides;
 - Refactor: behavior-preserving cleanup in both tracks, each by its own

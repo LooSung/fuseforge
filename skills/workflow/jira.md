@@ -38,11 +38,14 @@ FuseForge changes only what the next sections name.
 A request for one issue follows `jira-card.md` as written. In `영향 범위`, a
 full-stack card names both the frontend and the backend repository and their
 modules.
-Children of a new card come in the next turn, as the specialist file says.
+When the request asks for a new epic or story and its children, write the card
+first, then its children by the next section, in the same turn. A specialist
+file that still defers children to the next turn does not change this.
 
 ## Children mode
 
-The parent epic or story already exists and the request asks for its children.
+The parent epic or story exists, or Card mode just wrote it, and the request
+asks for its children.
 Follow `jira-children.md` with these changes, because the specialist file
 assumes one home track per repository and FuseForge coordinates both:
 
